@@ -91,7 +91,7 @@ export async function sendPurchaseForOrder(orderId: string): Promise<void> {
   // Todo pagamento confirmado passa por aqui: atualiza a UTMify para "paid" (uma vez).
   try { const { syncUtmifyOrder } = await import("./utmify.server"); await syncUtmifyOrder(orderId); } catch { /* nunca bloqueia */ }
   // Pagamento confirmado: envia à Magnus Frete (uma vez por pedido) para gerar o rastreio.
-  try { const { syncMagnusOrder } = await import("./magnus.server"); await syncMagnusOrder(orderId); } catch { /* nunca bloqueia */ }
+  try { const { finishMagnusDelivery } = await import("./magnus-delivery.server"); await finishMagnusDelivery(orderId); } catch { /* nunca invalida o pagamento */ }
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: base } = await supabaseAdmin.from("orders").select("order_number, store_id").eq("id", orderId).maybeSingle();

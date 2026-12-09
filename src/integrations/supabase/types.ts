@@ -668,18 +668,24 @@ export type Database = {
       }
       store_magnus_settings: {
         Row: {
+          activated_at: string | null
+          api_endpoint: string | null
           api_token: string | null
           enabled: boolean
           store_id: string
           updated_at: string
         }
         Insert: {
+          activated_at?: string | null
+          api_endpoint?: string | null
           api_token?: string | null
           enabled?: boolean
           store_id: string
           updated_at?: string
         }
         Update: {
+          activated_at?: string | null
+          api_endpoint?: string | null
           api_token?: string | null
           enabled?: boolean
           store_id?: string

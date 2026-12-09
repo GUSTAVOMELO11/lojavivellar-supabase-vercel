@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel } from "@/components/ui/select";
 import { adminOverview, listAdminStores, getAdminStore, uploadProductImage, type ThemeSnapshot } from "@/lib/admin.functions";
 import { publishEditorTheme } from "@/lib/theme-editor.functions";
-import { listTrackingIntegrations } from "@/lib/tracking.functions";
+import { TrackingIntegrationsPanel } from './TrackingIntegrationsPanel';
 import { editorDraftKey, mergeVisualSnapshot, restoreEditorDraft } from "@/lib/theme-editor-draft";
 import { EDITOR_PAGES, findEditorPage, type EditorSection } from "@/lib/theme-editor-registry";
 import type { StoreDraft } from "@/components/admin/store-draft";
@@ -494,39 +494,6 @@ function IntegrationsCentral({ onOpen }: { onOpen: (id: string) => void }) {
             );
           })}
           {cards.length === 0 && <p className="px-4 py-6 text-center text-xs text-muted-foreground">Nenhuma integração encontrada para “{query}”.</p>}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TrackingIntegrationsPanel({ storeId }: { storeId: string }) {
-  const listFn = useServerFn(listTrackingIntegrations);
-  const { data, isLoading } = useQuery({ queryKey: ["tracking-integrations", storeId], queryFn: () => listFn({ data: { store_id: storeId } }) });
-  if (isLoading) return <div className="grid h-full place-items-center"><Loader2 className="animate-spin" /></div>;
-  const providers = data?.ok ? data.providers : [];
-  return (
-    <div className="mx-auto w-full max-w-2xl p-4 lg:p-8">
-      <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><Truck size={18} /> Integrações de rastreamento</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Ferramentas responsáveis pelo envio e pelo acompanhamento das entregas desta loja.</p>
-      <div className="mt-4 space-y-3">
-        {providers.map((p) => (
-          <div key={p.provider} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-            <div>
-              <p className="text-sm font-semibold capitalize text-foreground">{p.provider}</p>
-              <p className="text-[11px] text-muted-foreground">{p.shipments} envio(s) registrado(s){p.last_update ? ` · última atualização ${new Date(p.last_update).toLocaleString("pt-BR")}` : ""}</p>
-            </div>
-            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600">Disponível</span>
-          </div>
-        ))}
-        {providers.length === 0 && (
-          <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-            Nenhum envio registrado ainda. A integração de entregas (Magnus) já está preparada e aparecerá aqui assim que o primeiro pedido for enviado.
-          </div>
-        )}
-        <div className="rounded-xl border border-dashed border-border p-4 text-center">
-          <p className="text-xs font-semibold text-foreground">Adicionar integração</p>
-          <p className="mt-1 text-[11px] text-muted-foreground">Novas transportadoras e plataformas de rastreamento poderão ser conectadas aqui usando a API oficial e as credenciais apropriadas.</p>
         </div>
       </div>
     </div>

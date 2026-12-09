@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireAdminAuth } from "@/lib/admin-auth-middleware";
+import { MAGNUS_API_ENDPOINT, magnusActivationDate } from './magnus-config';
 
 async function assertAdmin(context: { supabase: any; userId: string }) {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
@@ -16,8 +17,9 @@ export const getStoreMagnus = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => storeInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const { data: row } = await context.supabase.from("store_magnus_settings").select("enabled, api_token").eq("store_id", data.store_id).maybeSingle();
-    return { enabled: !!row?.enabled, token_configured: !!row?.api_token };
+    const { data: row, error } = await context.supabase.from("store_magnus_settings").select("enabled, api_token, api_endpoint, activated_at").eq("store_id", data.store_id).maybeSingle();
+    if (error) throw new Error('Não foi possível carregar a configuração Magnus.');
+    return { enabled: !!row?.enabled, token_configured: !!row?.api_token, api_endpoint: MAGNUS_API_ENDPOINT, activated_at: row?.activated_at ?? null };
   });
 
 export const saveStoreMagnus = createServerFn({ method: "POST" })
@@ -25,13 +27,24 @@ export const saveStoreMagnus = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => storeInput.extend({ enabled: z.boolean(), api_token: z.string().trim().max(300) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const { data: cur } = await context.supabase.from("store_magnus_settings").select("api_token").eq("store_id", data.store_id).maybeSingle();
+    const { data: cur, error: readError } = await context.supabase.from("store_magnus_settings").select("api_token, enabled, activated_at").eq("store_id", data.store_id).maybeSingle();
+    if (readError) return { ok: false as const, error: 'Não foi possível ler a configuração atual.' };
     const token = data.api_token || cur?.api_token || null;
     if (data.enabled && !token) return { ok: false as const, error: "Cole o token da Magnus Frete para ativar." };
+    const now = new Date().toISOString();
     const { error } = await context.supabase.from("store_magnus_settings")
-      .upsert({ store_id: data.store_id, enabled: data.enabled, api_token: token, updated_at: new Date().toISOString() });
+      .upsert({ store_id: data.store_id, enabled: data.enabled, api_token: token, api_endpoint: MAGNUS_API_ENDPOINT, activated_at: magnusActivationDate(cur, data.enabled, token, now), updated_at: now });
     if (error) return { ok: false as const, error: "Não foi possível salvar." };
     return { ok: true as const };
+  });
+
+export const testStoreMagnus = createServerFn({ method: 'POST' })
+  .middleware([requireAdminAuth])
+  .inputValidator((d: unknown) => storeInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { verifyMagnusConnection } = await import('./magnus.server');
+    return verifyMagnusConnection();
   });
 
 /** Pedidos pagos da loja (30 dias) com a situação do envio. */
@@ -85,7 +98,7 @@ export const sendPendingMagnus = createServerFn({ method: "POST" })
     const done = new Set((ships ?? []).map((s: { order_id: string }) => s.order_id));
     const { syncMagnusOrder } = await import("./magnus.server");
     let sent = 0, failed = 0;
-    for (const id of ids.filter((i: string) => !done.has(i))) { const r = await syncMagnusOrder(id); r.ok ? sent++ : failed++; }
+    for (const id of ids.filter((i: string) => !done.has(i))) { const r = await syncMagnusOrder(id, { retry: true }); r.ok ? sent++ : failed++; }
     return { sent, failed };
   });
 

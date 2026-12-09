@@ -180,10 +180,13 @@ export const listTrackingIntegrations = createServerFn({ method: 'POST' })
       .eq('store_id', data.store_id)
       .order('updated_at', { ascending: false })
       .limit(200);
-    const providers = new Map<string, { provider: string; shipments: number; last_update: string | null }>();
+    const providers = new Map<string, { provider: string; shipments: number; last_update: string | null; sent: number; failed: number; uncertain: number }>();
     for (const row of shipments ?? []) {
-      const entry = providers.get(row.provider) ?? { provider: row.provider, shipments: 0, last_update: null };
+      const entry = providers.get(row.provider) ?? { provider: row.provider, shipments: 0, last_update: null, sent: 0, failed: 0, uncertain: 0 };
       entry.shipments += 1;
+      if (row.send_status === 'enviado' || row.send_status === 'manual') entry.sent += 1;
+      if (row.send_status === 'falhou') entry.failed += 1;
+      if (row.send_status === 'incerto' || row.send_status === 'enviando') entry.uncertain += 1;
       if (!entry.last_update) entry.last_update = row.updated_at;
       providers.set(row.provider, entry);
     }

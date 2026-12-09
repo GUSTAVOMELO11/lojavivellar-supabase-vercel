@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMagnusBody, postMagnus } from "./magnus.server";
+import { buildMagnusBody, postMagnus, verifyMagnusConnection } from "./magnus.server";
 
 const order = { id: "1", order_number: "N1", store_id: "s", status: "pago", quantity: 2, unit_price: 49.9, total: 99.8,
   customer: { name: "Ana", email: "a@b.com", phone: "(11) 99999-0000", document: "123.456.789-00" },
@@ -26,6 +26,40 @@ describe("Magnus Frete", () => {
     expect((await postMagnus("t", {}, fake(500, ""))).kind).toBe("uncertain");
     expect((await postMagnus("t", {}, (async () => { throw new Error("x"); }) as never)).kind).toBe("uncertain");
   });
+});
+
+it('keeps the private credential on the intended HTTPS destination without redirects or old query parameters', async () => {
+  let seen: RequestInit | undefined, target = '';
+  const fetcher = (async (url: unknown, init: RequestInit) => { target = String(url); seen = init; return new Response('{"success":true,"codigo_rastreio":"br123"}', { status: 201 }); }) as typeof fetch;
+  const result = await postMagnus('fixture&token', {}, fetcher, 'https://magnus.example.test/api-external?token=old&extra=discard#discard');
+  expect(new URL(target).searchParams.get('token')).toBe('fixture&token');
+  expect([...new URL(target).searchParams.keys()]).toEqual(['token']);
+  expect(new URL(target).hash).toBe('');
+  expect(seen).toMatchObject({ method: 'POST', redirect: 'manual' });
+  expect(result).toMatchObject({ kind: 'ok', tracking: 'BR123' });
+});
+
+it.each([408, 409, 429, 500, 503, 307])('does not treat an undocumented %s outcome as safe to repeat', async status => {
+  expect((await postMagnus('fixture', {}, fake(status, '{}'))).kind).toBe('uncertain');
+});
+
+it.each([null, 123, '', 'A'.repeat(61), '<script>', 'BR 123'])('does not save a malformed tracking response (%s)', async codigo_rastreio => {
+  expect((await postMagnus('fixture', {}, fake(201, JSON.stringify({ success: true, codigo_rastreio })))).kind).toBe('uncertain');
+});
+
+it('does not expose vendor details containing credentials or customer information', async () => {
+  const result = await postMagnus('private-fixture', {}, fake(422, '{"details":["private-fixture","customer@example.test"]}'));
+  expect(JSON.stringify(result)).not.toMatch(/private-fixture|customer@example/);
+});
+
+it('checks API reachability without a credential, order payload or token-validation claim', async () => {
+  let target='',request:RequestInit|undefined;
+  const fetcher=(async (url:unknown,init:RequestInit)=>{target=String(url);request=init;return new Response('{}',{status:405})}) as typeof fetch;
+  const result=await verifyMagnusConnection(fetcher);
+  expect(result.ok).toBe(true);expect(result.message).toContain('nem valida o token');
+  expect(new URL(target).search).toBe('');expect(request).toMatchObject({method:'GET',redirect:'manual'});expect(request?.body).toBeUndefined();
+  expect((await verifyMagnusConnection(fake(201,'{}'))).ok).toBe(false);
+  expect((await verifyMagnusConnection(fake(500,'{}'))).ok).toBe(false);
 });
 
 

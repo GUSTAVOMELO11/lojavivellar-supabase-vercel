@@ -148,6 +148,13 @@
       "when": 1795513908807,
       "tag": "0020_utmify_dashboard_products",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796833022188,
+      "tag": "0021_magnus_store_endpoint",
+      "breakpoints": true
     }
   ]
 }
