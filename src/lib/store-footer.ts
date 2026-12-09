@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { HomeCollection } from './product-types';
 import { SOCIAL_BRAND_PATHS } from './social-brand-icons';
 import { pageHref, type StorePage } from './store-pages';
-import { canonicalStorefrontHref, storeCollectionPath, storeHomePath } from './storefront-urls';
+import { canonicalStorefrontHref, storeCollectionPath, storeHomePath, storeTrackingPath } from './storefront-urls';
 
 /**
  * Rodapé premium editável (Editor Visual > Rodapé). Fica opcional em `home.footer`:
@@ -149,6 +149,7 @@ export function footerLinkHref(link: FooterLink, store: { slug?: string | null; 
   if (link.target === 'url') return link.url && safeUrl.safeParse(link.url).success ? canonicalStorefrontHref(link.url) : null;
   const page = link.page ?? '';
   if (page === 'home') return storeHomePath(store.slug);
+  if (page === 'tracking') return footerTrackingHref(store);
   if (PAGE_PATHS[page]) return `${PAGE_PATHS[page]}${storeQuery(store.slug)}`;
   const custom=store.pages?.find(p=>p.id===page);
   if(custom&&store.slug)return pageHref(custom,store.slug);
@@ -174,7 +175,7 @@ export function resolveFooterTracking(footer: StoreFooterConfig, storeId?: strin
 }
 
 export function footerTrackingHref(store: { slug?: string | null }): string {
-  return `${PAGE_PATHS['tracking']}${storeQuery(store.slug)}`;
+  return storeTrackingPath(store.slug === 'principal' ? undefined : store.slug);
 }
 export function socialHref(item: FooterSocial): string | null {
   const url = item.url.trim();

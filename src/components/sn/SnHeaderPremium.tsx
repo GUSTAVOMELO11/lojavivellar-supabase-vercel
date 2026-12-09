@@ -14,6 +14,7 @@ import { premiumHeaderConfig } from "@/lib/header-premium";
 import { storePaletteVars } from "@/lib/store-palette";
 import type { StoreSettings } from "@/lib/product-types";
 import { StoreHomeLink } from "@/components/store/StoreBranding";
+import { storeTrackingSearch } from "@/lib/storefront-urls";
 import { HeaderLogo } from "./HeaderLogo";
 import { SnMenuDrawer } from "./SnMenuDrawer";
 import { SnDesktopNavigation } from "./SnDesktopNavigation";
@@ -116,7 +117,7 @@ export function SnHeaderPremium({
               >
                 <Link
                   to="/rastrear-pedido"
-                  search={{ loja: store.slug || undefined }}
+                  search={storeTrackingSearch(store.slug)}
                   aria-label="Rastrear pedido"
                 >
                   <Truck size={21} strokeWidth={1.9} />
@@ -234,7 +235,7 @@ export function SnHeaderPremium({
           <DialogTitle>Minha conta</DialogTitle>
           <DialogDescription>Acompanhe suas compras</DialogDescription>
           <Button asChild variant="outline">
-            <Link to="/rastrear-pedido" search={{ loja: store.slug || undefined }}>
+            <Link to="/rastrear-pedido" search={storeTrackingSearch(store.slug)}>
               Rastrear meus pedidos
             </Link>
           </Button>

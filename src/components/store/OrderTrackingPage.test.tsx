@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildTrackingView, TRACKING_STEPS } from '@/lib/tracking-view';
-import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
+import { ROOT_STOREFRONT_ID, ROOT_STOREFRONT_SLUG } from '@/lib/storefront-urls';
 const mocks = vi.hoisted(() => ({ request: vi.fn(), verify: vi.fn(), store: { value: {} as any }, search: { value: {} as { loja?: string } } }));
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (options: any) => ({ ...options, useLoaderData: () => mocks.store.value, useSearch: () => mocks.search.value }), Link: ({ to, children, ...props }: any) => <a href={to} {...props}>{children}</a>, notFound: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
@@ -34,6 +34,14 @@ describe('redesenho mantém a consulta protegida e restrita à loja', () => {
     let finish!: (value: unknown) => void; mocks.request.mockReturnValue(new Promise(resolve => { finish = resolve; })); render(<Page />);
     fireEvent.change(screen.getByRole('textbox'), { target: { value: '11122233344' } }); fireEvent.click(screen.getByRole('button', { name: 'Rastrear' }));
     expect(screen.getByRole('button', { name: 'Consultando...' })).toBeDisabled(); expect(mocks.verify).not.toHaveBeenCalled(); expect(screen.queryByText('Pedido #QA-001')).not.toBeInTheDocument(); finish({ ok: true }); await screen.findByLabelText('Código de verificação'); expect(mocks.request).toHaveBeenCalledWith({ data: { identifier: '11122233344', store_slug: 'nova-loja' } });
+  });
+  it('keeps the loaded store explicit for both verification steps at the clean tracking address', async () => {
+    mocks.store.value.slug=ROOT_STOREFRONT_SLUG; mocks.search.value={};
+    render(<Page />); await identify();
+    expect(mocks.request).toHaveBeenCalledWith({data:{identifier:'cliente@example.test',store_slug:ROOT_STOREFRONT_SLUG}});
+    fireEvent.change(screen.getByLabelText('Código de verificação'),{target:{value:'123456'}});
+    fireEvent.click(screen.getByRole('button',{name:'Confirmar identidade'})); await screen.findByText('Pedido #QA-001');
+    expect(mocks.verify).toHaveBeenCalledWith({data:{identifier:'cliente@example.test',code:'123456',store_slug:ROOT_STOREFRONT_SLUG}});
   });
   it.each([['invalid_identifier','Informe um CPF ou e-mail válido.'],['rate_limited','Muitas tentativas.'],['email_unavailable','O envio do código de verificação está temporariamente indisponível.']])('preserva erro de consulta %s sem mostrar pedidos', async (reason, message) => {
     mocks.request.mockResolvedValue({ ok: false, reason }); render(<Page />); fireEvent.change(screen.getByRole('textbox'),{target:{value:'11122233344'}}); fireEvent.click(screen.getByRole('button',{name:'Rastrear'})); await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent(message)); expect(mocks.verify).not.toHaveBeenCalled(); expect(screen.queryByText('Pedido #QA-001')).not.toBeInTheDocument();

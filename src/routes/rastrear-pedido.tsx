@@ -1,11 +1,11 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Package, ShieldCheck, Truck } from "lucide-react";
 import { getStoreSettings } from "@/lib/store.functions";
 import { requestTrackingCode, verifyTrackingCode } from "@/lib/tracking.functions";
 import { storePaletteVars } from "@/lib/store-palette";
-import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+import { ROOT_STOREFRONT_ID, storefrontAliasHref } from "@/lib/storefront-urls";
 import { useStoreFavicon } from "@/lib/store-favicon";
 
 import type { TrackingPageSettings } from "@/lib/product-types";
@@ -20,6 +20,7 @@ type TrackingResult = Awaited<ReturnType<typeof verifyTrackingCode>>;
 
 export const Route = createFileRoute("/rastrear-pedido")({
   validateSearch: (search: Record<string, unknown>) => ({ loja: typeof search["loja"] === "string" ? (search["loja"] as string) : undefined }),
+  beforeLoad: ({ location }) => { const href = storefrontAliasHref(location.href); if (href) throw redirect({ href, statusCode: 308, replace: true }); },
   loaderDeps: ({ search }) => ({ loja: search.loja }),
   loader: async ({ deps }) => {const store=await getStoreSettings(deps.loja?{data:{slug:deps.loja}}:undefined);if(!store)throw notFound();return store;},
   head: ({loaderData}) => ({
@@ -40,6 +41,7 @@ function TrackingPage() {
   useStoreFavicon(store.favicon_url);
   const page = store.pages?.find(p=>p.id==='tracking');
   const { loja } = Route.useSearch();
+  const storeSlug = loja ?? store.slug;
   const cfg: Required<TrackingPageSettings> = {
     title: page?.title || store.tracking_page?.title || "Rastrear meu pedido",
     subtitle: page?.tracking?.subtitle || store.tracking_page?.subtitle || "Acompanhe o status da sua compra de forma simples e rápida.",
@@ -66,7 +68,7 @@ function TrackingPage() {
     setBusy(true);
     setMessage(null);
     try {
-      const res = await requestFn({ data: { identifier, store_slug: loja } });
+      const res = await requestFn({ data: { identifier, store_slug: storeSlug } });
       if (!res.ok) {
         if (res.reason === "invalid_identifier") setMessage("Informe um CPF ou e-mail válido.");
         else if (res.reason === "rate_limited") setMessage("Muitas tentativas. Aguarde alguns minutos e tente novamente.");
@@ -86,7 +88,7 @@ function TrackingPage() {
     setBusy(true);
     setMessage(null);
     try {
-      const res = await verifyFn({ data: { identifier, code, store_slug: loja } });
+      const res = await verifyFn({ data: { identifier, code, store_slug: storeSlug } });
       if (!res.ok) {
         setMessage(res.reason === "rate_limited" ? "Muitas tentativas. Solicite um novo código." : "Código inválido ou expirado. Confira e tente novamente.");
         return;

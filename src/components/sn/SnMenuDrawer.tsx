@@ -9,6 +9,7 @@ import type { CSSProperties } from "react";
 import type { MenuDrawerIcon, MenuDrawerLink, MenuDrawerSettings, StoreSettings } from "@/lib/product-types";
 import { resolveHeaderMenuLinks } from "@/lib/header-navigation";
 import { PolicyLink } from "@/components/store/PolicyLink";
+import { storeTrackingPath } from "@/lib/storefront-urls";
 
 export const DRAWER_ICONS: { value: MenuDrawerIcon; label: string }[] = [
   { value: "none", label: "Sem ícone" }, { value: "home", label: "Casa" }, { value: "heart", label: "Coração" },
@@ -34,7 +35,7 @@ export function defaultDrawer(store: StoreSettings): Required<Omit<MenuDrawerSet
     default_tab: d.default_tab === 2 ? 2 : 1,
     tab1_links: d.tab1_links ?? [{ label: "Página inicial", href: "/", icon: "home" }],
     tab2_links: d.tab2_links ?? [
-      { label: "Rastrear pedido", href: `/rastrear-pedido${q}`, icon: "truck" },
+      { label: "Rastrear pedido", href: storeTrackingPath(store.slug), icon: "truck" },
       { label: "Política de entrega", href: `/politica-de-entrega${q}`, icon: "document" },
       { label: "Trocas e devoluções", href: `/politica-de-reembolso${q}`, icon: "document" },
     ],

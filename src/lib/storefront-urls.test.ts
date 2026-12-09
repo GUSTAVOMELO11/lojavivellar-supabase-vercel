@@ -46,4 +46,33 @@ describe('canonical storefront addresses', () => {
     expect(canonicalStorefrontHref('https://vivellar.com/loja/nova-loja/colecao/cozinha?utm_source=x')).toBe('https://vivellar.com/colecao/cozinha?utm_source=x');
     for (const href of ['https://external.test/loja/nova-loja', '//external.test/loja/nova-loja', '/loja/another', '/loja/nova-loja/pagina/sobre', '/produto/lavadora', '#colecao-one', 'mailto:email@example.test']) expect(canonicalStorefrontHref(href)).toBe(href);
   });
+  it('removes only the root tracking selector and retains campaign bytes, duplicates and anchors', () => {
+    const query = 'utm_source=facebook&utm_campaign=one%20two%2Bthree&fbclid=abc%2Fdef&utm_term=&utm_term=again';
+    expect(storefrontAliasHref(`/rastrear-pedido?utm_source=facebook&loja=praxy&${query.split('&').slice(1).join('&')}#consulta`)).toBe(`/rastrear-pedido?${query}#consulta`);
+    for (const method of ['GET', 'HEAD']) {
+      const response = legacyStorefrontRedirect(new Request(`https://vivellar.vercel.app/rastrear-pedido?loja=praxy&${query}`, { method }));
+      expect(response?.status).toBe(308);
+      expect(response?.headers.get('Location')).toBe(`/rastrear-pedido?${query}`);
+    }
+    expect(storefrontAliasHref('/rastrear-pedido?loja=praxy&loja=praxy')).toBe('/rastrear-pedido');
+    expect(storefrontAliasHref('/rastrear-pedido?loja=praxy&utm_campaign=loja%3Dpraxy')).toBe('/rastrear-pedido?utm_campaign=loja%3Dpraxy');
+    expect(canonicalStorefrontHref('https://vivellar.vercel.app/rastrear-pedido?loja=praxy&utm_source=ad')).toBe('https://vivellar.vercel.app/rastrear-pedido?utm_source=ad');
+    expect(canonicalStorefrontHref('/rastrear-pedido?loja=praxy')).toBe('/rastrear-pedido');
+  });
+  it('leaves advertised product URLs, other pages and stores untouched', () => {
+    const paths = ['/produto/mini-maquina-de-costura', '/produto/mini-maquina-de-lavar-roupas-1-2-kg-5-programas', '/', '/checkout-v1', '/politica-de-entrega'];
+    for (const path of paths) {
+      const href = `${path}?loja=praxy&utm_source=facebook&utm_campaign=one%20two&fbclid=abc`;
+      expect(storefrontAliasHref(href)).toBeNull();
+      expect(canonicalStorefrontHref(href)).toBe(href);
+      expect(legacyStorefrontRedirect(new Request(`https://vivellar.vercel.app${href}`))).toBeNull();
+    }
+    for (const href of ['/rastrear-pedido', '/rastrear-pedido?loja=other', '/rastrear-pedido?loja=praxy-other', '/rastrear-pedido?loja=praxy&loja=other']) {
+      expect(storefrontAliasHref(href)).toBeNull();
+      expect(canonicalStorefrontHref(href)).toBe(href);
+    }
+    const external='https://external.test/rastrear-pedido?loja=praxy';
+    expect(canonicalStorefrontHref(external)).toBe(external);
+    expect(legacyStorefrontRedirect(new Request('https://vivellar.vercel.app/rastrear-pedido?loja=praxy', { method: 'POST' }))).toBeNull();
+  });
 });
