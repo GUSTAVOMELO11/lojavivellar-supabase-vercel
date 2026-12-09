@@ -173,6 +173,8 @@ export const customSectionSchema = z.object({
   value_size: int(18, 64).optional(),
   /** Como utilizar: rótulo antes do número ("Etapa 1"). */
   step_label: z.string().max(30).optional(),
+  /** Peso dos números na lista de etapas. Ausente mantém o padrão leve existente. */
+  number_weight: weight.optional(),
   /** Tamanho do título de cada cartão/benefício/etapa. Vazio = tamanho padrão do layout. */
   item_title_size: int(14, 28).optional(),
   /** Espaço entre o cabeçalho da seção e o conteúdo. Vazio = 24 px. */

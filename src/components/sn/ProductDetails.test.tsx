@@ -35,6 +35,25 @@ describe('conteúdo dentro de Detalhes do produto', () => {
     expect(container.querySelector('[data-custom-section]')).toBeNull();
     expect(container.querySelector('[data-product-description]')?.innerHTML).toBe(oldHtml);
   });
+
+  it('does not append an empty legacy description after an edited landing page', () => {
+    const blank = '<h3 align="left"><br></h3><div><p>&nbsp;</p></div><div><br></div>';
+    const { container } = render(<ProductDetails product={{ catalog: { description_html: blank }, description: [] }} sections={sections} area={page} />);
+    expect(container.querySelector('[data-custom-section]')).not.toBeNull();
+    expect(container.querySelector('[data-product-description]')).toBeNull();
+  });
+
+  it('retains the previous layout for blank descriptions without custom sections', () => {
+    const blank = '<p><br></p>';
+    const { container } = render(<ProductDetails product={{ catalog: { description_html: blank }, description: [] }} />);
+    expect(container.querySelector('[data-product-description]')?.innerHTML).toBe(blank);
+  });
+
+  it('preserves image-only descriptions after custom content', () => {
+    const { container } = render(<ProductDetails product={{ catalog: { description_html: '<p><img src="/existing-photo.webp"></p>' }, description: [] }} sections={sections} area={page} />);
+    expect(container.querySelector('[data-product-description] img')).toHaveAttribute('src', '/existing-photo.webp');
+  });
+
   it('preserves headings, paragraphs and media while deferring description images', () => {
     const html = '<p>Texto anterior</p><h1 data-rich-heading="true">Título 1</h1><h2 data-rich-heading="true">Título 2</h2><h3 data-rich-heading="true">Título 3</h3><p><img src="/foto.webp"></p><p>Texto posterior</p>';
     const { container } = render(<ProductDetails product={{ catalog: { description_html: html }, description: [] }} />);

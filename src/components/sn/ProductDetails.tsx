@@ -27,7 +27,12 @@ export function ProductDetails({ product, sections = [], area = null, preview = 
   preview?: boolean;
   assistance?: { storeId: string; productId: string } | undefined;
 }) {
-  const html = product.catalog?.description_html;
+  const savedHtml = product.catalog?.description_html;
+  // Old editor drafts may retain empty paragraphs after an otherwise complete landing page.
+  const blankAfterSections = sections.length > 0 && savedHtml && !savedHtml
+    .replace(/<\/?(?:p|div|span|br|h[1-6])\b[^>]*>/gi, '')
+    .replace(/&nbsp;|&#160;|&#xa0;/gi, ' ').trim();
+  const html = blankAfterSections ? undefined : savedHtml;
   if (!html && !product.description?.length && !sections.length) return null;
   return (
     <div data-product-details="">

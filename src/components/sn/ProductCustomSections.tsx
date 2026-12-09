@@ -524,7 +524,7 @@ function CustomSectionView({ section: s, preview, assistance }: { section: Custo
           <ol data-steps-list="" className="flex flex-col" style={{ textAlign: 'left' }}>
             {items.map((it, i) => (
               <li key={it.id} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-5 py-5 md:gap-x-8 md:py-6" style={{ borderTop: `1px solid ${border}` }}>
-                <span className="min-w-[2ch] leading-none tabular-nums" style={{ color: s.icon_color ?? st.accent_color, fontSize: s.value_size ?? 34, fontWeight: 300, ...(st.font === 'poppins' ? { fontFamily: POPPINS_STACK } : {}) }}>{stepNumber(i)}</span>
+                <span className="min-w-[2ch] leading-none tabular-nums" style={{ color: s.icon_color ?? st.accent_color, fontSize: s.value_size ?? 34, fontWeight: s.number_weight ?? 300, ...(st.font === 'poppins' ? { fontFamily: POPPINS_STACK } : {}) }}>{stepNumber(i)}</span>
                 <div className="min-w-0">
                   {it.title && <p data-custom-title className="font-bold leading-snug" style={{ ...(st.font === 'poppins' ? { fontFamily: POPPINS_STACK, fontWeight: 700 } : {}), color: st.title_color, fontSize: resolveItemTitleSize(s, 17) }}>{it.title}</p>}
                   {it.text && <p className="mt-1 whitespace-pre-line leading-relaxed" style={{ color: st.text_color, fontSize: Math.max(12, st.text_size - 1) }}>{it.text}</p>}
