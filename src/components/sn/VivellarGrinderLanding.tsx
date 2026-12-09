@@ -1,3 +1,4 @@
+import { VivellarGrinderDemo } from "./VivellarGrinderDemo";
 import "./vivellar-grinder-landing.css";
 
 export function VivellarGrinderLanding() {
@@ -20,18 +21,10 @@ export function VivellarGrinderLanding() {
               quantidade que a receita pede, sem depender da carne já moída. Da primeira porção à
               linguiça feita com seu tempero.
             </p>
+            <p className="note">Demonstração com um modelo semelhante.</p>
           </div>
           <figure className="art hero-art">
-            <div className="demo-frame">
-              <img
-                src="/product-landings/moedor/01-moedor-carne-e-linguica.webp"
-                width="1000"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-                alt="Moedor elétrico prateado e preto, ao lado de uma porção de carne saindo pelo bocal."
-              />
-            </div>
+            <VivellarGrinderDemo />
           </figure>
         </div>
       </section>

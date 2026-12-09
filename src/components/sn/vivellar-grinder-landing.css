@@ -185,3 +185,33 @@
     margin-bottom: 1.65rem;
   }
 }
+
+.vivellar-grinder-landing .hero-art {
+  border: none;
+}
+
+.vivellar-grinder-landing .demo-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.vivellar-grinder-landing .demo-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.vivellar-grinder-landing .demo-frame video[data-started] {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivellar-grinder-landing .demo-frame video[data-started] {
+    visibility: hidden;
+  }
+}

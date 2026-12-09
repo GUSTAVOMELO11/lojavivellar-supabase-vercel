@@ -16,12 +16,23 @@ describe("Vivellar's electric grinder description", () => {
     expect(isVivellarGrinderLanding("other-store", slug)).toBe(false);
   });
 
-  it("renders accessible editorial content, with no CTA or unverified video", () => {
+  it("renders accessible editorial content, with no CTA or video download on first render", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent).toContain("Moa em casa.");
-    expect(doc.querySelector("h1, button, a, form, script, iframe, video")).toBeNull();
+    expect(doc.querySelector("h1, button, a, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).not.toMatch(/(?:500|1500)\s*W/i);
+    const video = doc.querySelector("video")!;
+    expect(video.getAttribute("preload")).toBe("none");
+    expect(video.getAttribute("src")).toBeNull();
+    expect(video.querySelector("source")).toBeNull();
+    expect(video.getAttribute("width")).toBe("480");
+    expect(video.getAttribute("height")).toBe("480");
+    for (const attr of ["loop", "muted", "playsinline", "controls"]) {
+      expect(video.hasAttribute(attr)).toBe(true);
+    }
+    expect(doc.body.textContent).toContain("Demonstração com um modelo semelhante.");
+    expect(statSync("public/product-landings/moedor/demo-quadrado.mp4").size).toBeLessThan(300_000);
     const images = [...doc.images];
     expect(images).toHaveLength(8);
     const paths = images.map((img) => img.getAttribute("src")!);
