@@ -1,3 +1,4 @@
+import { GRINDER_DEMO_PHOTO } from "@/lib/vivellar-grinder-gallery";
 import { useEffect, useRef } from "react";
 
 const DEMO_URL = "/product-landings/moedor/demo-quadrado.mp4";
@@ -76,7 +77,7 @@ export function VivellarGrinderDemo() {
   return (
     <div className="demo-frame">
       <img
-        src="/product-landings/moedor/01-moedor-carne-e-linguica.webp"
+        {...GRINDER_DEMO_PHOTO}
         width="1000"
         height="1000"
         loading="lazy"

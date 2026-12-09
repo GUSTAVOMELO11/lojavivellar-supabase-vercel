@@ -1,3 +1,5 @@
+import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
+import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
@@ -19,6 +21,10 @@ export const Route = createFileRoute("/produto/$slug")({
   headers: ({ loaderData }) => loaderData?.product?.id && loaderData.store?.id ? { 'X-Storefront-Document': 'product' } : {},
   head: ({ loaderData }) => {
     const first = loaderData?.product?.media?.find((m: { type?: string }) => m.type !== "video") as { url?: string } | undefined;
+    const grinderHero = first?.url && loaderData?.store?.id && loaderData.product?.media?.[0]?.type === "image" &&
+      isVivellarGrinderLanding(loaderData.store.id, loaderData.product.slug)
+      ? vivellarGrinderGalleryImage(first.url)?.image
+      : undefined;
     const title = loaderData?.product?.title ?? "Produto";
     const description =
       loaderData?.product?.subtitle ??
@@ -34,7 +40,7 @@ export const Route = createFileRoute("/produto/$slug")({
         ...(first?.url?.startsWith('https://') ? [{ property: 'og:image', content: first.url }, { name: 'twitter:image', content: first.url }] : []),
       ],
       links: first?.url
-        ? [{ rel: "preload", as: "image", href: sizedImage(first.url, 720), imageSrcSet: imageSrcSet(first.url), imageSizes: "(min-width: 520px) 520px, 100vw", fetchPriority: "high" }]
+        ? [{ rel: "preload", as: "image", href: grinderHero?.src ?? sizedImage(first.url, 720), imageSrcSet: grinderHero?.srcSet ?? imageSrcSet(first.url), imageSizes: grinderHero?.sizes ?? "(min-width: 520px) 520px, 100vw", fetchPriority: "high" }]
         : [],
     };
   },

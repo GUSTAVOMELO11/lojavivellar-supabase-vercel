@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { GalleryVideo } from "@/components/product/GalleryVideo";
+import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import type { Media } from "@/lib/product-types";
 import { GALLERY_CARD_DEFAULTS, GALLERY_THUMB_ACCENT, galleryCardStyle } from "@/lib/product-gallery";
@@ -11,7 +12,7 @@ type Thumbs = { accent: string; border: string };
 /**
  * Galeria de fotos e vídeos com deslize, setas, contador e miniaturas.
  */
-export function SnGallery({ media: sourceMedia, imageSelection, title, card = galleryCardStyle(GALLERY_CARD_DEFAULTS), thumbs = { accent: GALLERY_THUMB_ACCENT, border: GALLERY_CARD_DEFAULTS.border_color } }: { media: Media[]; imageSelection?: { url: string } | undefined; title: string; card?: CSSProperties | null; thumbs?: Thumbs }) {
+export function SnGallery({ media: sourceMedia, imageSelection, title, optimizeGrinder = false, card = galleryCardStyle(GALLERY_CARD_DEFAULTS), thumbs = { accent: GALLERY_THUMB_ACCENT, border: GALLERY_CARD_DEFAULTS.border_color } }: { media: Media[]; imageSelection?: { url: string } | undefined; title: string; optimizeGrinder?: boolean; card?: CSSProperties | null; thumbs?: Thumbs }) {
   const activeImage = imageSelection?.url;
   const rail = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -58,6 +59,7 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, card = ga
   if (!media.length) return <div className="aspect-square w-full bg-sn-panel" />;
 
   const many = media.length > 1;
+  const optimized = (url: string) => optimizeGrinder ? vivellarGrinderGalleryImage(url) : undefined;
 
   // Card opcional (Editor Visual): só envolve as fotos; navegação e vídeos seguem iguais.
   const railEl = (
@@ -68,9 +70,11 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, card = ga
               <GalleryVideo media={m} active={i === index} />
             ) : (
               <img
-                src={sizedImage(m.url, 720)}
-                srcSet={imageSrcSet(m.url)}
-                sizes="(min-width: 1024px) 600px, 100vw"
+                {...(optimized(m.url)?.image ?? {
+                  src: sizedImage(m.url, 720),
+                  srcSet: imageSrcSet(m.url),
+                  sizes: "(min-width: 1024px) 600px, 100vw",
+                })}
                 alt={m.alt ?? `${title} — imagem ${i + 1}`}
                 loading={i === 0 ? "eager" : "lazy"}
                 onError={() => { if (m.url === activeImage) setFailedImage(m.url); }}
@@ -117,7 +121,7 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, card = ga
                   style={{ border: `${active ? 2 : 1}px solid ${active ? thumbs.accent : thumbs.border}` }}
                 >
                   {thumb ? (
-                    <img src={sizedImage(thumb, 160)} alt="" loading="lazy" className="size-full object-contain p-1" />
+                    <img {...(optimized(thumb)?.thumb ?? { src: sizedImage(thumb, 160) })} alt="" loading="lazy" className="size-full object-contain p-1" />
                   ) : (
                     <span className="block size-full bg-sn-panel" />
                   )}
