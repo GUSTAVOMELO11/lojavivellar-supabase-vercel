@@ -35,10 +35,10 @@ describe('conteúdo dentro de Detalhes do produto', () => {
     expect(container.querySelector('[data-custom-section]')).toBeNull();
     expect(container.querySelector('[data-product-description]')?.innerHTML).toBe(oldHtml);
   });
-  it('retains selected heading levels and explicit formatting next to unchanged paragraphs and media', () => {
+  it('preserves headings, paragraphs and media while deferring description images', () => {
     const html = '<p>Texto anterior</p><h1 data-rich-heading="true">Título 1</h1><h2 data-rich-heading="true">Título 2</h2><h3 data-rich-heading="true">Título 3</h3><p><img src="/foto.webp"></p><p>Texto posterior</p>';
     const { container } = render(<ProductDetails product={{ catalog: { description_html: html }, description: [] }} />);
-    expect(container.querySelector('[data-product-description]')!.innerHTML).toBe(html);
+    expect(container.querySelector('[data-product-description]')!.innerHTML).toBe(html.replace('<img src="/foto.webp">', '<img src="/foto.webp" loading="lazy" decoding="async">'));
     expect(screen.getByRole('heading', { name: 'Título 1', level: 1 })).toHaveAttribute('data-rich-heading', 'true');
     expect(screen.getByRole('heading', { name: 'Título 2', level: 2 })).toHaveAttribute('data-rich-heading', 'true');
     expect(screen.getByRole('heading', { name: 'Título 3', level: 3 })).toHaveAttribute('data-rich-heading', 'true');
