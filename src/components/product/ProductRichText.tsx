@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, type HTMLAttributes } from 'react';
 import { sanitizeHtml } from '@/lib/sanitize-html';
 
-/** Shared product HTML: keeps native media and loads videos only as they become visible. */
+/** Shared product HTML: defers description images and plays videos only as they become visible. */
 export function ProductRichText({ html, ...props }: { html: string } & Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'dangerouslySetInnerHTML'>) {
   const root = useRef<HTMLDivElement>(null);
   // React 19 replaces innerHTML when this prop object changes, detaching observed players.
-  const clean = useMemo(() => ({ __html: sanitizeHtml(html) }), [html]);
+  const clean = useMemo(() => ({ __html: sanitizeHtml(html, { deferImages: true }) }), [html]);
   useEffect(() => {
     const videos = [...(root.current?.querySelectorAll('video') ?? [])];
     if (!videos.length) return;

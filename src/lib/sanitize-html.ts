@@ -46,7 +46,7 @@ function escapeText(s: string): string {
 }
 
 /** Remove tudo que não está na lista de permissões. Mantém o texto interno de tags desconhecidas. */
-export function sanitizeHtml(input: string): string {
+export function sanitizeHtml(input: string, { deferImages = false }: { deferImages?: boolean } = {}): string {
   if (!input) return "";
   let out = "";
   let i = 0;
@@ -128,6 +128,7 @@ export function sanitizeHtml(input: string): string {
         }
       }
     }
+    if (tag === "img" && deferImages) attrs.push('loading="lazy"', 'decoding="async"');
     if (tag === "a") attrs.push('rel="noopener noreferrer"');
     out += `<${tag}${attrs.length ? ` ${attrs.join(" ")}` : ""}${selfClosing ? (tag === "br" || tag === "hr" ? ">" : ">") : ">"}`;
   }

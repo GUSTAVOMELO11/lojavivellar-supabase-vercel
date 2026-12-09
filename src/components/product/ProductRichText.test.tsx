@@ -70,3 +70,21 @@ it('restores usable native controls if the browser blocks playback', async () =>
   expect(video.controls).toBe(true); expect(video).not.toHaveAttribute('role');
   fireEvent.click(video); expect(play).toHaveBeenCalledOnce();
 });
+
+it('defers description images in both server and hydrated markup without changing their layout', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const html = '<p>Descrição</p><img src="/foto.webp" alt="Costura" width="720" height="540" loading="eager" decoding="sync" style="max-width:100%;height:auto" onerror="evil()">';
+  const serverHtml = renderToStaticMarkup(<ProductRichText html={html} />);
+  expect(serverHtml).toContain('loading="lazy"');
+  expect(serverHtml).toContain('decoding="async"');
+  expect(serverHtml).not.toMatch(/eager|onerror/);
+  const { container } = render(<ProductRichText html={html} />);
+  const image = container.querySelector('img')!;
+  expect(image).toHaveAttribute('src', '/foto.webp');
+  expect(image).toHaveAttribute('alt', 'Costura');
+  expect(image).toHaveAttribute('width', '720');
+  expect(image).toHaveAttribute('height', '540');
+  expect(image.style.maxWidth).toBe('100%');
+  expect(image).toHaveAttribute('loading', 'lazy');
+  expect(image).toHaveAttribute('decoding', 'async');
+});
