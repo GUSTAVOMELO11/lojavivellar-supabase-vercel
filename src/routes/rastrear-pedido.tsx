@@ -6,6 +6,7 @@ import { getStoreSettings } from "@/lib/store.functions";
 import { requestTrackingCode, verifyTrackingCode } from "@/lib/tracking.functions";
 import { storePaletteVars } from "@/lib/store-palette";
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+import { useStoreFavicon } from "@/lib/store-favicon";
 
 import type { TrackingPageSettings } from "@/lib/product-types";
 import { pageAppearance } from '@/components/store/StorePageContent';
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/rastrear-pedido")({
 
 function TrackingPage() {
   const store = Route.useLoaderData();
+  useStoreFavicon(store.favicon_url);
   const page = store.pages?.find(p=>p.id==='tracking');
   const { loja } = Route.useSearch();
   const cfg: Required<TrackingPageSettings> = {
