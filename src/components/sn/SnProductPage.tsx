@@ -20,6 +20,8 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
+import { VivellarGrinderLanding } from "./VivellarGrinderLanding";
+import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
 import { resolvePaymentMethods } from '@/lib/payment-methods';
 import { withPaymentConditions } from '@/lib/store-discounts';
@@ -270,7 +272,9 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         <section className="px-4 lg:col-start-1 lg:px-0">
           {customAt("before_description")}
           <div data-editor-section="description" className="store-product-description mt-6" data-product-story={store.id === ROOT_STOREFRONT_ID && product.id === '6bd51b60-cc82-4b61-a91a-81afc97ab835' ? 'sewing' : undefined}>
-            <ProductDetails product={product} sections={sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />
+            {isVivellarGrinderLanding(store.id, product.slug)
+              ? <VivellarGrinderLanding />
+              : <ProductDetails product={product} sections={sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
               return chart?.content ? (

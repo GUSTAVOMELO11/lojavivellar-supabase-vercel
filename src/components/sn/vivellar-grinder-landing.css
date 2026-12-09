@@ -1,0 +1,187 @@
+.vivellar-grinder-landing {
+  container: vivellar-grinder / inline-size;
+  color-scheme: light;
+  --ink: #24160f;
+  --soft: #4d3e35;
+  --brand: #ff6500;
+  --accent: #a23805;
+  --cream: #fff3e8;
+  --paper: #fffdfb;
+  --edge: #f2d8c7;
+  --r: 1.2rem;
+}
+.vivellar-grinder-landing * {
+  box-sizing: border-box;
+}
+.vivellar-grinder-landing {
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.6 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  overflow-wrap: break-word;
+}
+.vivellar-grinder-landing .wrap {
+  width: min(calc(100% - 2rem), 69rem);
+  margin-inline: auto;
+}
+.vivellar-grinder-landing p,
+.vivellar-grinder-landing .headline,
+.vivellar-grinder-landing h2,
+.vivellar-grinder-landing dt,
+.vivellar-grinder-landing dd,
+.vivellar-grinder-landing dl,
+.vivellar-grinder-landing figure {
+  margin: 0;
+}
+.vivellar-grinder-landing img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vivellar-grinder-landing .hero {
+  background: radial-gradient(ellipse at 80% 0, #ffdfc6, transparent 68%), var(--cream);
+  border-bottom: 1px solid var(--edge);
+  padding-block: clamp(1.6rem, 5cqi, 3.35rem);
+}
+.vivellar-grinder-landing .feature,
+.vivellar-grinder-landing .duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.15rem;
+}
+.vivellar-grinder-landing .copy {
+  min-width: 0;
+}
+.vivellar-grinder-landing .headline,
+.vivellar-grinder-landing h2 {
+  line-height: 1.09;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  font-weight: 830;
+}
+.vivellar-grinder-landing .headline {
+  font-size: clamp(2.15rem, 8cqi, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  font-weight: 860;
+}
+.vivellar-grinder-landing .headline em {
+  color: #b23b06;
+  font-style: normal;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media not (forced-colors: active) {
+    .vivellar-grinder-landing .headline em {
+      background-image: linear-gradient(115deg, #a93808, #c84604);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+}
+[data-store-typography] .vivellar-grinder-landing h2:not(.headline),
+.vivellar-grinder-landing h2:not(.headline) {
+  font-size: clamp(1.55rem, 4cqi, 2.45rem);
+  color: #352016;
+}
+.vivellar-grinder-landing .copy > p,
+.vivellar-grinder-landing .intro > p {
+  color: var(--soft);
+  margin-top: 0.85rem;
+  max-width: 55ch;
+  line-height: 1.66;
+}
+.vivellar-grinder-landing .lead {
+  font-size: clamp(1rem, 2.45cqi, 1.16rem);
+}
+.vivellar-grinder-landing .lead strong {
+  color: var(--ink);
+}
+.vivellar-grinder-landing .art {
+  background: white;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+}
+.vivellar-grinder-landing .hero-art {
+  box-shadow: 0 0.8rem 2rem #6326001a;
+}
+.vivellar-grinder-landing .section {
+  padding-block: clamp(1.85rem, 5.5cqi, 3.4rem);
+}
+.vivellar-grinder-landing .intro {
+  margin-bottom: 1.25rem;
+}
+.vivellar-grinder-landing .duo {
+  align-items: stretch;
+}
+.vivellar-grinder-landing .tile figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.95rem 0.95rem;
+}
+.vivellar-grinder-landing .tile figcaption span,
+.vivellar-grinder-landing .faq dd,
+.vivellar-grinder-landing .mini dd {
+  color: var(--soft);
+}
+.vivellar-grinder-landing .tone {
+  background: var(--cream);
+  border-block: 1px solid var(--edge);
+}
+.vivellar-grinder-landing .mini,
+.vivellar-grinder-landing .faq {
+  margin-top: 1rem;
+}
+.vivellar-grinder-landing .mini > div {
+  padding: 0.55rem 0 0.6rem 0.85rem;
+  border-left: 3px solid var(--brand);
+  margin-top: 0.6rem;
+}
+.vivellar-grinder-landing .faq > div {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--edge);
+}
+.vivellar-grinder-landing dt {
+  font-weight: 790;
+}
+.vivellar-grinder-landing .note,
+.vivellar-grinder-landing .copy > .note {
+  font-size: 0.875rem;
+  color: var(--soft);
+  margin-top: 0.75rem;
+}
+@container vivellar-grinder (min-width: 34rem) {
+  .vivellar-grinder-landing .wrap {
+    width: min(calc(100% - 3.25rem), 69rem);
+  }
+  .vivellar-grinder-landing .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+@container vivellar-grinder (min-width: 43rem) {
+  .vivellar-grinder-landing .feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: clamp(1.25rem, 4cqi, 3.25rem);
+  }
+  .vivellar-grinder-landing .flipped > .art {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .vivellar-grinder-landing .flipped > .copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .vivellar-grinder-landing .intro {
+    margin-bottom: 1.65rem;
+  }
+}
