@@ -1,3 +1,4 @@
+import { homeCardProduct } from './home-card-catalog';
 import { cartItemsSchema } from './cart-items';
 import { CART_PRODUCT_COLUMNS, checkoutStoreSettings } from './cart-product-fields';
 import { publicStorePayload } from './public-store-payload';
@@ -233,6 +234,24 @@ export const listActiveProducts = createServerFn({ method: "GET" })
     sections: Product["sections"] | null;
   }>;
 });
+
+/** Slim projection for the standalone home, never the data used to purchase. */
+export const listHomeCardProducts = createServerFn({ method: "GET" })
+  .inputValidator((input: { storeId: string }) => z.object({ storeId: z.string().uuid() }).parse(input))
+  .handler(async ({ data: input }) => {
+    const { data, error } = await publicClient()
+      .from("products")
+      .select("id, slug, title, price, previous_price, media, rating, reviews_count, display, pix_discount_percent:sections->pix_discount_percent")
+      .eq("active", true)
+      .eq("store_id", input.storeId)
+      .order("sort_order", { ascending: true });
+    // Keep existing public catalog behavior if a PostgREST instance rejects JSON projection.
+    if (error) {
+      const products = await listActiveProducts({ data: input });
+      return products.map(row => homeCardProduct({ ...row, pix_discount_percent: row.sections?.pix_discount_percent }));
+    }
+    return (data ?? []).map(row => homeCardProduct(row as Parameters<typeof homeCardProduct>[0]));
+  });
 
 const orderInput = z.object({
   store_id: z.string().uuid().optional(),

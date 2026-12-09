@@ -71,7 +71,7 @@ export function resolveCollections(home: HomeSettings, products: HomeProduct[]) 
 
 const BENEFIT_ICONS = [Truck, ShieldCheck, BadgeCheck, Headphones];
 
-export function SnHome({ store: inputStore, products, bannerDevice, preview = false }: { store: StoreSettings; products: HomeProduct[]; bannerDevice?: "mobile" | "desktop" | undefined; preview?: boolean }) {
+export function SnHome({ store: inputStore, products, bannerDevice, preview = false, shareHomeCards = false }: { store: StoreSettings; products: HomeProduct[]; bannerDevice?: "mobile" | "desktop" | undefined; preview?: boolean; shareHomeCards?: boolean }) {
   const store = prepareStoreAssistance(prepareStoreInfoBadges(applyStorePalette(inputStore)));
   const home = { ...DEFAULT_HOME, ...(store.home ?? {}) };
   const cleanCart = cartDrawerClean(store.home?.cart_drawer) && !preview;
@@ -100,7 +100,7 @@ export function SnHome({ store: inputStore, products, bannerDevice, preview = fa
         if(custom?.type==='icon-benefits')return <IconBenefitsSection key={custom.id} section={custom} device={bannerDevice}/>;
         if(custom?.type==='service-locator')return <ServiceLocatorSection key={custom.id} section={custom} storeId={store.id} preview={preview}/>;
         if(custom?.type==='testimonials')return <TestimonialsSection key={custom.id} section={custom} storeId={store.id} products={products} device={bannerDevice} preview={preview}/>;
-        if(custom)return <HomeCollectionSection key={custom.id} section={custom} store={store} products={products} device={bannerDevice} preview={preview}/>;
+        if(custom)return <HomeCollectionSection key={custom.id} section={custom} store={store} products={products} device={bannerDevice} preview={preview} shareHomeCards={shareHomeCards}/>;
         return <div key={sectionId}>
         {sectionId === "home-banner" && <>
         <section data-editor-section="home-banner" className="home-banner-section" style={bannerSpacingStyle} data-ticker-next={sectionIds[sectionIndex + 1] === 'home-marquee' && home.marquee_enabled ? 'true' : 'false'}>

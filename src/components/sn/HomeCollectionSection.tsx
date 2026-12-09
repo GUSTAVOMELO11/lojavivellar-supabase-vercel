@@ -1,5 +1,5 @@
 import { collectionSectionBackground, resolveHomeSectionTypography } from '@/lib/home-sections';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,16 +10,38 @@ import type { HomeProduct } from './SnHome';
 import { canonicalStorefrontHref } from '@/lib/storefront-urls';
 import { CompleteProductCard } from './CompleteProductCard';
 
-export function CollectionLayout({config, children, allowBars=false, activeColor}: {config: SectionLayout; children: ReactNode[]; allowBars?:boolean; activeColor?:string|undefined}) {
+const DESKTOP_QUERY = '(min-width: 768px)';
+function subscribeDesktop(change: () => void) {
+  if (!window.matchMedia) return () => {};
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener('change', change);
+  return () => query.removeEventListener('change', change);
+}
+const desktopSnapshot = () => window.matchMedia?.(DESKTOP_QUERY).matches ?? false;
+const mobileServerSnapshot = () => false;
+const noBreakpointSubscription = () => () => {};
+const layoutColumns = (config: SectionLayout) => config.mode === 'list' ? 1 : config.columns;
+type SharedLayout = { desktop: SectionLayout; mobileCount: number; desktopCount: number };
+
+export function CollectionLayout({config: mobile, children, allowBars=false, activeColor, shared}: {config: SectionLayout; children: ReactNode[]; allowBars?:boolean; activeColor?:string|undefined; shared?: SharedLayout}) {
+  const desktop = useSyncExternalStore(shared ? subscribeDesktop : noBreakpointSubscription, shared ? desktopSnapshot : mobileServerSnapshot, mobileServerSnapshot);
+  const config = desktop && shared ? shared.desktop : mobile;
+  const count = shared ? (desktop ? shared.desktopCount : shared.mobileCount) : children.length;
+  const slides = shared ? (desktop ? '.collection-layout-slide:not([data-hide-desktop])' : '.collection-layout-slide:not([data-hide-mobile])') : undefined;
   const [reduced, setReduced]=useState(false);
   const [selected,setSelected]=useState(0), [snaps,setSnaps]=useState<number[]>([]);
-  const [viewport,api]=useEmblaCarousel({align:'start', containScroll:'trimSnaps', loop:config.autoplay, watchDrag:config.touch, duration:reduced?0:config.speed/20, active:config.mode==='carousel'});
-  useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');setReduced(media.matches);const update=()=>setReduced(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
+  const [viewport,api]=useEmblaCarousel({align:'start', containScroll:'trimSnaps', loop:config.autoplay, watchDrag:config.touch, duration:reduced?0:config.speed/20, active:config.mode==='carousel', ...(slides ? { slides } : {})});
+  useEffect(()=>{const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');if(!media)return;setReduced(media.matches);const update=()=>setReduced(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
   useEffect(()=>{if(!api)return; const update=()=>{setSelected(api.selectedScrollSnap());setSnaps(api.scrollSnapList());};update();api.on('select',update);api.on('reInit',update);return()=>{api.off('select',update);api.off('reInit',update);};},[api]);
-  useEffect(()=>{if(!api||!config.autoplay||config.mode!=='carousel'||reduced||children.length<=config.columns)return;const timer=window.setInterval(()=>api.scrollNext(),config.interval);return()=>window.clearInterval(timer);},[api,config.autoplay,config.mode,config.interval,config.columns,children.length,reduced]);
+  useEffect(()=>{if(!api||!config.autoplay||config.mode!=='carousel'||reduced||count<=config.columns)return;const timer=window.setInterval(()=>api.scrollNext(),config.interval);return()=>window.clearInterval(timer);},[api,config.autoplay,config.mode,config.interval,config.columns,count,reduced]);
   const bars=allowBars&&config.indicators?.style==='bars';
   const indicators={...DEFAULT_COLLECTION_INDICATORS,...config.indicators};
-  const vars={'--collection-columns':config.mode==='list'?1:config.columns,'--collection-gap':`${config.gap}px`,
+  const vars={'--collection-columns':layoutColumns(config),'--collection-gap':`${config.gap}px`,
+    ...(shared ? {
+      '--home-columns-mobile': layoutColumns(mobile), '--home-gap-mobile': `${mobile.gap}px`,
+      '--home-columns-desktop': layoutColumns(shared.desktop), '--home-gap-desktop': `${shared.desktop.gap}px`,
+      '--home-touch-mobile': mobile.touch ? 'pan-y' : 'auto', '--home-touch-desktop': shared.desktop.touch ? 'pan-y' : 'auto',
+    } : {}),
     ...(bars?{
       '--collection-indicator-active':indicators.active_color||activeColor||'var(--collection-indicator-active-default)',
       '--collection-indicator-inactive':indicators.inactive_color||'var(--collection-indicator-inactive-default)',
@@ -28,17 +50,21 @@ export function CollectionLayout({config, children, allowBars=false, activeColor
       '--collection-indicator-radius':`${indicators.radius}px`,
     }:{}),
   } as CSSProperties;
-  if(config.mode!=='carousel')return <div className="collection-layout-grid" style={vars}>{children}</div>;
-  return <div className="min-w-0" style={vars}>
-    <div ref={viewport} className={`overflow-hidden ${config.touch?'touch-pan-y':''}`}><div className="collection-layout-track">{children.map((child,i)=><div key={i} className="collection-layout-slide">{child}</div>)}</div></div>
-    {(config.arrows||config.dots)&&(bars?snaps.length>1:children.length>config.columns)&&<div className={bars?'collection-bars-navigation':'mt-4 flex items-center justify-center gap-3'}>
+  if(!shared && config.mode!=='carousel')return <div className="collection-layout-grid" style={vars}>{children}</div>;
+  return <div className="min-w-0" style={vars} data-shared-home-cards={shared ? '' : undefined} data-mobile-mode={shared ? mobile.mode : undefined} data-desktop-mode={shared?.desktop.mode}>
+    <div ref={viewport} className={shared ? 'shared-home-viewport' : `overflow-hidden ${config.touch?'touch-pan-y':''}`}>
+      <div className={shared ? 'shared-home-track' : 'collection-layout-track'}>
+        {children.map((child,i)=><div key={i} className="collection-layout-slide" data-hide-mobile={shared && i>=shared.mobileCount ? '' : undefined} data-hide-desktop={shared && i>=shared.desktopCount ? '' : undefined}>{child}</div>)}
+      </div>
+    </div>
+    {config.mode==='carousel'&&(config.arrows||config.dots)&&(bars?snaps.length>1:count>config.columns)&&<div data-home-carousel-controls={shared ? '' : undefined} className={bars?'collection-bars-navigation':'mt-4 flex items-center justify-center gap-3'}>
       {config.arrows&&<Button variant="outline" size="icon" className="size-8" aria-label="Elementos anteriores" title="Anterior" onClick={()=>api?.scrollPrev()}><ChevronLeft size={16}/></Button>}
       {config.dots&&(bars?<div className="collection-bars" role="group" aria-label="Posições do carrossel">{snaps.map((_,i)=><Button key={i} variant="ghost" size="icon" className="collection-bar-control" aria-label={`Ir para posição ${i+1}`} aria-current={selected===i?'true':undefined} title={`Posição ${i+1}`} onClick={()=>api?.scrollTo(i)}><span className="collection-bar"/></Button>)}</div>:<div className="flex flex-wrap justify-center gap-1">{snaps.map((_,i)=><Button key={i} variant="ghost" size="icon" className="size-6" aria-label={`Ir para posição ${i+1}`} onClick={()=>api?.scrollTo(i)}><span className={`size-1.5 rounded-full ${selected===i?'bg-foreground':'bg-muted-foreground/40'}`}/></Button>)}</div>)}
       {config.arrows&&<Button variant="outline" size="icon" className="size-8" aria-label="Próximos elementos" title="Próximo" onClick={()=>api?.scrollNext()}><ChevronRight size={16}/></Button>}
     </div>}
   </div>;
 }
-export function HomeCollectionSection({section, store, products, device, preview=false, fullCollection=false, headingAs: Heading='h2', headingPrefix, beforeProducts, emptyContent}: {section: HomeSection; store: StoreSettings; products: HomeProduct[]; device?: 'mobile'|'desktop'|undefined; preview?: boolean; fullCollection?: boolean; headingAs?: 'h1'|'h2'; headingPrefix?: ReactNode; beforeProducts?: ReactNode; emptyContent?: ReactNode}) {
+export function HomeCollectionSection({section, store, products, device, preview=false, fullCollection=false, shareHomeCards=false, headingAs: Heading='h2', headingPrefix, beforeProducts, emptyContent}: {section: HomeSection; store: StoreSettings; products: HomeProduct[]; device?: 'mobile'|'desktop'|undefined; preview?: boolean; fullCollection?: boolean; shareHomeCards?: boolean; headingAs?: 'h1'|'h2'; headingPrefix?: ReactNode; beforeProducts?: ReactNode; emptyContent?: ReactNode}) {
   section = resolveHomeSectionTypography(section);
   const collections=store.home?.collections??[];
   const cards=visibleCollectionCards(section,collections);
@@ -46,7 +72,12 @@ export function HomeCollectionSection({section, store, products, device, preview
   const ownedIds=new Set(collection?.product_ids??[]);
   // Full pages supply their filtered, sorted batch. Home keeps catalog order.
   const selectedProducts=(d:'mobile'|'desktop')=>fullCollection?products.filter(p=>ownedIds.has(p.id)):sectionProducts(section,collections,products,d);
-  const hasContent=section.type==='collection-list'?cards.length>0:selectedProducts('desktop').length>0||selectedProducts('mobile').length>0;
+  const mobileProducts = selectedProducts('mobile');
+  const desktopProducts = selectedProducts('desktop');
+  const allProducts = mobileProducts.length > desktopProducts.length ? mobileProducts : desktopProducts;
+  const shared = shareHomeCards && !device && !preview && !fullCollection && section.type==='featured-collection'
+    && mobileProducts.every((p,i)=>p.id===allProducts[i]?.id) && desktopProducts.every((p,i)=>p.id===allProducts[i]?.id);
+  const hasContent=section.type==='collection-list'?cards.length>0:allProducts.length>0;
   if(!section.enabled||(!hasContent&&!preview&&!beforeProducts))return null;
   const vars={
     '--collection-card-bg':section.background||'var(--card)', '--collection-card-text':section.text_color||'var(--foreground)',
@@ -70,8 +101,12 @@ export function HomeCollectionSection({section, store, products, device, preview
     {beforeProducts}
     <div className={(section.show_title&&title)||(section.show_subtitle&&section.subtitle)?'collection-section-content':''}>
       {!hasContent?(emptyContent??(preview?<div className="border border-dashed border-border p-8 text-center text-sm text-muted-foreground">{section.type==='collection-list'?'Adicione uma coleção':'Selecione uma coleção com produtos'}</div>:null)):
+      shared ? <CollectionLayout config={section.mobile} shared={{ desktop: section.desktop, mobileCount: mobileProducts.length, desktopCount: desktopProducts.length }} allowBars activeColor={store.home?.collection_icon_color}>
+        {allProducts.map(p=><CompleteProductCard key={p.id} product={p} compare={section.show_compare} discount={section.show_discount} store={store} style={section.card_style}
+          imageSizes={`auto, (min-width: 1152px) ${Math.ceil(1152 / layoutColumns(section.desktop))}px, (min-width: 768px) ${Math.ceil(100 / layoutColumns(section.desktop))}vw, ${Math.ceil(100 / layoutColumns(section.mobile))}vw`}/>)}
+      </CollectionLayout> :
       (device?[device]:['mobile','desktop'] as const).map(d=><div key={d} className={device?'min-w-0':d==='mobile'?'min-w-0 md:hidden':'hidden min-w-0 md:block'}>
-        <CollectionLayout config={section[d]} allowBars={section.type==='featured-collection'} activeColor={store.home?.collection_icon_color}>{section.type==='collection-list'?cards.map(({card,collection:c})=><CollectionTile key={card.id} card={card} collection={c} section={section} storeSlug={store.slug}/>):selectedProducts(d).map(p=><CompleteProductCard key={p.id} product={p} compare={section.show_compare} discount={section.show_discount} store={store} style={section.card_style} preview={preview} imageSizes={`auto, (min-width: 1152px) ${Math.ceil(1152 / (section[d].mode === 'list' ? 1 : section[d].columns))}px, ${Math.ceil(100 / (section[d].mode === 'list' ? 1 : section[d].columns))}vw`}/>)}</CollectionLayout>
+        <CollectionLayout config={section[d]} allowBars={section.type==='featured-collection'} activeColor={store.home?.collection_icon_color}>{section.type==='collection-list'?cards.map(({card,collection:c})=><CollectionTile key={card.id} card={card} collection={c} section={section} storeSlug={store.slug}/>):(d==='mobile'?mobileProducts:desktopProducts).map(p=><CompleteProductCard key={p.id} product={p} compare={section.show_compare} discount={section.show_discount} store={store} style={section.card_style} preview={preview} imageSizes={`auto, (min-width: 1152px) ${Math.ceil(1152 / (section[d].mode === 'list' ? 1 : section[d].columns))}px, ${Math.ceil(100 / (section[d].mode === 'list' ? 1 : section[d].columns))}vw`}/>)}</CollectionLayout>
       </div>)}
     </div>
     {!fullCollection&&section.type==='featured-collection'&&section.show_more&&collection&&hasContent&&<div className="mt-6 flex justify-center"><Button asChild className="collection-more-button min-h-11 min-w-36 px-6 font-semibold"><a data-store-button href={collectionPath(store.slug,collection)}>{section.more_label||'Ver mais'}</a></Button></div>}

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const api = vi.hoisted(() => ({ store: vi.fn(), products: vi.fn() }));
-vi.mock('./store.functions', () => ({ getStoreSettings: api.store, listActiveProducts: api.products }));
+vi.mock('./store.functions', () => ({ getStoreSettings: api.store, listHomeCardProducts: api.products }));
 vi.mock('@/components/sn/SnHome', () => ({ SnHome: () => null }));
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (options: unknown) => ({ options }) }));
 import { Route } from '../routes/index';

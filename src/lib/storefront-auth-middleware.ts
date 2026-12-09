@@ -1,11 +1,11 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getStorePixel, getStoreUtmifyScripts } from "./public-tracking.functions";
-import { getCartProducts, getCheckoutProduct, getFeaturedProduct, getMoreReviews, getProductBySlug, getStoreSettings, listActiveProducts, listHomeReviewSources } from "./store.functions";
+import { getCartProducts, getCheckoutProduct, getFeaturedProduct, getMoreReviews, getProductBySlug, getStoreSettings, listActiveProducts, listHomeCardProducts, listHomeReviewSources } from "./store.functions";
 
 // These GET handlers already use anonymous, store-scoped database reads and do
 // not consume an authenticated context. Do not include orders, payment calls,
 // previews, administrative reads or any mutation in this list.
-const publicReads = [getStorePixel, getStoreUtmifyScripts, getCartProducts, getCheckoutProduct, getFeaturedProduct, getMoreReviews, getProductBySlug, getStoreSettings, listActiveProducts, listHomeReviewSources];
+const publicReads = [getStorePixel, getStoreUtmifyScripts, getCartProducts, getCheckoutProduct, getFeaturedProduct, getMoreReviews, getProductBySlug, getStoreSettings, listActiveProducts, listHomeCardProducts, listHomeReviewSources];
 
 /** Keep the generated token attachment unchanged for every other server call.
  * Public browsing must not download/initialize the administrative login SDK. */

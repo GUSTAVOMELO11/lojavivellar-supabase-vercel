@@ -110,6 +110,27 @@ h3[data-rich-heading="true"] { --rich-heading-size: 1.25rem; }
 .collection-layout-grid { display: grid; grid-template-columns: repeat(var(--collection-columns), minmax(0, 1fr)); gap: var(--collection-gap); }
 .collection-layout-track { display: flex; gap: var(--collection-gap); }
 .collection-layout-slide { flex: 0 0 calc((100% - (var(--collection-columns) - 1) * var(--collection-gap)) / var(--collection-columns)); min-width: 0; }
+
+/* The public home shares one set of cards while keeping each viewport's layout. */
+[data-shared-home-cards] .shared-home-track { display: grid; grid-template-columns: repeat(var(--home-cols), minmax(0, 1fr)); gap: var(--home-gap); }
+[data-shared-home-cards] .shared-home-track > .collection-layout-slide { display: contents; }
+@media (width < 768px) {
+  [data-shared-home-cards] { --home-cols: var(--home-columns-mobile); --home-gap: var(--home-gap-mobile); }
+  [data-mobile-mode="carousel"] .shared-home-viewport { overflow: hidden; touch-action: var(--home-touch-mobile); }
+  [data-mobile-mode="carousel"] .shared-home-track { display: flex; }
+  [data-mobile-mode="carousel"] .shared-home-track > .collection-layout-slide { display: block; flex-basis: calc((100% - (var(--home-cols) - 1) * var(--home-gap)) / var(--home-cols)); }
+  [data-shared-home-cards] .shared-home-track > .collection-layout-slide[data-hide-mobile],
+  [data-mobile-mode]:not([data-mobile-mode="carousel"]) > [data-home-carousel-controls] { display: none; }
+}
+@media (min-width: 768px) {
+  [data-shared-home-cards] { --home-cols: var(--home-columns-desktop); --home-gap: var(--home-gap-desktop); }
+  [data-desktop-mode="carousel"] .shared-home-viewport { overflow: hidden; touch-action: var(--home-touch-desktop); }
+  [data-desktop-mode="carousel"] .shared-home-track { display: flex; }
+  [data-desktop-mode="carousel"] .shared-home-track > .collection-layout-slide { display: block; flex-basis: calc((100% - (var(--home-cols) - 1) * var(--home-gap)) / var(--home-cols)); }
+  [data-shared-home-cards] .shared-home-track > .collection-layout-slide[data-hide-desktop],
+  [data-desktop-mode]:not([data-desktop-mode="carousel"]) > [data-home-carousel-controls] { display: none; }
+}
+
 .collection-bars-navigation { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:var(--collection-indicator-distance); min-width:0; }
 .collection-bars-navigation > button { flex-shrink:0; }
 .collection-bars { display:flex; justify-content:center; gap:min(var(--collection-indicator-gap), 1%); min-width:0; flex:0 1 auto; max-width:100%; }

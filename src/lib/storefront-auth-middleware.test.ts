@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ attach: vi.fn() }));
 vi.mock("@/integrations/supabase/auth-attacher", () => ({ attachSupabaseAuth: { options: { client: mocks.attach } } }));
 vi.mock("./public-tracking.functions", () => ({ getStorePixel: { serverFnMeta: { id: "pixel" } }, getStoreUtmifyScripts: { serverFnMeta: { id: "utmify" } } }));
-vi.mock("./store.functions", () => Object.fromEntries(["getCartProducts", "getCheckoutProduct", "getFeaturedProduct", "getMoreReviews", "getProductBySlug", "getStoreSettings", "listActiveProducts", "listHomeReviewSources"].map(name => [name, { serverFnMeta: { id: name } }])));
+vi.mock("./store.functions", () => Object.fromEntries(["getCartProducts", "getCheckoutProduct", "getFeaturedProduct", "getMoreReviews", "getProductBySlug", "getStoreSettings", "listActiveProducts", "listHomeCardProducts", "listHomeReviewSources"].map(name => [name, { serverFnMeta: { id: name } }])));
 import { attachStorefrontAuth } from "./storefront-auth-middleware";
 
 const execute = attachStorefrontAuth.options.client!;
@@ -11,7 +11,7 @@ const context = (id: string, method: "GET" | "POST" = "GET") => ({ method, serve
 beforeEach(() => { vi.clearAllMocks(); mocks.attach.mockImplementation(options => options.next({ headers: { Authorization: "Bearer existing-session" } })); });
 
 describe("global client authentication boundary", () => {
-  it.each(["pixel", "utmify", "getCartProducts", "getCheckoutProduct", "getFeaturedProduct", "getMoreReviews", "getProductBySlug", "getStoreSettings", "listActiveProducts", "listHomeReviewSources"])("keeps the explicitly anonymous GET %s independent of the login client", async id => {
+  it.each(["pixel", "utmify", "getCartProducts", "getCheckoutProduct", "getFeaturedProduct", "getMoreReviews", "getProductBySlug", "getStoreSettings", "listActiveProducts", "listHomeCardProducts", "listHomeReviewSources"])("keeps the explicitly anonymous GET %s independent of the login client", async id => {
     const options = context(id);
     await execute(options);
     expect(options.next).toHaveBeenCalledExactlyOnceWith();
