@@ -171,12 +171,32 @@ export function VivellarGrinderLanding() {
           <h2 id="vivellar-moedor-duvidas">Dúvidas frequentes</h2>
           <dl className="faq">
             <div>
-              <dt>É para uso profissional?</dt>
-              <dd>Este moedor é indicado para uso doméstico.</dd>
+              <dt>Dá para moer frango ou só carne bovina?</dt>
+              <dd>Dá para moer carne bovina, suína e frango. Retire os ossos e corte a carne em pedaços que caibam no bocal.</dd>
             </div>
             <div>
-              <dt>O que conferir antes de ligar?</dt>
-              <dd>Confira na etiqueta se a voltagem do aparelho corresponde à da sua tomada.</dd>
+              <dt>Posso colocar a carne ainda congelada?</dt>
+              <dd>Não. Use carne descongelada e refrigerada. Para levar os pedaços até o bocal, use sempre o empurrador que acompanha o moedor.</dd>
+            </div>
+            <div>
+              <dt>Dá para fazer linguiça caseira com ele?</dt>
+              <dd>Sim. Depois de moer e temperar a carne, use o funil incluso para preencher a tripa.</dd>
+            </div>
+            <div>
+              <dt>Quais acessórios vêm com o moedor?</dt>
+              <dd>Acompanha três discos de moagem, um empurrador, um modelador de bolinhos e um funil para linguiça. Os discos permitem escolher entre uma moagem fina, média ou grossa.</dd>
+            </div>
+            <div>
+              <dt>Ele é bivolt ou preciso escolher a voltagem?</dt>
+              <dd>Você precisa escolher. O moedor tem versões de 110 V e 220 V. Selecione a que corresponde à sua tomada antes de comprar.</dd>
+            </div>
+            <div>
+              <dt>É para uso doméstico ou profissional?</dt>
+              <dd>É indicado para uso doméstico. Se for moer várias porções, siga os tempos de uso e de pausa indicados no manual do aparelho.</dd>
+            </div>
+            <div>
+              <dt>Como faço a limpeza depois de usar?</dt>
+              <dd>Desligue o moedor, retire da tomada e espere a lâmina parar. Retire as peças removíveis conforme o manual, lave-as separadamente e seque bem antes de guardar. Nunca mergulhe a base com motor em água.</dd>
             </div>
           </dl>
         </div>
