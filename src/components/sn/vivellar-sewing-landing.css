@@ -19,6 +19,7 @@
 .vivellar-sewing-landing .tags li{padding:.4rem .75rem;border:1px solid #efc0a1;border-radius:2rem;color:#80300a;background:#fffdfb;font-size:.88rem;font-weight:700}
 .vivellar-sewing-landing .art{position:relative;border:1px solid #efc7ac;border-radius:clamp(.85rem,2cqi,1.45rem);overflow:hidden;background:#f9e3d2}
 .vivellar-sewing-landing .art img{display:block;width:100%;height:auto}
+.vivellar-sewing-landing .hero .demo-frame>video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#2a1b15}
 .vivellar-sewing-landing .hero .art{box-shadow:0 .9rem 2.45rem #73351022}
 .vivellar-sewing-landing .section{padding-block:clamp(2.2rem,6cqi,5rem)}
 .vivellar-sewing-landing .band{background:var(--warm);border-block:1px solid var(--line)}

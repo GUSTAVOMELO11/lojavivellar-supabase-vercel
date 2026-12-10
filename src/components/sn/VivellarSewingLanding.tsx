@@ -1,4 +1,5 @@
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+import { VivellarLazyDemo } from "./VivellarLazyDemo";
 import "./vivellar-sewing-landing.css";
 
 const SEWING_PRODUCT_ID = "6bd51b60-cc82-4b61-a91a-81afc97ab835";
@@ -20,7 +21,10 @@ export function VivellarSewingLanding() {
             <ul className="tags" aria-label="Destaques"><li>12 tipos de ponto</li><li>Duas velocidades</li><li>Luz LED</li></ul>
           </div>
           <figure className="art">
-            <img src="/product-landings/costura/maquina.webp" srcSet="/product-landings/costura/maquina-520.webp 520w, /product-landings/costura/maquina.webp 1000w" sizes="(min-width: 1024px) 560px, calc(100vw - 72px)" width="1000" height="1000" alt="Mini máquina de costura branca com detalhes lilás, seletor de velocidade, luz LED e botão de retrocesso." loading="lazy" decoding="async" />
+            <VivellarLazyDemo
+              videoUrl="/product-landings/costura/demonstracao-costura.mp4"
+              videoLabel="Demonstração da mini máquina costurando tecidos verde e preto"
+            />
           </figure>
         </div>
       </section>

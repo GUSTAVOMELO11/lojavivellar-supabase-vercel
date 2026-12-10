@@ -16,13 +16,24 @@ describe("Vivellar sewing landing", () => {
     expect(isVivellarSewingLanding("other-store", id, slug, false)).toBe(false);
   });
 
-  it("keeps the approved headline, five sections and all six lightweight arts, with no checkout controls", () => {
+  it("keeps the approved headline, five sections and five lightweight arts and a video that does not preload, with no checkout controls", () => {
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(<VivellarSewingLanding />), "text/html");
     expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe("Pequenos consertos, grandes facilidades!");
     expect(doc.querySelectorAll(".vivellar-sewing-landing > section")).toHaveLength(5);
     expect(doc.querySelector("h1, a, button, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).toContain("O que vem na caixa");
-    expect(doc.images).toHaveLength(6);
+    expect(doc.images).toHaveLength(5);
+    expect(doc.querySelector(".hero img")).toBeNull();
+    const video = doc.querySelector(".hero video");
+    const videoSrc = "/product-landings/costura/demonstracao-costura.mp4";
+    expect(video?.getAttribute("src")).toBe(videoSrc);
+    expect(video?.getAttribute("preload")).toBe("none");
+    expect(video?.getAttribute("width")).toBe("480");
+    expect(video?.getAttribute("height")).toBe("480");
+    expect(video?.hasAttribute("poster")).toBe(false);
+    expect(video?.hasAttribute("controls")).toBe(true);
+    expect(video?.hasAttribute("playsinline")).toBe(true);
+    expect(statSync("public" + videoSrc).size).toBeLessThan(400_000);
     for (const image of doc.images) {
       const src = image.getAttribute("src")!;
       expect(src).toMatch(/^\/product-landings\/costura\/[a-z]+\.webp$/);
@@ -30,6 +41,5 @@ describe("Vivellar sewing landing", () => {
       expect(image.getAttribute("loading")).toBe("lazy");
       expect(image.alt).toBeTruthy();
     }
-    expect(doc.images[0]?.getAttribute("srcset")).toContain("maquina-520.webp 520w");
   });
 });
