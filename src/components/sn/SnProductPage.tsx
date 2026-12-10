@@ -1,6 +1,7 @@
 import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
 import { ProductDetails, ProductAccordion as Accordion } from './ProductDetails';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
+import { premiumHeaderConfig } from '@/lib/header-premium';
 import './sewing-product-story.css';
 import './product-cart-pulse.css';
 import { resolveProductDetailsStarter } from '@/lib/product-details-starters';
@@ -305,7 +306,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           </div>
           {infoAt("description")}{locatorAt("description")}
           {customAt("after_description")}
-          <ProductPurchaseInformationSection storeId={store.id} logoUrl={store.logo_url} storeName={store.name} />
+          <ProductPurchaseInformationSection storeId={store.id} logoUrl={store.logo_url} storeName={store.name} confidenceAccent={premiumHeaderConfig(store.header, store.id).background} />
         </section>
       </main>
 
