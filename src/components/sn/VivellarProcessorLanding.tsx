@@ -7,8 +7,8 @@ export function VivellarProcessorLanding() {
       <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <h2 id="vivellar-processador-titulo">Cortar legumes à mão toma tempo.<br/><em>O almoço não precisa esperar.</em></h2>
-              <p className="intro">Quando ainda falta cortar a cenoura, a abobrinha e o pimentão, parece que o almoço nem começou. O processador da Vivellar adianta a parte que prende você à tábua, para os legumes irem logo para a panela.</p>
+              <h2 id="vivellar-processador-titulo">A receita pede tudo picado.<br/><em>Não precisa ser tudo na mão.</em></h2>
+              <p className="intro">A cenoura do refogado, o alho do tempero, a carne do recheio. Com o processador Vivellar, você pode picar legumes, preparar temperos e triturar carne sem osso, sem ficar na tábua a cada ingrediente.</p>
             </div>
             <figure className="art hero-art">
               <img {...PROCESSOR_ART.hero} width={900} height={900} alt="Processador com alça, tigela de inox e acessórios na bancada da cozinha." loading="lazy" decoding="async"/>
