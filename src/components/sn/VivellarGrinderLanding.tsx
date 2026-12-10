@@ -21,7 +21,6 @@ export function VivellarGrinderLanding() {
               Escolha o corte e use os discos para moer na textura que você prefere. Para o churrasco,
               tempere a carne do seu jeito e use o funil incluso para encher a tripa.
             </p>
-            <p className="note">Demonstração com um modelo semelhante.</p>
           </div>
           <figure className="art hero-art">
             <VivellarGrinderDemo />

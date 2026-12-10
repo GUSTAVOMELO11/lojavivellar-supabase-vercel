@@ -43,7 +43,7 @@ describe("Vivellar's electric grinder description", () => {
     for (const attr of ["loop", "muted", "playsinline", "controls"]) {
       expect(video.hasAttribute(attr)).toBe(true);
     }
-    expect(doc.body.textContent).toContain("Demonstração com um modelo semelhante.");
+    expect(doc.body.textContent).not.toContain("Demonstração com um modelo semelhante.");
     expect(statSync("public/product-landings/moedor/demo-moagem-e-linguica.mp4").size).toBeLessThanOrEqual(208_092);
     expect(existsSync("public/product-landings/moedor/demo-moagem-sem-texto.mp4")).toBe(false);
     expect(existsSync("public/product-landings/moedor/demo-moagem-quadrado.mp4")).toBe(false);
