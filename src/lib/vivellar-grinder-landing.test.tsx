@@ -27,6 +27,7 @@ describe("Vivellar's electric grinder description", () => {
     expect([...doc.querySelectorAll("h2:not(.headline)")].every((heading) => (heading.textContent?.trim().length ?? 0) <= 24)).toBe(true);
     expect(doc.querySelector("h1, button, a, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).not.toMatch(/(?:500|1500)\s*W/i);
+    expect(doc.querySelectorAll("video")).toHaveLength(1);
     const video = doc.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
     expect(video.getAttribute("src")).toBeNull();
@@ -37,7 +38,8 @@ describe("Vivellar's electric grinder description", () => {
       expect(video.hasAttribute(attr)).toBe(true);
     }
     expect(doc.body.textContent).toContain("Demonstração com um modelo semelhante.");
-    expect(statSync("public/product-landings/moedor/demo-moagem-sem-texto.mp4").size).toBeLessThanOrEqual(225_079);
+    expect(statSync("public/product-landings/moedor/demo-moagem-e-linguica.mp4").size).toBeLessThanOrEqual(208_092);
+    expect(existsSync("public/product-landings/moedor/demo-moagem-sem-texto.mp4")).toBe(false);
     expect(existsSync("public/product-landings/moedor/demo-moagem-quadrado.mp4")).toBe(false);
     expect(existsSync("public/product-landings/moedor/demo-quadrado.mp4")).toBe(false);
     const images = [...doc.images];
