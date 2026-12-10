@@ -10,15 +10,15 @@ export function VivellarGrinderLanding() {
     >
       <section className="hero">
         <div className="wrap feature">
+          <div className="headline-fit">
+            <h2 id="vivellar-moedor-titulo" className="headline">
+              Da carne moída fresquinha à <em>linguiça toscana</em>
+            </h2>
+          </div>
           <div className="copy">
-            <div className="headline-fit">
-              <h2 id="vivellar-moedor-titulo" className="headline">
-                Do molho à <em>linguiça toscana</em>
-              </h2>
-            </div>
             <p className="lead">
-              Prepare carne moída para o molho do almoço e linguiça caseira para o churrasco. Use os
-              discos para escolher a textura da moagem e o funil para rechear a tripa com a sua mistura.
+              Escolha o corte e use os discos para moer na textura que você prefere. Para o churrasco,
+              tempere a carne do seu jeito e use o funil incluso para encher a tripa.
             </p>
             <p className="note">Demonstração com um modelo semelhante.</p>
           </div>

@@ -68,11 +68,12 @@
   font-weight: 830;
 }
 .vivellar-grinder-landing .headline-fit {
+  grid-column: 1 / -1;
   container-type: inline-size;
 }
 .vivellar-grinder-landing .headline {
   /* Fit the full title to its own column, not the width of the page. */
-  font-size: clamp(1rem, 6.4cqi, 2.65rem);
+  font-size: clamp(1rem, 4.55cqi, 2.65rem);
   line-height: 1.04;
   letter-spacing: -0.05em;
   font-weight: 860;
@@ -188,6 +189,15 @@
   .vivellar-grinder-landing .intro {
     margin-bottom: 1.65rem;
   }
+}
+
+.vivellar-grinder-landing .hero .feature {
+  row-gap: 0.9rem;
+  align-items: start;
+}
+
+.vivellar-grinder-landing .hero .copy > .lead {
+  margin-top: 0;
 }
 
 .vivellar-grinder-landing .hero-art {

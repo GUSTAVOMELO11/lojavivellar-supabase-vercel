@@ -19,10 +19,11 @@ describe("Vivellar's electric grinder description", () => {
   it("renders accessible editorial content, with no CTA, video cover, or video preload", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Do molho à linguiça toscana");
+    expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Da carne moída fresquinha à linguiça toscana");
     expect(doc.querySelector("#vivellar-moedor-titulo br")).toBeNull();
+    expect(doc.querySelector(".hero .feature > :first-child #vivellar-moedor-titulo")).not.toBeNull();
     expect(doc.querySelector(".hero .lead")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "Prepare carne moída para o molho do almoço e linguiça caseira para o churrasco. Use os discos para escolher a textura da moagem e o funil para rechear a tripa com a sua mistura.",
+      "Escolha o corte e use os discos para moer na textura que você prefere. Para o churrasco, tempere a carne do seu jeito e use o funil incluso para encher a tripa.",
     );
     expect([...doc.querySelectorAll("h2:not(.headline)")].every((heading) => (heading.textContent?.trim().length ?? 0) <= 24)).toBe(true);
     expect(doc.querySelector("h1, button, a, form, script, iframe")).toBeNull();
