@@ -12,12 +12,11 @@ export function VivellarGrinderLanding() {
         <div className="wrap feature">
           <div className="copy">
             <h2 id="vivellar-moedor-titulo" className="headline">
-              Moa carne <em>em casa.</em>
+              Do molho à <em>linguiça toscana</em>
             </h2>
             <p className="lead">
-              Com o <strong>moedor de carne elétrico com funil</strong>, você prepara só a
-              quantidade que a receita pede, sem depender da carne já moída. Da primeira porção à
-              linguiça feita com seu tempero.
+              Prepare carne moída para o molho do almoço e linguiça caseira para o churrasco. Use os
+              discos para escolher a textura da moagem e o funil para rechear a tripa com a sua mistura.
             </p>
             <p className="note">Demonstração com um modelo semelhante.</p>
           </div>
@@ -138,7 +137,6 @@ export function VivellarGrinderLanding() {
             />
           </figure>
         </div>
-        <p className="note">Imagens ilustrativas.</p>
       </section>
       <section className="tone" aria-labelledby="vivellar-moedor-montagem">
         <div className="wrap section feature">
