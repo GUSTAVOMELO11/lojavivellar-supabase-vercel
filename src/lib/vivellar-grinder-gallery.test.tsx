@@ -26,7 +26,7 @@ describe("Vivellar grinder gallery", () => {
   });
 
   it("applies the files only when opted into the grinder gallery and retains navigation", () => {
-    const html = renderToStaticMarkup(<SnGallery title="Moedor" media={media} optimizeGrinder />);
+    const html = renderToStaticMarkup(<SnGallery title="Moedor" media={media} resolveImage={vivellarGrinderGalleryImage} />);
     expect(html).toContain(vivellarGrinderGalleryImage(mainUrl)?.thumb.src);
     expect(html).toContain(vivellarGrinderGalleryImage(detailUrl)?.thumb.src);
     expect(html).not.toContain("/api/public/media/");
