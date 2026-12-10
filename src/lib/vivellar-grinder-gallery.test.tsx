@@ -26,6 +26,31 @@ describe("Vivellar grinder gallery", () => {
     expect(GRINDER_DEMO_PHOTO.src).toContain("-480.webp");
   });
 
+  it("keeps all six uploaded slides in order and defers their large copies", () => {
+    const uploaded = [
+      "/api/public/media/d19e98e9-b15c-41b1-9b9b-d6eea4092d85.webp",
+      "/api/public/media/9d5fccfe-b5b9-45bf-8d8c-e435f8dfd6fc.webp",
+      "/api/public/media/dc26e86c-fc95-481a-867c-6f1ade234819.webp",
+      "/api/public/media/0efaafa2-2e29-4cfc-a128-b5f305dfae0f.webp",
+      "/api/public/media/807484e2-4620-4c54-a718-1b50feb11497.webp",
+      "/api/public/media/af0e88ed-7551-47a2-b164-89e9ecbf43aa.webp",
+    ].map((url) => ({ type: "image" as const, url }));
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(
+      <SnGallery title="Moedor" media={[media[0]!, ...uploaded]} resolveImage={vivellarGrinderGalleryImage} deferInactiveImages />,
+    ), "text/html");
+    const slides = [...doc.querySelectorAll("[data-gallery-card] img")];
+    const thumbs = [...doc.querySelectorAll("[data-gallery-thumbs] img")];
+    expect(slides).toHaveLength(7);
+    expect(thumbs).toHaveLength(7);
+    uploaded.forEach(({ url }, i) => {
+      const resolved = vivellarGrinderGalleryImage(url)!;
+      expect(resolved.image.srcSet).toContain("1000w");
+      expect(slides[i + 1]?.getAttribute("src")).toBe(resolved.thumb.src);
+      expect(slides[i + 1]?.getAttribute("srcset")).toBe(thumbs[i + 1]?.getAttribute("srcset"));
+      expect(thumbs[i + 1]?.getAttribute("src")).toBe(resolved.thumb.src);
+    });
+  });
+
   it("applies the files only when opted into the grinder gallery and retains navigation", () => {
     const html = renderToStaticMarkup(<SnGallery title="Moedor" media={media} resolveImage={vivellarGrinderGalleryImage} />);
     expect(html).toContain(vivellarGrinderGalleryImage(mainUrl)?.thumb.src);

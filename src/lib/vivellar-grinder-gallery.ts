@@ -7,6 +7,11 @@ import detail160 from "@/assets/storefront-images/moedor-detalhe-160.webp?url&no
 import detail360 from "@/assets/storefront-images/moedor-detalhe-360.webp?url&no-inline";
 import detail480 from "@/assets/storefront-images/moedor-detalhe-480.webp?url&no-inline";
 import detail720 from "@/assets/storefront-images/moedor-detalhe-720.webp?url&no-inline";
+import slide3Thumb from "@/assets/storefront-images/moedor-galeria-02-disco-grosso-160.webp?url&no-inline";
+import slide4Thumb from "@/assets/storefront-images/moedor-galeria-03-disco-fino-160.webp?url&no-inline";
+import slide5Thumb from "@/assets/storefront-images/moedor-galeria-04-pecas-removiveis-160.webp?url&no-inline";
+import slide6Thumb from "@/assets/storefront-images/moedor-galeria-06-lamina-de-inox-160.webp?url&no-inline";
+import slide7Thumb from "@/assets/storefront-images/moedor-galeria-07-encaixe-da-lamina-160.webp?url&no-inline";
 
 import { stableMediaUrl } from "./media-url";
 
@@ -29,6 +34,25 @@ function variants(thumb: string, small: string, medium: string, large: string, f
 const main = variants(main160, main360, main480, main720, main1000);
 const detail = variants(detail160, detail360, detail480, detail720, detail1000);
 
+// The current uploaded gallery URLs have byte-identical originals in the landing.
+function editorialSlide(thumb: string, slug: string) {
+  const small = `/product-landings/moedor/${slug}-640.webp`;
+  const full = `/product-landings/moedor/${slug}.webp`;
+  return {
+    image: { src: small, srcSet: `${small} 640w, ${full} 1000w`, sizes: GRINDER_GALLERY_SIZES },
+    thumb: { src: thumb, srcSet: `${thumb} 160w`, sizes: GRINDER_THUMB_SIZES },
+  };
+}
+
+const uploadedSlides = new Map([
+  ["/api/public/media/d19e98e9-b15c-41b1-9b9b-d6eea4092d85.webp", detail],
+  ["/api/public/media/9d5fccfe-b5b9-45bf-8d8c-e435f8dfd6fc.webp", editorialSlide(slide3Thumb, "02-disco-grosso")],
+  ["/api/public/media/dc26e86c-fc95-481a-867c-6f1ade234819.webp", editorialSlide(slide4Thumb, "03-disco-fino")],
+  ["/api/public/media/0efaafa2-2e29-4cfc-a128-b5f305dfae0f.webp", editorialSlide(slide5Thumb, "04-pecas-removiveis")],
+  ["/api/public/media/807484e2-4620-4c54-a718-1b50feb11497.webp", editorialSlide(slide6Thumb, "06-lamina-de-inox")],
+  ["/api/public/media/af0e88ed-7551-47a2-b164-89e9ecbf43aa.webp", editorialSlide(slide7Thumb, "07-encaixe-da-lamina")],
+]);
+
 // Reuse only the smaller gallery copies while the video waits to play.
 export const GRINDER_DEMO_PHOTO = {
   src: detail480,
@@ -37,9 +61,10 @@ export const GRINDER_DEMO_PHOTO = {
 };
 
 export function vivellarGrinderGalleryImage(url: string) {
-  switch (stableMediaUrl(url)) {
+  const path = stableMediaUrl(url);
+  switch (path) {
     case MAIN_URL: return main;
     case DETAIL_URL: return detail;
-    default: return undefined;
+    default: return uploadedSlides.get(path);
   }
 }
