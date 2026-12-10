@@ -71,11 +71,37 @@ export function VivellarProcessorLanding() {
 
       <section className="wrap section questions" aria-labelledby="vivellar-processor-duvidas">
           <div className="section-head">
-            <h2 id="vivellar-processor-duvidas">Dúvidas rápidas</h2>
+            <h2 id="vivellar-processor-duvidas">Dúvidas frequentes</h2>
           </div>
           <dl>
-            <div><dt>Qual é a capacidade do recipiente?</dt><dd>Confira na ficha do produto a capacidade da versão que você selecionar.</dd></div>
-            <div><dt>Qual é a voltagem?</dt><dd>Confira a voltagem na ficha da versão escolhida e veja se corresponde à da sua tomada.</dd></div>
+            <div>
+              <dt>1. O que posso preparar com ele?</dt>
+              <dd>Você pode picar legumes, frutas e temperos para adiantar o preparo de saladas, refogados, molhos e outras receitas.</dd>
+            </div>
+            <div>
+              <dt>2. Ele também tritura carne?</dt>
+              <dd>Sim. Utilize carne sem osso, cortada em cubos, para preparar molhos e recheios. Respeite o limite de enchimento indicado no manual.</dd>
+            </div>
+            <div>
+              <dt>3. Qual é a diferença entre as versões de 2 e 3 litros?</dt>
+              <dd>A diferença é a capacidade do recipiente. A versão de 3 litros oferece mais espaço; escolha conforme a quantidade que você costuma preparar.</dd>
+            </div>
+            <div>
+              <dt>4. Preciso escolher a voltagem?</dt>
+              <dd>Sim. Selecione a versão de 110V ou 220V compatível com a sua tomada antes de finalizar a compra.</dd>
+            </div>
+            <div>
+              <dt>5. Qual é a potência do processador?</dt>
+              <dd>O modelo anunciado tem motor de 300W.</dd>
+            </div>
+            <div>
+              <dt>6. O recipiente é de inox?</dt>
+              <dd>Sim. O recipiente é de aço inox e pode ser lavado separadamente da unidade do motor.</dd>
+            </div>
+            <div>
+              <dt>7. Como faço a limpeza?</dt>
+              <dd>Desligue o aparelho, retire da tomada e espere as lâminas pararem. Lave o recipiente separadamente e limpe as demais peças conforme o manual. Nunca mergulhe a unidade do motor em água.</dd>
+            </div>
           </dl>
         </section>
     </section>
