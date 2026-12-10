@@ -42,7 +42,6 @@ function art(name: string, original: string, width: number) {
   return { src, srcSet: `${src} 480w, /assets/product-pages/processador/${original}.webp ${width}w`, sizes: sectionSizes };
 }
 export const PROCESSOR_ART = {
-  hero: { ...main.image, sizes: sectionSizes },
   prep: { ...prep.image, sizes: sectionSizes },
   assembly: art("uso", "b7ebc7281dd7a7a22f79", 1000),
   fit: art("encaixe", "8795fa1cfd91b70cff3e", 1000),

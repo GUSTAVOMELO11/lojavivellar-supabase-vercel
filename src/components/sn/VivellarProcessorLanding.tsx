@@ -15,9 +15,6 @@ export function VivellarProcessorLanding() {
               <VivellarLazyDemo
                 videoUrl="/product-landings/processador/v1/demonstracao-quadrada.mp4"
                 videoLabel="Demonstração do processador no preparo de carne, pimentão e alho"
-                photo={PROCESSOR_ART.hero}
-                photoSize={900}
-                photoAlt="Processador com alça, tigela de inox e acessórios na bancada da cozinha."
               />
             </figure>
           </div>

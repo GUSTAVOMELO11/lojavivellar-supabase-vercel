@@ -3,10 +3,11 @@ import { useEffect, useRef } from "react";
 type Props = {
   videoUrl: string;
   videoLabel: string;
+} & ({
   photo: { src: string; srcSet: string; sizes: string };
   photoSize: number;
   photoAlt: string;
-};
+} | { photo?: never; photoSize?: never; photoAlt?: never });
 
 export function VivellarLazyDemo({ videoUrl, videoLabel, photo, photoSize, photoAlt }: Props) {
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -35,7 +36,7 @@ export function VivellarLazyDemo({ videoUrl, videoLabel, photo, photoSize, photo
       if (pausedByViewer) return;
       if (!video.hasAttribute("src")) video.src = videoUrl;
       void video.play().catch(() => {
-        // The product photo remains visible if autoplay or the network fails.
+        // Native controls allow manual playback when autoplay is unavailable.
       });
     }
     const showVideo = () => {
@@ -81,16 +82,17 @@ export function VivellarLazyDemo({ videoUrl, videoLabel, photo, photoSize, photo
 
   return (
     <div className="demo-frame">
-      <img
+      {photo && <img
         {...photo}
         width={photoSize}
         height={photoSize}
         loading="lazy"
         decoding="async"
         alt={photoAlt}
-      />
+      />}
       <video
         ref={previewRef}
+        src={photo ? undefined : videoUrl}
         width="480"
         height="480"
         preload="none"
