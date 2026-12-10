@@ -67,8 +67,12 @@
   text-wrap: balance;
   font-weight: 830;
 }
+.vivellar-grinder-landing .headline-fit {
+  container-type: inline-size;
+}
 .vivellar-grinder-landing .headline {
-  font-size: clamp(1.78rem, 6.2cqi, 3rem);
+  /* Fit the full title to its own column, not the width of the page. */
+  font-size: clamp(1rem, 6.4cqi, 2.65rem);
   line-height: 1.04;
   letter-spacing: -0.05em;
   font-weight: 860;
