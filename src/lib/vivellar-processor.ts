@@ -10,17 +10,17 @@ export function isVivellarProcessor(storeId: string, slug: string) {
   return storeId === ROOT_STOREFRONT_ID && slug === SLUG;
 }
 
-function variants(name: string, fullWidth = 800) {
+function variants(name: string, widths = [480, 800]) {
   const thumb = `${DIRECTORY}/${name}-160.webp`;
   const medium = `${DIRECTORY}/${name}-480.webp`;
-  const full = `${DIRECTORY}/${name}-${fullWidth}.webp`;
+  const srcSet = widths.map(width => `${DIRECTORY}/${name}-${width}.webp ${width}w`).join(", ");
   return {
-    image: { src: medium, srcSet: `${medium} 480w, ${full} ${fullWidth}w`, sizes: GALLERY_SIZES },
+    image: { src: medium, srcSet, sizes: GALLERY_SIZES },
     thumb: { src: thumb, srcSet: `${thumb} 160w, ${medium} 480w`, sizes: THUMB_SIZES },
   };
 }
 
-const main = variants("principal", 900);
+const main = variants("principal", [360, 480, 720, 900]);
 const prep = variants("preparos");
 const entries: Array<[string, ReturnType<typeof variants>]> = [
   ["23b31560-a15b-4a64-ac89-e1062be3d94b", main],

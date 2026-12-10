@@ -32,6 +32,20 @@ describe("Vivellar processor product page", () => {
     expect(renderToStaticMarkup(<SnGallery title="Processador" media={media} />)).toContain(primary + "?w=240");
   });
 
+  it("keeps full-size offscreen photos out of the initial product gallery", () => {
+    const media = [{ type: "image" as const, url: primary }, { type: "image" as const, url: prep }];
+    const page = renderToStaticMarkup(<SnGallery title="Processador" media={media}
+      resolveImage={vivellarProcessorGalleryImage} deferInactiveImages />);
+    expect(page).toContain("principal-360.webp 360w");
+    expect(page).toContain("principal-720.webp 720w");
+    expect(page).toContain("principal-900.webp 900w");
+    expect(page).toContain("preparos-160.webp");
+    expect(page).not.toContain("preparos-800.webp");
+    const unchanged = renderToStaticMarkup(<SnGallery title="Processador" media={media}
+      resolveImage={vivellarProcessorGalleryImage} />);
+    expect(unchanged).toContain("preparos-800.webp");
+  });
+
   it("renders the opening with only a video and no photo or video preload", () => {
     const source = renderToStaticMarkup(<VivellarProcessorLanding />);
     expect(source).toContain("A receita pede tudo picado.");

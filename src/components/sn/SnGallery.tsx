@@ -13,11 +13,12 @@ type Thumbs = { accent: string; border: string };
 /**
  * Galeria de fotos e vídeos com deslize, setas, contador e miniaturas.
  */
-export function SnGallery({ media: sourceMedia, imageSelection, title, resolveImage, card = galleryCardStyle(GALLERY_CARD_DEFAULTS), thumbs = { accent: GALLERY_THUMB_ACCENT, border: GALLERY_CARD_DEFAULTS.border_color } }: { media: Media[]; imageSelection?: { url: string } | undefined; title: string; resolveImage?: ImageResolver | undefined; card?: CSSProperties | null; thumbs?: Thumbs }) {
+export function SnGallery({ media: sourceMedia, imageSelection, title, resolveImage, deferInactiveImages = false, card = galleryCardStyle(GALLERY_CARD_DEFAULTS), thumbs = { accent: GALLERY_THUMB_ACCENT, border: GALLERY_CARD_DEFAULTS.border_color } }: { media: Media[]; imageSelection?: { url: string } | undefined; title: string; resolveImage?: ImageResolver | undefined; deferInactiveImages?: boolean; card?: CSSProperties | null; thumbs?: Thumbs }) {
   const activeImage = imageSelection?.url;
   const rail = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [requestedIndex, setRequestedIndex] = useState<number>();
   const [failedImage, setFailedImage] = useState<string>();
   const media = useMemo(() => activeImage && activeImage !== failedImage && !sourceMedia.some(m => m.type === 'image' && m.url === activeImage) ? [...sourceMedia, { type: 'image' as const, url: activeImage }] : sourceMedia, [sourceMedia, activeImage, failedImage]);
   useEffect(() => {
@@ -54,6 +55,7 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
     const el = rail.current;
     if (!el) return;
     const next = Math.min(media.length - 1, Math.max(0, i));
+    if (deferInactiveImages) setRequestedIndex(next);
     el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
   };
 
@@ -64,25 +66,32 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
   // Card opcional (Editor Visual): só envolve as fotos; navegação e vídeos seguem iguais.
   const railEl = (
       <div ref={rail} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
-        {media.map((m, i) => (
+        {media.map((m, i) => {
+          const resolved = m.type === "image" ? resolveImage?.(m.url) : undefined;
+          const deferred = deferInactiveImages && i !== 0 && !!resolved;
+          const requested = i === index || i === requestedIndex;
+          // Reuse exactly the thumbnail URL for slides the visitor has not opened yet.
+          const sources = deferred && !requested ? resolved?.thumb : resolved?.image;
+          return (
           <div key={`${m.url}-${i}`} className="w-full shrink-0 snap-center">
             {m.type === "video" ? (
               <GalleryVideo media={m} active={i === index} />
             ) : (
               <img
-                {...(resolveImage?.(m.url)?.image ?? {
+                {...(sources ?? {
                   src: sizedImage(m.url, 720),
                   srcSet: imageSrcSet(m.url),
                   sizes: "(min-width: 1024px) 600px, 100vw",
                 })}
                 alt={m.alt ?? `${title} — imagem ${i + 1}`}
-                loading={i === 0 ? "eager" : "lazy"}
+                loading={i === 0 || (deferred && requested) ? "eager" : "lazy"}
                 onError={() => { if (m.url === activeImage) setFailedImage(m.url); }}
                 className="aspect-square w-full object-contain"
               />
             )}
           </div>
-        ))}
+          );
+        })}
       </div>
   );
 
