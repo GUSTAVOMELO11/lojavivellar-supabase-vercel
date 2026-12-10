@@ -122,7 +122,9 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const navigate = useNavigate();
   const checkoutPath = CHECKOUT_PATH;
   const preloadCheckout = useCallback(() => router.preloadRoute({ to: checkoutPath }), [router, checkoutPath]);
-  const warmCheckout = useProductCheckoutPreload(preloadCheckout, isSewing);
+  // On public Vivellar product pages, only a successful add to cart warms checkout.
+  const checkoutPreloadOnCart = store.id === ROOT_STOREFRONT_ID && !editorPreview;
+  const warmCheckout = useProductCheckoutPreload(preloadCheckout, checkoutPreloadOnCart);
 
   useEffect(() => {
     const el = ctaElement;
@@ -157,7 +159,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const addToCart = (selection = pageSelection) => {
     if (editorPreview) return;
     if (addToCartDirect(product, store, qty, selection)) {
-      if (isSewing) warmCheckout();
+      if (checkoutPreloadOnCart) warmCheckout();
       return;
     }
     reportUnavailable(selection);
