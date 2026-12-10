@@ -115,7 +115,7 @@ export function ProductPurchaseInformationSection({ storeId, logoUrl, storeName 
         <h2 className="purchase-info-title">NOSSA GARANTIA | RISCO ZERO</h2>
       </header>
       <div className="purchase-info-cards">
-        <GuaranteeCard kind="tracking" title="Rastreio do pedido">Após a compra, você recebe um código de rastreio para acompanhar a entrega.</GuaranteeCard>
+        <GuaranteeCard kind="tracking" title="Rastreio do pedido">Após a confirmação do pagamento, você receberá por e-mail o código de rastreio para acompanhar seu pedido até sua casa.</GuaranteeCard>
         <GuaranteeCard kind="calendar" title="7 dias para mudar de ideia">Você tem 7 dias corridos após o recebimento para solicitar a devolução por arrependimento.</GuaranteeCard>
         <GuaranteeCard kind="returns" title="Trocas, devoluções e garantia">Se o produto chegar danificado, fale com nosso suporte. Você pode acionar a garantia e solicitar a devolução.</GuaranteeCard>
       </div>
