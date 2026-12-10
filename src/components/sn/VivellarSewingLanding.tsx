@@ -28,7 +28,7 @@ export function VivellarSewingLanding() {
       <section className="section" aria-labelledby="vivellar-costura-pontos">
         <div className="wrap split reverse">
           <div className="copy">
-            <h3 id="vivellar-costura-pontos">O ponto certo para cada acabamento</h3>
+            <h3 id="vivellar-costura-pontos">O ponto certo</h3>
             <p>O seletor reúne 12 padrões de costura, incluindo pontos retos, zigue-zague e decorativos. Você escolhe o acabamento de acordo com a peça e o resultado que quer.</p>
             <dl className="bullets">
               <div><dt>Ponto reto</dt><dd>Para unir tecidos e refazer uma costura que soltou.</dd></div>
@@ -43,7 +43,7 @@ export function VivellarSewingLanding() {
       <section className="section band" aria-labelledby="vivellar-costura-recursos">
         <div className="wrap">
           <div className="intro">
-            <h3 id="vivellar-costura-recursos">Os detalhes que ajudam na costura</h3>
+            <h3 id="vivellar-costura-recursos">Detalhes da máquina</h3>
             <p>A luz LED ilumina a área da agulha. O braço livre facilita o manuseio de barras e mangas, e a gaveta deixa as peças pequenas à mão.</p>
           </div>
           <div className="visual-duo">
@@ -56,7 +56,7 @@ export function VivellarSewingLanding() {
       <section className="section" aria-labelledby="vivellar-costura-ideias">
         <div className="wrap split">
           <div className="copy">
-            <h3 id="vivellar-costura-ideias">Do ajuste rápido ao seu próximo projeto</h3>
+            <h3 id="vivellar-costura-ideias">Do ajuste ao projeto</h3>
             <p>Encurte a barra de uma calça, ajuste uma roupa ou faça uma capa de almofada. Dá pra começar com um conserto simples e experimentar outros acabamentos no seu tempo.</p>
           </div>
           <figure className="art"><img src="/product-landings/costura/ideias.webp" width="1000" height="1000" alt="Máquina branca e lilás e exemplos de uso: ajustes em roupas, barras, capas de almofada e cortinas leves." loading="lazy" decoding="async" /></figure>
