@@ -1,4 +1,4 @@
-import { storeHomePath } from '@/lib/storefront-urls';
+import { ROOT_STOREFRONT_ID, storeHomePath } from '@/lib/storefront-urls';
 import { useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import {
   ExternalLink,
   LayoutDashboard,
   Headphones,
+  Star,
 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 const NAV = [
+  { to: "/admin/avaliacoes", label: "Avaliações recebidas", icon: Star },
   { to: "/admin/pedidos", label: "Pedidos", icon: ShoppingCart },
   { to: "/admin/pix", label: "Recuperação PIX", icon: MessageCircle },
   { to: "/admin/assistencia", label: "Assistência técnica", icon: Headphones },
@@ -113,6 +115,7 @@ function SidebarContent({ email, onSignOut, onNavigate }: { email: string; onSig
       <nav className="admin-navigation flex-1 space-y-2 overflow-y-auto px-3 py-5">
         {storeId && <Link to="/admin/loja/$storeId" params={{ storeId }} onClick={onNavigate} aria-current={pathname === `/admin/loja/${storeId}` ? "page" : undefined} className="admin-nav-item flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-muted-foreground hover:text-foreground"><LayoutDashboard size={17} />Visão geral</Link>}
         {NAV.map(({ to, label, icon: Icon }) => {
+          if (to === "/admin/avaliacoes" && storeId !== ROOT_STOREFRONT_ID) return null;
           const active = isActive(to);
           return (
             <Link

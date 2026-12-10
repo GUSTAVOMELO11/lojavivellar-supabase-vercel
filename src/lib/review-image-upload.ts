@@ -1,11 +1,11 @@
 /** Best-effort photo optimization, scoped to review uploads. Originals remain usable on unsupported browsers. */
-export async function optimizeReviewImage(file: File): Promise<File> {
+export async function optimizeReviewImage(file: File, maxDimension = 1600): Promise<File> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) return file;
   let image: ImageBitmap | undefined;
   try {
     if (typeof createImageBitmap !== 'function') return file;
     image = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+    const scale = Math.min(1, Math.max(320, Math.min(1600, maxDimension)) / Math.max(image.width, image.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(image.width * scale));
     canvas.height = Math.max(1, Math.round(image.height * scale));

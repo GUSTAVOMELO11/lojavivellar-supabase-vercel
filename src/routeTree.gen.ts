@@ -45,6 +45,7 @@ import { Route as AuthenticatedAdminLojasIdRouteImport } from './routes/_authent
 import { Route as ApiPublicHooksPixWhatsappRouteImport } from './routes/api/public/hooks.pix-whatsapp'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 import { Route as ApiPublicPagamentosWebhookRouteImport } from './routes/api/public/pagamentos.webhook'
+import { Route as ApiPublicReviewsSubmitRouteImport } from './routes/api/public/reviews.submit'
 import { Route as ApiPublicWebhooksBlackcatRouteImport } from './routes/api/public/webhooks.blackcat'
 import { Route as ApiPublicWebhooksCodefyRouteImport } from './routes/api/public/webhooks.codefy'
 import { Route as ApiPublicWebhooksFreepayRouteImport } from './routes/api/public/webhooks.freepay'
@@ -60,6 +61,7 @@ import { Route as ApiPublicWebhooksWestpayRouteImport } from './routes/api/publi
 import { Route as LojaSlugColecaoCollectionSlugRouteImport } from './routes/loja.$slug_.colecao.$collectionSlug'
 import { Route as LojaSlugPaginaPageSlugRouteImport } from './routes/loja.$slug_.pagina.$pageSlug'
 import { Route as ApiPublicPedidosOrderNumberStatusRouteImport } from './routes/api/public/pedidos.$orderNumber.status'
+import { Route as ApiPublicReviewsMediaFilenameRouteImport } from './routes/api/public/reviews.media.$filename'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -250,6 +252,11 @@ const ApiPublicPagamentosWebhookRoute =
     path: '/api/public/pagamentos/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicReviewsSubmitRoute = ApiPublicReviewsSubmitRouteImport.update({
+  id: '/api/public/reviews/submit',
+  path: '/api/public/reviews/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWebhooksBlackcatRoute =
   ApiPublicWebhooksBlackcatRouteImport.update({
     id: '/api/public/webhooks/blackcat',
@@ -336,6 +343,12 @@ const ApiPublicPedidosOrderNumberStatusRoute =
     path: '/api/public/pedidos/$orderNumber/status',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicReviewsMediaFilenameRoute =
+  ApiPublicReviewsMediaFilenameRouteImport.update({
+    id: '/api/public/reviews/media/$filename',
+    path: '/api/public/reviews/media/$filename',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -373,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/pix-whatsapp': typeof ApiPublicHooksPixWhatsappRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/pagamentos/webhook': typeof ApiPublicPagamentosWebhookRoute
+  '/api/public/reviews/submit': typeof ApiPublicReviewsSubmitRoute
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
@@ -388,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/loja/$slug/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
+  '/api/public/reviews/media/$filename': typeof ApiPublicReviewsMediaFilenameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -424,6 +439,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/pix-whatsapp': typeof ApiPublicHooksPixWhatsappRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/pagamentos/webhook': typeof ApiPublicPagamentosWebhookRoute
+  '/api/public/reviews/submit': typeof ApiPublicReviewsSubmitRoute
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
@@ -439,6 +455,7 @@ export interface FileRoutesByTo {
   '/loja/$slug/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
+  '/api/public/reviews/media/$filename': typeof ApiPublicReviewsMediaFilenameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -478,6 +495,7 @@ export interface FileRoutesById {
   '/api/public/hooks/pix-whatsapp': typeof ApiPublicHooksPixWhatsappRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/pagamentos/webhook': typeof ApiPublicPagamentosWebhookRoute
+  '/api/public/reviews/submit': typeof ApiPublicReviewsSubmitRoute
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
@@ -493,6 +511,7 @@ export interface FileRoutesById {
   '/loja/$slug_/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug_/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
+  '/api/public/reviews/media/$filename': typeof ApiPublicReviewsMediaFilenameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -532,6 +551,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/pix-whatsapp'
     | '/api/public/media/$'
     | '/api/public/pagamentos/webhook'
+    | '/api/public/reviews/submit'
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
@@ -547,6 +567,7 @@ export interface FileRouteTypes {
     | '/loja/$slug/colecao/$collectionSlug'
     | '/loja/$slug/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
+    | '/api/public/reviews/media/$filename'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -583,6 +604,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/pix-whatsapp'
     | '/api/public/media/$'
     | '/api/public/pagamentos/webhook'
+    | '/api/public/reviews/submit'
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
@@ -598,6 +620,7 @@ export interface FileRouteTypes {
     | '/loja/$slug/colecao/$collectionSlug'
     | '/loja/$slug/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
+    | '/api/public/reviews/media/$filename'
   id:
     | '__root__'
     | '/'
@@ -636,6 +659,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/pix-whatsapp'
     | '/api/public/media/$'
     | '/api/public/pagamentos/webhook'
+    | '/api/public/reviews/submit'
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
@@ -651,6 +675,7 @@ export interface FileRouteTypes {
     | '/loja/$slug_/colecao/$collectionSlug'
     | '/loja/$slug_/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
+    | '/api/public/reviews/media/$filename'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -678,6 +703,7 @@ export interface RootRouteChildren {
   ApiPublicHooksPixWhatsappRoute: typeof ApiPublicHooksPixWhatsappRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicPagamentosWebhookRoute: typeof ApiPublicPagamentosWebhookRoute
+  ApiPublicReviewsSubmitRoute: typeof ApiPublicReviewsSubmitRoute
   ApiPublicWebhooksBlackcatRoute: typeof ApiPublicWebhooksBlackcatRoute
   ApiPublicWebhooksCodefyRoute: typeof ApiPublicWebhooksCodefyRoute
   ApiPublicWebhooksFreepayRoute: typeof ApiPublicWebhooksFreepayRoute
@@ -693,6 +719,7 @@ export interface RootRouteChildren {
   LojaSlugColecaoCollectionSlugRoute: typeof LojaSlugColecaoCollectionSlugRoute
   LojaSlugPaginaPageSlugRoute: typeof LojaSlugPaginaPageSlugRoute
   ApiPublicPedidosOrderNumberStatusRoute: typeof ApiPublicPedidosOrderNumberStatusRoute
+  ApiPublicReviewsMediaFilenameRoute: typeof ApiPublicReviewsMediaFilenameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -949,6 +976,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPagamentosWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/reviews/submit': {
+      id: '/api/public/reviews/submit'
+      path: '/api/public/reviews/submit'
+      fullPath: '/api/public/reviews/submit'
+      preLoaderRoute: typeof ApiPublicReviewsSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/webhooks/blackcat': {
       id: '/api/public/webhooks/blackcat'
       path: '/api/public/webhooks/blackcat'
@@ -1054,6 +1088,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPedidosOrderNumberStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/reviews/media/$filename': {
+      id: '/api/public/reviews/media/$filename'
+      path: '/api/public/reviews/media/$filename'
+      fullPath: '/api/public/reviews/media/$filename'
+      preLoaderRoute: typeof ApiPublicReviewsMediaFilenameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1136,6 +1177,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksPixWhatsappRoute: ApiPublicHooksPixWhatsappRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicPagamentosWebhookRoute: ApiPublicPagamentosWebhookRoute,
+  ApiPublicReviewsSubmitRoute: ApiPublicReviewsSubmitRoute,
   ApiPublicWebhooksBlackcatRoute: ApiPublicWebhooksBlackcatRoute,
   ApiPublicWebhooksCodefyRoute: ApiPublicWebhooksCodefyRoute,
   ApiPublicWebhooksFreepayRoute: ApiPublicWebhooksFreepayRoute,
@@ -1152,6 +1194,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaSlugPaginaPageSlugRoute: LojaSlugPaginaPageSlugRoute,
   ApiPublicPedidosOrderNumberStatusRoute:
     ApiPublicPedidosOrderNumberStatusRoute,
+  ApiPublicReviewsMediaFilenameRoute: ApiPublicReviewsMediaFilenameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

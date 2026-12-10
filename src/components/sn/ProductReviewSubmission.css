@@ -1,0 +1,221 @@
+.review-submission .review-submission-form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.review-submission-form > fieldset {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.review-submission-form label {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.review-submission-form label > input:not([type="radio"]):not([type="file"]),
+.review-submission-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+}
+.review-submission-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.review-submission-form small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+.review-submission-form .review-submission-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.review-submission-rating legend {
+  float: left;
+  margin-right: 6px;
+  font-size: 13px;
+}
+.review-submission-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--review-form-stars);
+}
+.review-submission-stars label {
+  position: relative;
+  cursor: pointer;
+  line-height: 0;
+}
+.review-submission-stars input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.review-submission-stars input:focus-visible + svg {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.review-submission-rating-value {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.review-submission-upload {
+  padding: 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+}
+.review-submission-form label.review-submission-upload-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  padding: 7px 10px;
+  border-radius: 2px;
+  background: #555;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.review-submission-upload-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.review-submission-image {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-submission-image img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  border-radius: 3px;
+}
+.review-submission-image button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.review-submission-form .review-submission-send,
+.review-submission-success button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  justify-self: start;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--review-form-button);
+  color: var(--review-form-button-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.review-submission-send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.review-submission-form .review-submission-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.review-submission-form .review-submission-preview {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+.review-submission-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+.review-submission-success {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  text-align: center;
+}
+.review-submission-success > svg {
+  color: #15803d;
+}
+.review-submission .review-submission-success h3 {
+  margin: 0;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.review-submission .review-submission-success p {
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (forced-colors: active) {
+  .review-submission-upload-button,
+  .review-submission-send {
+    border: 1px solid ButtonText;
+  }
+  .review-submission-form small,
+  .review-submission-form .review-submission-error {
+    color: CanvasText;
+  }
+}
+
+.review-submission-upload-button:focus-within {
+  outline: 2px solid var(--review-form-button);
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .review-submission-form label > input:not([type="radio"]):not([type="file"]),
+  .review-submission-form textarea {
+    font-size: 16px;
+  }
+}
