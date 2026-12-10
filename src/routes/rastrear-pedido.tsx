@@ -72,7 +72,9 @@ function TrackingPage() {
       if (!res.ok) {
         if (res.reason === "invalid_identifier") setMessage("Informe um CPF ou e-mail válido.");
         else if (res.reason === "rate_limited") setMessage("Muitas tentativas. Aguarde alguns minutos e tente novamente.");
-        else if (res.reason === "email_unavailable") setMessage("O envio do código de verificação está temporariamente indisponível. Tente novamente mais tarde.");
+        else if (res.reason === "email_unavailable") setMessage(store.id === ROOT_STOREFRONT_ID
+          ? "Não foi possível identificar o seu pedido. Peço que entre em contato com o suporte."
+          : "O envio do código de verificação está temporariamente indisponível. Tente novamente mais tarde.");
         else setMessage("Não foi possível iniciar a consulta agora. Tente novamente mais tarde.");
         return;
       }

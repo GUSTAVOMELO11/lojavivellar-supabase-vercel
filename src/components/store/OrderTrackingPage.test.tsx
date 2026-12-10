@@ -43,7 +43,7 @@ describe('redesenho mantém a consulta protegida e restrita à loja', () => {
     fireEvent.click(screen.getByRole('button',{name:'Confirmar identidade'})); await screen.findByText('Pedido #QA-001');
     expect(mocks.verify).toHaveBeenCalledWith({data:{identifier:'cliente@example.test',code:'123456',store_slug:ROOT_STOREFRONT_SLUG}});
   });
-  it.each([['invalid_identifier','Informe um CPF ou e-mail válido.'],['rate_limited','Muitas tentativas.'],['email_unavailable','O envio do código de verificação está temporariamente indisponível.']])('preserva erro de consulta %s sem mostrar pedidos', async (reason, message) => {
+  it.each([['invalid_identifier','Informe um CPF ou e-mail válido.'],['rate_limited','Muitas tentativas.'],['email_unavailable','Não foi possível identificar o seu pedido. Peço que entre em contato com o suporte.']])('preserva erro de consulta %s sem mostrar pedidos', async (reason, message) => {
     mocks.request.mockResolvedValue({ ok: false, reason }); render(<Page />); fireEvent.change(screen.getByRole('textbox'),{target:{value:'11122233344'}}); fireEvent.click(screen.getByRole('button',{name:'Rastrear'})); await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent(message)); expect(mocks.verify).not.toHaveBeenCalled(); expect(screen.queryByText('Pedido #QA-001')).not.toBeInTheDocument();
   });
   it('preserva código inválido, retorno e resultado vazio', async () => {
