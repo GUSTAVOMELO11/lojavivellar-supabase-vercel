@@ -1,6 +1,8 @@
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
+import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
+import { isVivellarSewingLanding } from "@/components/sn/VivellarSewingLanding";
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
@@ -30,6 +32,8 @@ export const Route = createFileRoute("/produto/$slug")({
         localHero = vivellarProcessorGalleryImage(first.url)?.image;
       } else if (isVivellarGrinderLanding(store.id, product.slug)) {
         localHero = vivellarGrinderGalleryImage(first.url)?.image;
+      } else if (isVivellarSewingLanding(store.id, product.id, product.slug, false)) {
+        localHero = vivellarSewingGalleryImage(first.url)?.image;
       }
     }
     const title = loaderData?.product?.title ?? "Produto";
