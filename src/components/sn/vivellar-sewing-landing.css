@@ -1,0 +1,48 @@
+.vivellar-sewing-landing{container:vivellar-sewing / inline-size;isolation:isolate;border:1px solid #f2d6c3;border-radius:1rem;overflow:hidden;color-scheme:light;--ink:#2a1b15;--body:#544138;--orange:#a33808;--pop:#ed6519;--line:#f2d6c3;--warm:#fff2e7;--paper:#fffdfb;--max:71rem}
+.vivellar-sewing-landing *{box-sizing:border-box}
+.vivellar-sewing-landing{background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.vivellar-sewing-landing .wrap{width:min(calc(100% - 2.25rem),var(--max));margin-inline:auto}
+.vivellar-sewing-landing h2,.vivellar-sewing-landing h3,.vivellar-sewing-landing h4,.vivellar-sewing-landing p,.vivellar-sewing-landing figure,.vivellar-sewing-landing dl,.vivellar-sewing-landing ul{margin:0}
+.vivellar-sewing-landing h2,.vivellar-sewing-landing h3,.vivellar-sewing-landing h4{text-wrap:balance;line-height:1.12}
+.vivellar-sewing-landing h2{font-size:clamp(2.25rem,6.3cqi,4.9rem);font-weight:850;letter-spacing:-.038em;max-width:13ch}
+.vivellar-sewing-landing h3{font-size:clamp(1.85rem,3.6cqi,3.15rem);font-weight:820;letter-spacing:-.032em}
+.vivellar-sewing-landing h4{font-size:1.1rem}
+.vivellar-sewing-landing p{color:var(--body);max-width:57ch}
+.vivellar-sewing-landing em{color:var(--orange);font-style:normal}
+.vivellar-sewing-landing .hero{padding-block:clamp(2rem,6cqi,5.4rem);background:radial-gradient(ellipse at 90% 17%,#ffdbc0,transparent 67%),linear-gradient(140deg,#fffaf6,#fff1e5);border-top:.34rem solid var(--pop);border-bottom:1px solid var(--line)}
+.vivellar-sewing-landing .split{display:grid;align-items:center;gap:clamp(1.35rem,4cqi,3.4rem)}
+.vivellar-sewing-landing .split>*{min-width:0}
+.vivellar-sewing-landing .hero .lede{margin-block-start:1.16rem;font-size:clamp(1.04rem,1.6cqi,1.22rem)}
+.vivellar-sewing-landing .hero .lede + p,.vivellar-sewing-landing .copy h3 + p,.vivellar-sewing-landing .intro h3 + p{margin-block-start:.85rem}
+.vivellar-sewing-landing .tags{display:flex;flex-wrap:wrap;gap:.48rem;margin-block-start:1.3rem;list-style:none;padding:0}
+.vivellar-sewing-landing .tags li{padding:.4rem .75rem;border:1px solid #efc0a1;border-radius:2rem;color:#80300a;background:#fffdfb;font-size:.88rem;font-weight:700}
+.vivellar-sewing-landing .art{position:relative;border:1px solid #efc7ac;border-radius:clamp(.85rem,2cqi,1.45rem);overflow:hidden;background:#f9e3d2}
+.vivellar-sewing-landing .art img{display:block;width:100%;height:auto}
+.vivellar-sewing-landing .hero .art{box-shadow:0 .9rem 2.45rem #73351022}
+.vivellar-sewing-landing .section{padding-block:clamp(2.2rem,6cqi,5rem)}
+.vivellar-sewing-landing .band{background:var(--warm);border-block:1px solid var(--line)}
+.vivellar-sewing-landing .intro{margin-block-end:1.45rem}
+.vivellar-sewing-landing .bullets{display:grid;gap:.65rem;margin-block-start:1.05rem}
+.vivellar-sewing-landing .bullets div{border-inline-start:3px solid #ef7d32;padding:.22rem 0 .22rem .85rem}
+.vivellar-sewing-landing .bullets dt{font-weight:750}
+.vivellar-sewing-landing .bullets dd{margin:0;color:var(--body)}
+.vivellar-sewing-landing .visual-duo{display:grid;gap:1rem}
+.vivellar-sewing-landing .sheet{display:grid;gap:1rem;margin-block-start:1.25rem}
+.vivellar-sewing-landing .sheet>div{border:1px solid var(--line);border-radius:1rem;padding:1rem 1.15rem;background:#fff}
+.vivellar-sewing-landing .sheet h4{margin-block-end:.65rem;color:var(--orange)}
+.vivellar-sewing-landing .facts{display:grid;gap:0}
+.vivellar-sewing-landing .facts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;align-items:baseline;border-top:1px solid #f4e5db;padding:.55rem 0}
+.vivellar-sewing-landing .facts dt{color:var(--body)}
+.vivellar-sewing-landing .facts dd{margin:0;text-align:right;font-weight:720}
+.vivellar-sewing-landing .box{list-style:none;padding:0}
+.vivellar-sewing-landing .box li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:baseline;border-top:1px solid #f4e5db;padding:.6rem 0}
+.vivellar-sewing-landing .box strong{color:var(--orange)}
+.vivellar-sewing-landing .note{margin-block-start:1rem;font-size:.9rem}
+.vivellar-sewing-landing .end{border-bottom:.3rem solid var(--pop)}
+@container vivellar-sewing (min-width:46rem){
+.vivellar-sewing-landing .wrap{width:min(calc(100% - 4rem),var(--max))}
+.vivellar-sewing-landing .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.vivellar-sewing-landing .split.reverse .copy{grid-column:2;grid-row:1}
+.vivellar-sewing-landing .split.reverse .art{grid-column:1;grid-row:1}
+.vivellar-sewing-landing .visual-duo,.vivellar-sewing-landing .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

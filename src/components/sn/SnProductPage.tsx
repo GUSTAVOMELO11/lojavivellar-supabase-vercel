@@ -23,6 +23,7 @@ import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
 import { VivellarGrinderLanding } from "./VivellarGrinderLanding";
 import { VivellarProcessorLanding } from "./VivellarProcessorLanding";
+import { isVivellarSewingLanding, VivellarSewingLanding } from "./VivellarSewingLanding";
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
@@ -86,6 +87,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const offsetVars = titleOffset.custom ? ({ "--pt-m": `${offM.pt}px`, "--pt-d": `${offD.pt}px`, "--mt-m": `${offM.mt}px`, "--mt-d": `${offD.mt}px` } as CSSProperties) : undefined;
   const isProcessor = isVivellarProcessor(store.id, product.slug);
   const isGrinder = isVivellarGrinderLanding(store.id, product.slug);
+  const isSewing = isVivellarSewingLanding(store.id, product.id, product.slug, editorPreview);
   const galleryCfg = store.home?.product_gallery;
   const galleryLook = resolveGalleryCard(galleryCfg);
   const galleryCard = galleryCardStyle(galleryLook);
@@ -277,10 +279,11 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         </section>
         <section className="px-4 lg:col-start-1 lg:px-0">
           {customAt("before_description")}
-          <div data-editor-section="description" className="store-product-description mt-6" data-product-story={store.id === ROOT_STOREFRONT_ID && product.id === '6bd51b60-cc82-4b61-a91a-81afc97ab835' ? 'sewing' : undefined}>
+          <div data-editor-section="description" className="store-product-description mt-6" data-product-story={!isSewing && store.id === ROOT_STOREFRONT_ID && product.id === '6bd51b60-cc82-4b61-a91a-81afc97ab835' ? 'sewing' : undefined}>
             {isGrinder
               ? <VivellarGrinderLanding />
               : isProcessor ? <VivellarProcessorLanding />
+              : isSewing ? <VivellarSewingLanding />
               : <ProductDetails product={product} sections={sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
