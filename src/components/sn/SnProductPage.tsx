@@ -28,6 +28,7 @@ import { VivellarProcessorLanding } from "./VivellarProcessorLanding";
 import { isVivellarSewingLanding, VivellarSewingLanding } from "./VivellarSewingLanding";
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
+import { hasVivellarPetitImageAssets, optimizeVivellarPetitDescriptionImages, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
 import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
 import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
@@ -91,6 +92,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const isProcessor = isVivellarProcessor(store.id, product.slug);
   const isGrinder = isVivellarGrinderLanding(store.id, product.slug);
   const isSewing = isVivellarSewingLanding(store.id, product.id, product.slug, editorPreview);
+  const petitImages = hasVivellarPetitImageAssets(store.id, product, editorPreview);
   const galleryCfg = store.home?.product_gallery;
   const galleryLook = resolveGalleryCard(galleryCfg);
   const galleryCard = galleryCardStyle(galleryLook);
@@ -174,7 +176,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       <main className="store-product-main mx-auto max-w-[1200px] pt-2 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-6 lg:pt-6">
         <div>
-          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
+          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing || petitImages) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
         <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : "pt-6 lg:pt-14"}`} style={offsetVars}>
@@ -290,7 +292,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
               ? <VivellarGrinderLanding />
               : isProcessor ? <VivellarProcessorLanding />
               : isSewing ? <VivellarSewingLanding />
-              : <ProductDetails product={product} sections={sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
+              : <ProductDetails product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
               return chart?.content ? (
