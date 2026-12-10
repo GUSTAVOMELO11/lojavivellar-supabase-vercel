@@ -20,7 +20,10 @@ describe("Vivellar's electric grinder description", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Da carne moída fresquinha à linguiça toscana");
-    expect(doc.querySelector("#vivellar-moedor-titulo br")).toBeNull();
+    expect([...doc.querySelectorAll("#vivellar-moedor-titulo .headline-line")].map((line) => line.textContent)).toEqual([
+      "Da carne moída fresquinha",
+      "à linguiça toscana",
+    ]);
     expect(doc.querySelector(".hero .feature > :first-child #vivellar-moedor-titulo")).not.toBeNull();
     expect(doc.querySelector(".hero .lead")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
       "Escolha o corte e use os discos para moer na textura que você prefere. Para o churrasco, tempere a carne do seu jeito e use o funil incluso para encher a tripa.",

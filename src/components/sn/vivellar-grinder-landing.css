@@ -72,11 +72,14 @@
   container-type: inline-size;
 }
 .vivellar-grinder-landing .headline {
-  /* Fit the full title to its own column, not the width of the page. */
-  font-size: clamp(1rem, 4.55cqi, 2.65rem);
-  line-height: 1.04;
-  letter-spacing: -0.05em;
+  font-size: clamp(1rem, 5.3cqi, 2.65rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+  word-spacing: 0.085em;
   font-weight: 860;
+}
+.vivellar-grinder-landing .headline-line {
+  display: block;
 }
 .vivellar-grinder-landing .headline em {
   color: #b23b06;

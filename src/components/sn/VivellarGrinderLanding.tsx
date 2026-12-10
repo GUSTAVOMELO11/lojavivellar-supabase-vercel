@@ -12,7 +12,8 @@ export function VivellarGrinderLanding() {
         <div className="wrap feature">
           <div className="headline-fit">
             <h2 id="vivellar-moedor-titulo" className="headline">
-              Da carne moída fresquinha à <em>linguiça toscana</em>
+              <span className="headline-line">Da carne moída fresquinha</span>{" "}
+              <span className="headline-line">à <em>linguiça toscana</em></span>
             </h2>
           </div>
           <div className="copy">
