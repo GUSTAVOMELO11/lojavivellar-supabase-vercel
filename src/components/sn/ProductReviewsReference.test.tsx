@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
-import type { Product, Review } from '@/lib/product-types';
+import type { Product, Review, StoreSettings } from '@/lib/product-types';
 import { filterReviews } from '@/lib/product-reviews';
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 const mocks = vi.hoisted(() => ({ more: vi.fn() }));
 vi.mock('@/lib/store.functions', () => ({ getMoreReviews: mocks.more }));
 vi.mock('@/components/product/CreatorVideos', () => ({ CreatorVideos: () => null }));
@@ -35,12 +36,12 @@ it('filters against the full product and loads additional reviews without using 
   await waitFor(() => expect(screen.getByText('Depoimento 23')).toBeInTheDocument());
   expect(mocks.more).toHaveBeenLastCalledWith({ data: { slug: 'produto', filter: 'all', offset: 20, limit: 4 } });
 });
-it('opens full media only after clicking and supports close, arrows and focus return', () => {
+it('opens full media only after clicking and supports close, arrows and focus return', async () => {
   const p = { ...product, reviews: [{ ...reviews[0]!, photos: ['https://example.test/a.webp', 'https://example.test/b.webp'], videos: ['https://example.test/c.mp4'] }] };
-  const { container } = render(<ProductReviewsShowcase product={p} config={undefined} />);
+  const { container } = render(<ProductReviewsShowcase product={p} config={undefined} deferMediaViewer />);
   expect(container.querySelector('video')).toBeNull();
   const opener = screen.getByRole('button', { name: 'Ampliar foto de Pessoa 0' });opener.focus();fireEvent.click(opener);
-  expect(screen.getByRole('dialog', { name: 'Fotos e vídeos da avaliação' })).toBeVisible();
+  expect(await screen.findByRole('dialog', { name: 'Fotos e vídeos da avaliação' })).toBeVisible();
   expect(screen.getByText('1/3')).toBeInTheDocument();
   fireEvent.keyDown(window, { key: 'ArrowRight' });expect(screen.getByText('2/3')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Próxima' }));expect(screen.getByText('3/3')).toBeInTheDocument();
@@ -48,11 +49,22 @@ it('opens full media only after clicking and supports close, arrows and focus re
   fireEvent.keyDown(window, { key: 'Escape' });expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(opener).toHaveFocus();
 });
 
-it('allows read-only media inspection in preview without requesting public review pages', () => {
+it('allows read-only media inspection in preview without requesting public review pages', async () => {
   render(<ProductReviewsShowcase product={product} config={undefined} preview />);
   fireEvent.change(screen.getByRole('combobox', { name: 'Filtrar avaliações' }), { target: { value: 'media' } });
   fireEvent.click(screen.getByRole('button', { name: 'Ampliar foto de Pessoa 0' }));
-  expect(screen.getByRole('dialog', { name: 'Fotos e vídeos da avaliação' })).toBeVisible();
+  expect(await screen.findByRole('dialog', { name: 'Fotos e vídeos da avaliação' })).toBeVisible();
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(mocks.more).not.toHaveBeenCalled();
+});
+
+it('requests another eight from the Vivellar store only when the shopper asks', async () => {
+  const store = { id: ROOT_STOREFRONT_ID } as StoreSettings;
+  render(<ProductReviewsShowcase product={{ ...product, reviews: reviews.slice(0, 8) }} config={undefined} store={store} deferMediaViewer />);
+  expect(screen.getAllByText(/^Depoimento /)).toHaveLength(8);
+  expect(mocks.more).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais avaliações' }));
+  await waitFor(() => expect(screen.getByText('Depoimento 15')).toBeInTheDocument());
+  expect(mocks.more).toHaveBeenCalledWith({ data: { storeId: ROOT_STOREFRONT_ID, slug: 'produto', offset: 8, limit: 8, filter: 'all' } });
+  expect(screen.getAllByText(/^Depoimento /)).toHaveLength(16);
 });

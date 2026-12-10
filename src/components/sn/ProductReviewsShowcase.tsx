@@ -1,17 +1,27 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { BadgeCheck, ChevronLeft, ChevronRight, Play, Star } from 'lucide-react';
-import { MediaViewer, type ViewerItem } from '@/components/product/ReviewMediaViewer';
+import type { ViewerItem } from '@/components/product/ReviewMediaViewer';
 import { CreatorVideos } from '@/components/product/CreatorVideos';
 import { ReviewImage } from '@/components/product/ReviewImage';
 import type { Product, Review, StoreSettings } from '@/lib/product-types';
 import { getMoreReviews } from '@/lib/store.functions';
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import {
   countLabel, externalRatingFor, filterReviews, formatCount, formatRating, ratingDistribution, realReviewSummary,
   resolveNearTitleReviewLook, resolveReviewColors, reviewColumns, reviewConfirmed, reviewMediaItems, shownReviewSummary,
   visibleReviews, REVIEWS_PAGE_SIZE, type ProductReviewsConfig, type ReviewFilter,
 } from '@/lib/product-reviews';
 import './ProductReviewsShowcase.css';
+
+type ViewerModule = typeof import('@/components/product/ReviewMediaViewer');
+let viewerRequest: Promise<ViewerModule> | undefined;
+function loadMediaViewer() {
+  return viewerRequest ??= import('@/components/product/ReviewMediaViewer').catch(error => {
+    viewerRequest = undefined;
+    throw error;
+  });
+}
 
 const ReviewSubmission = lazy(() => import('./ProductReviewSubmission'));
 /** One SVG per rating; partial stars share one path without image/font requests. */
@@ -109,7 +119,8 @@ const columnSnapshot = () => window.innerWidth >= 1024 ? 4 : window.innerWidth >
 const serverColumns = () => 2;
 
 /** Only the reference layout exists. Data, moderation flags and server pagination stay product-specific. */
-export function ProductReviewsShowcase({ product, config, preview = false, store }: { product: Product; config: ProductReviewsConfig | undefined; preview?: boolean; store?: StoreSettings }) {
+export function ProductReviewsShowcase({ product, config, preview = false, store, deferMediaViewer = false }: { product: Product; config: ProductReviewsConfig | undefined; preview?: boolean; store?: StoreSettings; deferMediaViewer?: boolean }) {
+  const reviewStoreId = store?.id === ROOT_STOREFRONT_ID ? store.id : undefined;
   const colors = resolveReviewColors(config);
   const summary = shownReviewSummary(product);
   const total = realReviewSummary(product).count;
@@ -125,8 +136,29 @@ export function ProductReviewsShowcase({ product, config, preview = false, store
   const generation = useRef(0);
   const inFlight = useRef(false);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; index: number } | null>(null);
+  const [viewerModule, setViewerModule] = useState<ViewerModule>();
+  const [viewerFailed, setViewerFailed] = useState(false);
+  const [viewerAttempt, setViewerAttempt] = useState(0);
   const [writing, setWriting] = useState(false);
   const closeViewer = useCallback(() => setViewer(null), []);
+  const openViewer = useCallback((items: ViewerItem[], index: number) => {
+    setViewerFailed(false);
+    setViewer({ items, index });
+  }, []);
+
+  useEffect(() => {
+    // Other product routes still prepare the viewer early, without fetching any review media.
+    if (!deferMediaViewer) void loadMediaViewer().catch(() => undefined);
+  }, [deferMediaViewer]);
+  useEffect(() => {
+    if (!viewer || viewerModule) return;
+    let cancelled = false;
+    void loadMediaViewer().then(
+      module => { if (!cancelled) setViewerModule(module); },
+      () => { if (!cancelled) setViewerFailed(true); },
+    );
+    return () => { cancelled = true; };
+  }, [viewer, viewerAttempt, viewerModule]);
 
   useEffect(() => {
     const token = ++generation.current;
@@ -140,12 +172,12 @@ export function ProductReviewsShowcase({ product, config, preview = false, store
       return () => { if (generation.current === token) generation.current++; };
     }
     setLoading(true);
-    getMoreReviews({ data: { slug: product.slug, offset: 0, limit: REVIEWS_PAGE_SIZE, filter } })
+    getMoreReviews({ data: { ...(reviewStoreId ? { storeId: reviewStoreId } : {}), slug: product.slug, offset: 0, limit: REVIEWS_PAGE_SIZE, filter } })
       .then(data => { if (generation.current === token) setResult({ product, filter, reviews: data.reviews, total: data.total }); })
       .catch(() => { if (generation.current === token) setError('Não foi possível carregar as avaliações. Tente novamente.'); })
       .finally(() => { if (generation.current === token) setLoading(false); });
     return () => { if (generation.current === token) generation.current++; };
-  }, [product, filter, preview, total, retry]);
+  }, [product, filter, preview, total, retry, reviewStoreId]);
 
   const current = result.product === product && result.filter === filter;
   const loaded = current ? result.reviews : [];
@@ -157,7 +189,7 @@ export function ProductReviewsShowcase({ product, config, preview = false, store
     const token = generation.current;
     inFlight.current = true; setLoading(true); setError('');
     try {
-      const data = await getMoreReviews({ data: { slug: product.slug, offset: loaded.length, limit: Math.min(20, target - loaded.length), filter } });
+      const data = await getMoreReviews({ data: { ...(reviewStoreId ? { storeId: reviewStoreId } : {}), slug: product.slug, offset: loaded.length, limit: Math.min(20, target - loaded.length), filter } });
       if (generation.current !== token) return;
       setResult(previous => ({ ...previous, reviews: [...previous.reviews, ...data.reviews], total: data.total }));
       setShown(Math.min(target, data.total));
@@ -185,12 +217,15 @@ export function ProductReviewsShowcase({ product, config, preview = false, store
         <select aria-label="Filtrar avaliações" value={filter} onChange={e => setFilter(e.target.value as ReviewFilter)}><option value="all">Todas</option><option value="media">Com fotos e vídeos</option>{[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} {n === 1 ? 'estrela' : 'estrelas'}</option>)}</select>
       </div>
       {!error && !cards.length && (loading || !current) && <p className="reference-reviews-status" role="status">Carregando avaliações…</p>}
-      {cards.length > 0 && <div className="reference-reviews-columns" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>{reviewColumns(cards, columns).map((lane, column) => <div key={column} className="reference-reviews-lane">{lane.map((review, index) => <ReviewCard key={`${product.id}-${column}-${review.name}-${index}`} review={review} onOpen={(items, start) => setViewer({ items, index: start })} />)}</div>)}</div>}
+      {cards.length > 0 && <div className="reference-reviews-columns" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>{reviewColumns(cards, columns).map((lane, column) => <div key={column} className="reference-reviews-lane">{lane.map((review, index) => <ReviewCard key={`${product.id}-${column}-${review.name}-${index}`} review={review} onOpen={openViewer} />)}</div>)}</div>}
       {!loading && current && !cards.length && !error && <p className="reference-reviews-status">{total ? 'Nenhuma avaliação neste filtro.' : 'Este produto ainda não tem avaliações. Seja o primeiro a avaliar.'}</p>}
       {error && <p className="reference-reviews-status" role="alert">{error} <button type="button" onClick={() => filter !== 'all' && !current ? setRetry(n => n + 1) : void loadMore()}>Tentar novamente</button></p>}
       {current && shown < filteredTotal && <button type="button" className="reference-review-more" disabled={loading} onClick={() => void loadMore()}>{loading ? 'Carregando…' : 'Ver mais avaliações'}</button>}
     </div>
-    {viewer && typeof document !== 'undefined' && createPortal(<MediaViewer items={viewer.items} start={viewer.index} onClose={closeViewer} background={colors.viewer} />, document.body)}
+    {viewer && viewerModule && typeof document !== 'undefined' && createPortal(<viewerModule.MediaViewer items={viewer.items} start={viewer.index} onClose={closeViewer} background={colors.viewer} />, document.body)}
+    {viewer && !viewerModule && (viewerFailed
+      ? <p className="reference-reviews-status" role="alert">Não foi possível abrir a mídia. <button type="button" onClick={() => { setViewerFailed(false); setViewerAttempt(n => n + 1); }}>Tentar novamente</button></p>
+      : <p className="sr-only" role="status">Abrindo mídia da avaliação…</p>)}
     {writing && <Suspense fallback={<p role="status" className="reference-reviews-status">Abrindo formulário…</p>}><ReviewSubmission product={product} store={store} preview={preview} colors={colors} onClose={() => setWriting(false)} /></Suspense>}
   </section>;
 }

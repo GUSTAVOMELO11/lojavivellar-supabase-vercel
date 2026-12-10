@@ -155,6 +155,13 @@
       "when": 1796833022188,
       "tag": "0021_magnus_store_endpoint",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796881200000,
+      "tag": "0022_vivellar_review_window",
+      "breakpoints": true
     }
   ]
 }

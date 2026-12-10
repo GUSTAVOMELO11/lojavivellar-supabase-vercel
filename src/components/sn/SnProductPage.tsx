@@ -8,6 +8,7 @@ import { resolveProductDetailsStarter } from '@/lib/product-details-starters';
 import { ProductVariants } from "./ProductVariants";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { CHECKOUT_PATH } from "@/lib/checkout-route";
+import { useProductCheckoutPreload } from "./useProductCheckoutPreload";
 import { StoreTypography } from "@/components/sn/StoreTypography";
 import { Crown, Flag, Gift, Heart, Minus, Plus, ShieldCheck, Sparkles, Star, Tag, Truck, Zap } from "lucide-react";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
@@ -120,10 +121,8 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const router = useRouter();
   const navigate = useNavigate();
   const checkoutPath = CHECKOUT_PATH;
-  useEffect(() => {
-    const t = setTimeout(() => void router.preloadRoute({ to: checkoutPath }).catch(() => undefined), 2500);
-    return () => clearTimeout(t);
-  }, [router, checkoutPath]);
+  const preloadCheckout = useCallback(() => router.preloadRoute({ to: checkoutPath }), [router, checkoutPath]);
+  const warmCheckout = useProductCheckoutPreload(preloadCheckout, isSewing);
 
   useEffect(() => {
     const el = ctaElement;
@@ -157,7 +156,10 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   };
   const addToCart = (selection = pageSelection) => {
     if (editorPreview) return;
-    if (addToCartDirect(product, store, qty, selection)) return;
+    if (addToCartDirect(product, store, qty, selection)) {
+      if (isSewing) warmCheckout();
+      return;
+    }
     reportUnavailable(selection);
   };
   const openCart = () => { if (!editorPreview) openSideCart(); };
@@ -313,7 +315,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       {customPage && sectionsAt(customPage, "before_reviews").length > 0 && <div className="mx-auto mt-10 max-w-[1200px] px-4 lg:px-6">{customAt("before_reviews")}</div>}
 
-      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} />}
+      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing} />}
 
       {infoOn && infoCfg && infoPosition(infoCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{infoAt("reviews")}</div>}
       {locatorOn && locatorCfg && locatorPosition(locatorCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{locatorAt("reviews")}</div>}

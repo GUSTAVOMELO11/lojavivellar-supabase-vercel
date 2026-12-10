@@ -6,7 +6,7 @@ import { applyStorePalette } from './store-palette';
 import { prepareStoreInfoBadges } from './info-badges';
 import { prepareStoreAssistance } from './service-assistance';
 import { removeRetiredProductSections } from './llp20-product-page';
-import { REVIEW_SORTS, REVIEW_FILTERS, distributionOf, filterReviews, sortReviews, type ReviewSort, type ReviewFilter } from "./product-reviews";
+import { REVIEWS_PAGE_SIZE, REVIEW_SORTS, REVIEW_FILTERS, distributionOf, filterReviews, sortReviews, type ReviewSort, type ReviewFilter } from "./product-reviews";
 import { stableMediaUrl } from "@/lib/media-url";
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
@@ -47,6 +47,24 @@ function publicClient() {
 
 const PRODUCT_COLUMNS =
   "id, slug, active, name, title, subtitle, price, previous_price, stock, rating, reviews_count, sold_count, offer, media, variants, variant_combos, shipping, warranty, protection, specs, description, creator_videos, reviews, terms, sort_order, sections, display, catalog";
+
+// Read the capped review window in the same public product query. The computed
+// column returns null outside Vivellar or for unsupported legacy review shapes.
+const PRODUCT_WITH_REVIEW_WINDOW = PRODUCT_COLUMNS.replace(", reviews,", ", review_window:vivellar_review_window,");
+
+const reviewWindowSchema = z.object({
+  reviews: z.array(z.unknown()).max(REVIEWS_PAGE_SIZE),
+  reviews_meta: z.object({
+    total: z.number().int().nonnegative(),
+    rated: z.number().int().nonnegative(),
+    avg: z.number().finite(),
+    dist: z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()]),
+  }),
+});
+const reviewPageSchema = z.object({
+  reviews: z.array(z.unknown()).max(20),
+  total: z.number().int().nonnegative(),
+});
 
 function normalize(row: Record<string, unknown>): Product {
   return {
@@ -148,14 +166,29 @@ export const getStoreSettings = createServerFn({ method: "GET" })
 export const getProductBySlug = createServerFn({ method: "GET" })
   .inputValidator((data: { slug: string }) => z.object({ slug: z.string().min(1) }).parse(data))
   .handler(async ({ data }) => {
-    const { data: row, error } = await publicClient()
-      .from("products")
-      .select(PRODUCT_COLUMNS)
-      .eq("slug", data.slug)
-      .eq("active", true)
-      .maybeSingle();
+    const db = publicClient();
+    const query = () => db.from("products").select(PRODUCT_WITH_REVIEW_WINDOW).eq("slug", data.slug).eq("active", true).maybeSingle();
+    const { data: projected, error: projectionError } = await query();
+    if (!projectionError && !projected) return null;
+    if (projected) {
+      const { review_window, ...fields } = projected as unknown as Record<string, unknown>;
+      const window = reviewWindowSchema.safeParse(review_window);
+      if (window.success) {
+        return {
+          ...normalize(fields),
+          reviews: window.data.reviews as Product["reviews"],
+          reviews_meta: window.data.reviews_meta,
+        };
+      }
+    }
+    // Old deployments, other stores and malformed legacy review data retain
+    // the original public RLS query and JavaScript semantics.
+    const { data: row, error } = await db.from("products")
+      .select(`${PRODUCT_COLUMNS}, store_id`).eq("slug", data.slug).eq("active", true).maybeSingle();
     if (error) throw new Error('Não foi possível carregar o produto agora. Tente novamente.');
-    return row ? trimReviews(normalize(row as Record<string, unknown>)) : null;
+    if (!row) return null;
+    const { store_id, ...fields } = row as unknown as Record<string, unknown>;
+    return trimReviews(normalize(fields), store_id === ROOT_STOREFRONT_ID ? REVIEWS_PAGE_SIZE : undefined);
   });
 
 /** Carrinho: catálogo completo limitado à loja dona da sessão de compra. */
@@ -177,18 +210,30 @@ export const getCheckoutProduct = createServerFn({ method: "GET" })
   });
 
 /** Entrega só a 1ª página de avaliações visíveis + resumo (nota/total) calculado sobre todas. */
-function trimReviews(p: Product): Product {
+function trimReviews(p: Product, visibleLimit = reviewsPageSize(p)): Product {
   const visible = sortReviewsPinnedFirst((p.reviews ?? []).filter((r) => r && !r.hidden));
   const real = visible.filter((r) => Number.isFinite(Number(r.rating)));
   const avg = real.length ? real.reduce((a, r) => a + Number(r.rating), 0) / real.length : 0;
-  return { ...p, reviews: visible.slice(0, reviewsPageSize(p)), reviews_meta: { total: visible.length, avg, rated: real.length, dist: distributionOf(visible) } };
+  return { ...p, reviews: visible.slice(0, visibleLimit), reviews_meta: { total: visible.length, avg, rated: real.length, dist: distributionOf(visible) } };
 }
 
 /** Próximas avaliações visíveis (botão "Ver mais"); lê sempre do banco, então edições do painel valem na hora. */
 export const getMoreReviews = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string; offset: number; limit: number; sort?: ReviewSort; filter?: ReviewFilter }) => z.object({ slug: z.string().min(1), offset: z.number().int().min(0), limit: z.number().int().min(1).max(20), sort: z.enum(REVIEW_SORTS).optional(), filter: z.enum(REVIEW_FILTERS).optional() }).parse(d))
+  .inputValidator((d: { slug: string; storeId?: string | undefined; offset: number; limit: number; sort?: ReviewSort; filter?: ReviewFilter }) => z.object({ slug: z.string().min(1), storeId: z.string().uuid().optional(), offset: z.number().int().min(0), limit: z.number().int().min(1).max(20), sort: z.enum(REVIEW_SORTS).optional(), filter: z.enum(REVIEW_FILTERS).optional() }).parse(d))
   .handler(async ({ data }) => {
-    const { data: row } = await publicClient().from("products").select("reviews").eq("slug", data.slug).eq("active", true).maybeSingle();
+    const db = publicClient();
+    if (data.storeId === ROOT_STOREFRONT_ID && data.offset <= 2_147_483_647) {
+      const { data: projected, error } = await db.rpc("vivellar_review_page", {
+        p_slug: data.slug,
+        p_offset: data.offset,
+        p_limit: data.limit,
+        p_sort: data.sort ?? "default",
+        p_filter: data.filter ?? "all",
+      });
+      const page = reviewPageSchema.safeParse(projected);
+      if (!error && page.success) return { reviews: page.data.reviews as Product["reviews"], total: page.data.total };
+    }
+    const { data: row } = await db.from("products").select("reviews").eq("slug", data.slug).eq("active", true).maybeSingle();
     const all = sortReviews((Array.isArray(row?.reviews) ? (row!.reviews as Product["reviews"]) : []).filter((r) => r && !r.hidden), data.sort ?? "default");
     const filtered = filterReviews(all, data.filter ?? "all");
     return { reviews: filtered.slice(data.offset, data.offset + data.limit), total: filtered.length };
