@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import { responsiveImage } from '@/lib/media-url';
+import { ProductConfidenceSeal } from './ProductConfidenceSeal';
 import './product-purchase-information.css';
 
 type IllustrationKind = 'tracking' | 'calendar' | 'returns';
@@ -120,6 +121,7 @@ export function ProductPurchaseInformationSection({ storeId, logoUrl, storeName 
         <GuaranteeCard kind="returns" title="Trocas, devoluções e garantia">Se o produto chegar danificado, fale com nosso suporte. Você pode acionar a garantia e solicitar a devolução.</GuaranteeCard>
       </div>
     </section>
+    <ProductConfidenceSeal />
     <hr data-product-purchase-information-divider className="mx-auto mt-6 max-w-[640px]" style={{ border: 0, borderTop: '1px solid #f5e8d2' }} />
   </>;
 }
