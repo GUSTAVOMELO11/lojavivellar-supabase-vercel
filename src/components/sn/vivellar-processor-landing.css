@@ -72,12 +72,13 @@
   font-size:clamp(.95rem, 6cqi, 2.6rem);
   white-space:nowrap;
 }
-.vivellar-processor-landing #vivellar-processor-ideias {
+.vivellar-processor-landing #vivellar-processor-ideias,
+.vivellar-processor-landing #vivellar-processor-detalhes {
   font-size:clamp(.82rem, 4.55cqi, 2.15rem);
   white-space:nowrap;
 }
 @container vivellar-processor (max-width: 16rem) {
-  .vivellar-processor-landing :is(#vivellar-processador-titulo,#vivellar-processor-ideias) {
+  .vivellar-processor-landing :is(#vivellar-processador-titulo,#vivellar-processor-ideias,#vivellar-processor-detalhes) {
     white-space:normal;
   }
 }
