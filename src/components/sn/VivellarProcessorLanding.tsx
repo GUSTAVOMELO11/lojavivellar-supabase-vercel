@@ -1,5 +1,6 @@
 import { PROCESSOR_ART } from "@/lib/vivellar-processor";
 import "./vivellar-processor-landing.css";
+import { VivellarLazyDemo } from "./VivellarLazyDemo";
 
 export function VivellarProcessorLanding() {
   return (
@@ -11,7 +12,13 @@ export function VivellarProcessorLanding() {
               <p className="intro">A cenoura do refogado, o alho do tempero, a carne do recheio. Com o processador Vivellar, você pode picar legumes, preparar temperos e triturar carne sem osso, sem ficar na tábua a cada ingrediente.</p>
             </div>
             <figure className="art hero-art">
-              <img {...PROCESSOR_ART.hero} width={900} height={900} alt="Processador com alça, tigela de inox e acessórios na bancada da cozinha." loading="lazy" decoding="async"/>
+              <VivellarLazyDemo
+                videoUrl="/product-landings/processador/v1/demonstracao-quadrada.mp4"
+                videoLabel="Demonstração do processador no preparo de carne, pimentão e alho"
+                photo={PROCESSOR_ART.hero}
+                photoSize={900}
+                photoAlt="Processador com alça, tigela de inox e acessórios na bancada da cozinha."
+              />
             </figure>
           </div>
         </section>

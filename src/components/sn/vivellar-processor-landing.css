@@ -48,3 +48,36 @@
   .vivellar-processor-landing .uses { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .vivellar-processor-landing .single { max-width:27rem; margin-inline:auto; }
 }
+.vivellar-processor-landing .demo-frame {
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+}
+.vivellar-processor-landing .demo-frame video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  visibility:hidden;
+}
+.vivellar-processor-landing .demo-frame video[data-started] { visibility:visible; }
+@media (prefers-reduced-motion: reduce) {
+  .vivellar-processor-landing .demo-frame video[data-started] { visibility:hidden; }
+}
+
+/* Keep each approved phrase intact at product-column and phone widths. */
+.vivellar-processor-landing #vivellar-processador-titulo {
+  font-size:clamp(.95rem, 6cqi, 2.6rem);
+  white-space:nowrap;
+}
+.vivellar-processor-landing #vivellar-processor-ideias {
+  font-size:clamp(.82rem, 4.55cqi, 2.15rem);
+  white-space:nowrap;
+}
+@container vivellar-processor (max-width: 16rem) {
+  .vivellar-processor-landing :is(#vivellar-processador-titulo,#vivellar-processor-ideias) {
+    white-space:normal;
+  }
+}

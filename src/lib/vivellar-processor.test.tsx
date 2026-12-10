@@ -32,13 +32,19 @@ describe("Vivellar processor product page", () => {
     expect(renderToStaticMarkup(<SnGallery title="Processador" media={media} />)).toContain(primary + "?w=240");
   });
 
-  it("renders the requested copy, five lazy photographs and no buy buttons or unverified claims", () => {
+  it("renders the requested copy, lazy media and no autoplay download on first render", () => {
     const source = renderToStaticMarkup(<VivellarProcessorLanding />);
-    expect(source).toContain("Cortar legumes à mão toma tempo.");
+    expect(source).toContain("A receita pede tudo picado.");
     expect(source).toContain("Carne sem osso");
     expect(source).toContain("Como usar o processador");
     expect(source).not.toMatch(/<(button|a|h1|script|iframe|form)\b|40\s*dB|5 velocidades|8 segundos/i);
     expect(source.match(/loading="lazy"/g)).toHaveLength(5);
+    const video = source.match(/<video[^>]+>/)?.[0];
+    expect(video).toContain('preload="none"');
+    expect(video).toContain('width="480" height="480"');
+    expect(video).not.toMatch(/\ssrc=/);
+    expect(source).not.toContain(".mp4");
+    expect(statSync("public/product-landings/processador/v1/demonstracao-quadrada.mp4").size).toBeLessThan(360_000);
     for (const item of Object.values(PROCESSOR_ART)) {
       expect(existsSync("public" + item.src)).toBe(true);
       for (const src of item.srcSet.split(", ").map((part) => part.split(" ")[0]!)) {
