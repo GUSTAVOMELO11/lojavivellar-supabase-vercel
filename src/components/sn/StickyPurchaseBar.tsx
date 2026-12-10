@@ -32,6 +32,7 @@ export function StickyPurchaseBar({ config: c, price, previous, visible, onBuy, 
         {c.price_show && <p data-font-role="price" className="sticky-purchase-price" style={{ fontSize: c.price_size, fontWeight: c.price_weight }}>{brl(price)}</p>}
       </div>}
       <Button variant="ghost" className="sticky-purchase-button ml-auto" onClick={c.action === 'cart' ? onCart : onBuy}
+        data-product-cart-action={c.action === 'cart' ? 'sticky' : undefined}
         style={{ fontSize: c.button_size, fontWeight: c.button_weight }}>{c.text || (c.action === 'cart' ? 'Adicionar ao Carrinho' : 'Comprar Agora')}</Button>
     </div>
   </div>;

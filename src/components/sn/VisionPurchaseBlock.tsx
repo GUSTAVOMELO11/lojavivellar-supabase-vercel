@@ -293,6 +293,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
             <button
               type="button"
               onClick={() => onCart(selection)}
+              data-product-cart-action="main"
               className={`inline-flex min-w-0 items-center justify-center gap-2 px-4 transition-opacity hover:opacity-85 active:scale-[0.99] ${c.cart_width === "full" ? "flex-1" : ""}`}
               data-store-button="" style={{ background: c.cart_bg, color: c.cart_color, borderRadius: radius, height: c.button_height, fontSize: c.cart_font_size, fontWeight: c.cart_weight, boxShadow: cards.enabled ? `0 10px 22px -14px ${c.cart_bg}` : undefined }}
             >

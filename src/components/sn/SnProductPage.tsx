@@ -2,6 +2,7 @@ import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
 import { ProductDetails, ProductAccordion as Accordion } from './ProductDetails';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import './sewing-product-story.css';
+import './product-cart-pulse.css';
 import { resolveProductDetailsStarter } from '@/lib/product-details-starters';
 import { ProductVariants } from "./ProductVariants";
 import { useNavigate, useRouter } from "@tanstack/react-router";
@@ -159,7 +160,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const inlineVariantConfig = purchaseNotice ? { ...purchaseCfg?.variants, show: true } : purchaseCfg?.variants;
 
   return (
-    <div className="product-with-sticky min-h-screen bg-card font-sn-body text-sn-ink" data-store-typography="" data-store-palette={store.home?.palette_version} style={storePaletteVars(store)}>
+    <div className="product-with-sticky min-h-screen bg-card font-sn-body text-sn-ink" data-store-typography="" data-store-palette={store.home?.palette_version} data-product-cart-pulse={store.id === ROOT_STOREFRONT_ID ? (showSticky ? 'sticky' : 'main') : undefined} style={storePaletteVars(store)}>
       <StoreTypography typography={store.home?.typography} checkout={store.home?.new_checkout} />
       <SnHeader store={store} onCart={openCart} />
 
@@ -252,7 +253,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
               ref={setCta}
               type="button"
               onClick={() => buy()}
-              data-store-button="" className="mt-4 h-[46px] w-full rounded-full bg-sn-ink text-[16px] font-medium text-sn-ink-foreground transition-opacity hover:opacity-85 active:scale-[0.99]"
+              data-store-button="" data-product-cart-action="main" className="mt-4 h-[46px] w-full rounded-full bg-sn-ink text-[16px] font-medium text-sn-ink-foreground transition-opacity hover:opacity-85 active:scale-[0.99]"
             >
               Adicionar ao carrinho
             </button>

@@ -117,6 +117,7 @@ export function ProductPurchaseBlock({ product, store, config, qty, setQty, onBu
             <button
               type="button"
               onClick={onCart}
+              data-product-cart-action="main"
               className={`inline-flex min-w-0 items-center justify-center gap-2 px-4 transition-opacity hover:opacity-85 active:scale-[0.99] ${c.cart_width === "full" ? "flex-1" : ""}`}
               data-store-button="" style={{ background: c.cart_bg, color: c.cart_color, borderRadius: radius, height: c.button_height, fontSize: c.cart_font_size }}
             >

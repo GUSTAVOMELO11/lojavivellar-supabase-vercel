@@ -1,0 +1,17 @@
+/* Only Vivellar product cart actions; reuses the existing main/sticky visibility state. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-product-cart-pulse="main"] [data-product-cart-action="main"]:where(:not(:disabled):not([aria-disabled="true"])),
+  [data-product-cart-pulse="sticky"] [data-product-cart-action="sticky"]:where(:not(:disabled):not([aria-disabled="true"])) {
+    animation: vivellar-cart-pulse 1.05s ease-in-out infinite;
+  }
+  [data-product-cart-pulse] [data-product-cart-action]:is(:focus-visible, :active) {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-product-cart-pulse] [data-product-cart-action]:hover { animation: none; }
+}
+@keyframes vivellar-cart-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
