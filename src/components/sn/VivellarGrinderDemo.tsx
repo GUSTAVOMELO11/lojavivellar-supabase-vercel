@@ -4,7 +4,7 @@ import { VivellarLazyDemo } from "./VivellarLazyDemo";
 export function VivellarGrinderDemo() {
   return (
     <VivellarLazyDemo
-      videoUrl="/product-landings/moedor/demo-moagem-quadrado.mp4"
+      videoUrl="/product-landings/moedor/demo-moagem-sem-texto.mp4"
       videoLabel="Demonstração da moagem de carne em um modelo semelhante"
       photo={GRINDER_DEMO_PHOTO}
       photoSize={480}
