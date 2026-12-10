@@ -53,13 +53,6 @@ const uploadedSlides = new Map([
   ["/api/public/media/af0e88ed-7551-47a2-b164-89e9ecbf43aa.webp", editorialSlide(slide7Thumb, "07-encaixe-da-lamina")],
 ]);
 
-// Reuse only the smaller gallery copies while the video waits to play.
-export const GRINDER_DEMO_PHOTO = {
-  src: detail480,
-  srcSet: `${detail360} 360w, ${detail480} 480w`,
-  sizes: "auto, (min-width: 1024px) 540px, calc(100vw - 64px)",
-};
-
 export function vivellarGrinderGalleryImage(url: string) {
   const path = stableMediaUrl(url);
   switch (path) {

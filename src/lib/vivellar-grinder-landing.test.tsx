@@ -16,7 +16,7 @@ describe("Vivellar's electric grinder description", () => {
     expect(isVivellarGrinderLanding("other-store", slug)).toBe(false);
   });
 
-  it("renders accessible editorial content, with no CTA or video download on first render", () => {
+  it("renders accessible editorial content, with no CTA, video cover, or video preload", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Do molho à linguiça toscana");
@@ -30,7 +30,9 @@ describe("Vivellar's electric grinder description", () => {
     expect(doc.querySelectorAll("video")).toHaveLength(1);
     const video = doc.querySelector("video")!;
     expect(video.getAttribute("preload")).toBe("none");
-    expect(video.getAttribute("src")).toBeNull();
+    expect(video.getAttribute("src")).toBe("/product-landings/moedor/demo-moagem-e-linguica.mp4");
+    expect(video.getAttribute("poster")).toBeNull();
+    expect(doc.querySelector(".hero-art img, .hero-art picture")).toBeNull();
     expect(video.querySelector("source")).toBeNull();
     expect(video.getAttribute("width")).toBe("480");
     expect(video.getAttribute("height")).toBe("480");
@@ -43,19 +45,15 @@ describe("Vivellar's electric grinder description", () => {
     expect(existsSync("public/product-landings/moedor/demo-moagem-quadrado.mp4")).toBe(false);
     expect(existsSync("public/product-landings/moedor/demo-quadrado.mp4")).toBe(false);
     const images = [...doc.images];
-    expect(images).toHaveLength(8);
+    expect(images).toHaveLength(7);
     const paths = images.map((img) => img.getAttribute("src")!);
-    expect(new Set(paths).size).toBe(8);
+    expect(new Set(paths).size).toBe(7);
     expect(paths.filter(path => path.endsWith("-640.webp"))).toHaveLength(7);
-    for (const img of images.slice(1)) {
+    for (const img of images) {
       expect(img.getAttribute("srcset")).toContain("1000w");
       expect(img.getAttribute("sizes")).toMatch(/^auto,/);
     }
-    expect(paths[0]).toContain("moedor-detalhe-480.webp");
-    expect(images[0]?.getAttribute("loading")).toBe("lazy");
-    expect(images[0]?.alt).toBeTruthy();
     for (const [i, path] of paths.entries()) {
-      if (i === 0) continue;
       expect(path).toMatch(/^\/product-landings\/moedor\/.+\.webp$/);
       expect(existsSync("public" + path)).toBe(true);
       expect(statSync("public" + path).size).toBeLessThan(100_000);

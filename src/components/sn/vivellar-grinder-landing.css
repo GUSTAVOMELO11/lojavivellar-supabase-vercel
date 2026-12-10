@@ -207,15 +207,4 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  visibility: hidden;
-}
-
-.vivellar-grinder-landing .demo-frame video[data-started] {
-  visibility: visible;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vivellar-grinder-landing .demo-frame video[data-started] {
-    visibility: hidden;
-  }
 }

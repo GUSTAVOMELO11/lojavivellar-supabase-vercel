@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SnGallery } from "@/components/sn/SnGallery";
-import { GRINDER_DEMO_PHOTO, GRINDER_GALLERY_SIZES, vivellarGrinderGalleryImage } from "./vivellar-grinder-gallery";
+import { GRINDER_GALLERY_SIZES, vivellarGrinderGalleryImage } from "./vivellar-grinder-gallery";
 
 const mainUrl = "/api/public/media/5c3f93f5-45e5-4936-bac0-19f7daa4a65f.webp";
 const detailUrl = "/api/public/media/70bbb737-4d14-4f6a-9466-c76e8a6e66d9.webp";
@@ -19,11 +19,8 @@ describe("Vivellar grinder gallery", () => {
     }
   });
 
-  it("preserves unknown or updated gallery photos and reuses the detail variants for the demo", () => {
+  it("preserves unknown or updated gallery photos", () => {
     expect(vivellarGrinderGalleryImage("/api/public/media/new.webp")).toBeUndefined();
-    expect(vivellarGrinderGalleryImage(detailUrl)?.image.srcSet).toContain(GRINDER_DEMO_PHOTO.srcSet);
-    expect(GRINDER_DEMO_PHOTO.srcSet).not.toMatch(/720w|1000w/);
-    expect(GRINDER_DEMO_PHOTO.src).toContain("-480.webp");
   });
 
   it("keeps all six uploaded slides in order and defers their large copies", () => {
