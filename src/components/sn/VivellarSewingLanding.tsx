@@ -96,7 +96,9 @@ export function VivellarSewingLanding() {
             <div>
               <h4>O que vem na caixa</h4>
               <ul className="box">
-                <li><strong>01</strong><span>Máquina de costura de 12 pontos, bivolt</span></li>
+                <li><strong>01</strong><span>Máquina de Costura Multifuncional com 12 Pontos Bivolt</span></li>
+                <li><strong>01</strong><span>Pedal de acionamento para maior praticidade e controle durante a costura</span></li>
+                <li><strong>01</strong><span>Fonte de alimentação</span></li>
                 <li><strong>01</strong><span>Manual do usuário</span></li>
               </ul>
             </div>
