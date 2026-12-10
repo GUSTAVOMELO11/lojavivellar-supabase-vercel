@@ -3,12 +3,8 @@
 .vivellar-sewing-landing{background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .vivellar-sewing-landing .wrap{width:min(calc(100% - 2.25rem),var(--max));margin-inline:auto}
 .vivellar-sewing-landing h2,.vivellar-sewing-landing h3,.vivellar-sewing-landing h4,.vivellar-sewing-landing p,.vivellar-sewing-landing figure,.vivellar-sewing-landing dl,.vivellar-sewing-landing ul{margin:0}
-/* The approved sewing landing only exists on this product; leave shared templates unchanged. */
-.store-product-main:has(.vivellar-sewing-landing) :is(h2,h3,h4){text-align:center;text-wrap:balance;word-spacing:.10em}
-[data-store-typography] .store-product-main:has(.vivellar-sewing-landing) [data-product-title]{text-align:center!important;text-wrap:balance;font-size:clamp(1.375rem,5.6vw,1.75rem)!important;letter-spacing:.01em;word-spacing:.10em}
-.store-product-main:has(.vivellar-sewing-landing) :is(h2.purchase-info-title,.confidence-header h2){font-size:clamp(1rem,4.8cqw,1.875rem);letter-spacing:.01em;white-space:normal}
-.store-product-main:has(.vivellar-sewing-landing) .purchase-info-copy h3{font-size:clamp(1.125rem,4.9cqw,2rem);letter-spacing:.01em}
-.vivellar-sewing-landing :is(h2,h3,h4){line-height:1.24;letter-spacing:.01em}
+/* Keep these overrides inside the sewing description; preserve the shared product header and purchase information. */
+.vivellar-sewing-landing :is(h2,h3,h4){text-align:center;text-wrap:balance;word-spacing:.10em;line-height:1.24;letter-spacing:.01em}
 [data-store-typography] .vivellar-sewing-landing h2{font-size:clamp(1.4375rem,6.4cqi,2.5rem);font-weight:850}
 [data-store-typography] .vivellar-sewing-landing h3{font-size:clamp(1.25rem,4.5cqi,2.35rem);font-weight:820}
 [data-store-typography] .vivellar-sewing-landing h4{font-size:1.25rem}
