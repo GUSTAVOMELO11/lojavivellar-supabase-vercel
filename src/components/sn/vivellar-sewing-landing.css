@@ -5,13 +5,13 @@
 .vivellar-sewing-landing h2,.vivellar-sewing-landing h3,.vivellar-sewing-landing h4,.vivellar-sewing-landing p,.vivellar-sewing-landing figure,.vivellar-sewing-landing dl,.vivellar-sewing-landing ul{margin:0}
 /* The approved sewing landing only exists on this product; leave shared templates unchanged. */
 .store-product-main:has(.vivellar-sewing-landing) :is(h2,h3,h4){text-align:center;text-wrap:balance;word-spacing:.10em}
-.store-product-main:has(.vivellar-sewing-landing) [data-product-title]{text-align:center!important;text-wrap:balance;font-size:clamp(1.375rem,5.6vw,1.75rem)!important;letter-spacing:.01em;word-spacing:.10em}
+[data-store-typography] .store-product-main:has(.vivellar-sewing-landing) [data-product-title]{text-align:center!important;text-wrap:balance;font-size:clamp(1.375rem,5.6vw,1.75rem)!important;letter-spacing:.01em;word-spacing:.10em}
 .store-product-main:has(.vivellar-sewing-landing) :is(h2.purchase-info-title,.confidence-header h2){font-size:clamp(1rem,4.8cqw,1.875rem);letter-spacing:.01em;white-space:normal}
 .store-product-main:has(.vivellar-sewing-landing) .purchase-info-copy h3{font-size:clamp(1.125rem,4.9cqw,2rem);letter-spacing:.01em}
 .vivellar-sewing-landing :is(h2,h3,h4){line-height:1.24;letter-spacing:.01em}
-.vivellar-sewing-landing h2{font-size:clamp(1.375rem,7.1cqi,2.8rem);font-weight:850}
-.vivellar-sewing-landing h3{font-size:clamp(1.25rem,4.5cqi,2.35rem);font-weight:820}
-.vivellar-sewing-landing h4{font-size:1.25rem}
+[data-store-typography] .vivellar-sewing-landing h2{font-size:clamp(1.4375rem,6.4cqi,2.5rem);font-weight:850}
+[data-store-typography] .vivellar-sewing-landing h3{font-size:clamp(1.25rem,4.5cqi,2.35rem);font-weight:820}
+[data-store-typography] .vivellar-sewing-landing h4{font-size:1.25rem}
 .vivellar-sewing-landing p{color:var(--body);max-width:57ch}
 .vivellar-sewing-landing .hero h2 em{display:block;color:var(--orange);font-style:normal}
 .vivellar-sewing-landing .hero{padding-block:clamp(2rem,6cqi,5.4rem);background:radial-gradient(ellipse at 90% 17%,#ffdbc0,transparent 67%),linear-gradient(140deg,#fffaf6,#fff1e5);border-top:.34rem solid var(--pop);border-bottom:1px solid var(--line)}
@@ -45,7 +45,7 @@
 .vivellar-sewing-landing .note{margin-block-start:1rem;font-size:.9rem}
 .vivellar-sewing-landing .end{border-bottom:.3rem solid var(--pop)}
 @container vivellar-sewing (min-width:46rem){
-.vivellar-sewing-landing h2{font-size:clamp(1.75rem,3.8cqi,2.8rem)}
+[data-store-typography] .vivellar-sewing-landing h2{font-size:clamp(1.75rem,3.8cqi,2.8rem)}
 .vivellar-sewing-landing .wrap{width:min(calc(100% - 4rem),var(--max))}
 .vivellar-sewing-landing .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .vivellar-sewing-landing .split.reverse .copy{grid-column:2;grid-row:1}
