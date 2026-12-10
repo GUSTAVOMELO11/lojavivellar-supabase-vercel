@@ -25,23 +25,23 @@ function loadMediaViewer() {
 
 const ReviewSubmission = lazy(() => import('./ProductReviewSubmission'));
 /** One SVG per rating; partial stars share one path without image/font requests. */
-export function ColorStars({ value, size, color, track = '#ebebed' }: { value: number; size: number; color: string; track?: string }) {
+export function ColorStars({ value, size, color, track = '#ebebed', decimal = 'comma' }: { value: number; size: number; color: string; track?: string; decimal?: 'comma' | 'dot' }) {
   const id = `review-star-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const width = size * 5 + 8;
   const rating = Number.isFinite(value) ? Math.max(0, Math.min(5, value)) : 0;
   const full = Math.floor(rating);
   const fillWidth = Math.min(width, full * (size + 2) + (rating - full) * size);
   const stars = [0, 1, 2, 3, 4].map(i => <use key={i} href={`#${id}`} transform={`translate(${i * (size + 2)} 0) scale(${size / 24})`} />);
-  return <svg className="reference-review-stars" width={width} height={size} viewBox={`0 0 ${width} ${size}`} role="img" aria-label={`Nota ${formatRating(rating)} de 5`} style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }}>
+  return <svg className="reference-review-stars" width={width} height={size} viewBox={`0 0 ${width} ${size}`} role="img" aria-label={`Nota ${formatRating(rating, decimal)} de 5`} style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }}>
     <defs><path id={id} d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z" /><clipPath id={`${id}-fill`}><rect width={fillWidth} height={size} /></clipPath></defs>
     <g fill={track}>{stars}</g><g fill={color} clipPath={`url(#${id}-fill)`}>{stars}</g>
   </svg>;
 }
 
 /** Resumo junto ao nome do produto: ★★★★★ 4,8 (128 avaliações). Leva até a seção Avaliações. */
-export function NearTitleRating({ product, config, onOpen }: { product: Product; config: ProductReviewsConfig | undefined; onOpen: () => void }) {
+export function NearTitleRating({ product, config, onOpen, storeId }: { product: Product; config: ProductReviewsConfig | undefined; onOpen: () => void; storeId?: string }) {
   const look = resolveNearTitleReviewLook(config);
-  const decimal = "comma";
+  const decimal = storeId === ROOT_STOREFRONT_ID ? 'dot' : 'comma';
   const { rating, count } = shownReviewSummary(product);
   if (count === 0) return null;
   return (
@@ -53,7 +53,7 @@ export function NearTitleRating({ product, config, onOpen }: { product: Product;
       style={{ fontSize: look.text_size, marginTop: look.position === "below" ? look.spacing : 0, marginBottom: look.position === "above" ? look.spacing : 0 }}
       aria-label={`Nota ${formatRating(rating, decimal)} de 5, ${formatCount(count)} ${countLabel(count)}. Ver avaliações`}
     >
-      <ColorStars value={rating} size={look.star_size} color={look.star_color} />
+      <ColorStars value={rating} size={look.star_size} color={look.star_color} decimal={decimal} />
       <span className="font-bold" style={{ color: look.rating_color }}>{formatRating(rating, decimal)}</span>
       {look.show_count && <span style={{ color: look.count_color }}>({formatCount(count)} {countLabel(count)})</span>}
     </button>
@@ -103,11 +103,11 @@ function ReviewMedia({ review, onOpen }: { review: Review; onOpen: (items: Viewe
   </div>;
 }
 
-function ReviewCard({ review, onOpen }: { review: Review; onOpen: (items: ViewerItem[], index: number) => void }) {
+function ReviewCard({ review, onOpen, decimal }: { review: Review; onOpen: (items: ViewerItem[], index: number) => void; decimal: 'comma' | 'dot' }) {
   return <article className="reference-review-card" data-review-card>
     <ReviewMedia review={review} onOpen={onOpen} />
     <div className="reference-review-copy">
-      <ColorStars value={Number(review.rating) || 0} size={14} color="var(--reviews-stars)" track="var(--reviews-bar-track)" />
+      <ColorStars value={Number(review.rating) || 0} size={14} color="var(--reviews-stars)" track="var(--reviews-bar-track)" decimal={decimal} />
       <p className="reference-review-name">{review.name}{reviewConfirmed(review) && <BadgeCheck size={11} fill="currentColor" aria-label="Compra confirmada" className="reference-review-verified" />}</p>
       {review.text?.trim() && <ReviewText text={review.text} />}
     </div>
@@ -121,6 +121,7 @@ const serverColumns = () => 2;
 /** Only the reference layout exists. Data, moderation flags and server pagination stay product-specific. */
 export function ProductReviewsShowcase({ product, config, preview = false, store, deferMediaViewer = false }: { product: Product; config: ProductReviewsConfig | undefined; preview?: boolean; store?: StoreSettings; deferMediaViewer?: boolean }) {
   const reviewStoreId = store?.id === ROOT_STOREFRONT_ID ? store.id : undefined;
+  const decimal = reviewStoreId ? 'dot' : 'comma';
   const colors = resolveReviewColors(config);
   const summary = shownReviewSummary(product);
   const total = realReviewSummary(product).count;
@@ -199,25 +200,25 @@ export function ProductReviewsShowcase({ product, config, preview = false, store
   const style = Object.fromEntries(Object.entries(colors).map(([key, value]) => [`--reviews-${key.replaceAll('_', '-')}`, value])) as CSSProperties;
   const hasHighlights = config?.show_highlights !== false && (product.creator_videos?.length ?? 0) > 0;
   const cards = loaded.slice(0, shown);
-  return <section id="sn-tabs" aria-label="Avaliações de clientes" data-reviews-model="reference" className="reference-reviews" style={style}>
+  return <section id="sn-tabs" aria-label="Avaliações de clientes" data-reviews-model="reference" data-review-summary-layout={reviewStoreId ? 'compact-score' : undefined} className="reference-reviews" style={style}>
     <div className="reference-reviews-inner">
       {hasHighlights && <div className="reference-review-highlights"><CreatorVideos videos={product.creator_videos} sections={product.sections ?? {}} /></div>}
       {summary.count > 0 && <div className="reference-reviews-summary" data-review-summary>
-        <h2 className="sr-only">Avaliações de clientes</h2>
-        <p className="reference-reviews-average" data-review-average>{formatRating(summary.rating).replace(/,0$/, '')}</p>
-        <ColorStars value={summary.rating} size={22} color="var(--reviews-stars)" track="var(--reviews-bar-track)" />
+        <h2 className={reviewStoreId ? 'reference-reviews-title' : 'sr-only'}>{reviewStoreId ? 'Avaliações dos Clientes' : 'Avaliações de clientes'}</h2>
+        <p className="reference-reviews-average" data-review-average>{reviewStoreId ? <><span data-review-average-value>{formatRating(summary.rating, decimal)}</span><span className="reference-reviews-scale">/5</span></> : formatRating(summary.rating).replace(/,0$/, '')}</p>
+        <ColorStars value={summary.rating} size={22} color="var(--reviews-stars)" track="var(--reviews-bar-track)" decimal={decimal} />
         <p className="reference-reviews-count" data-review-count>{formatCount(summary.count)} {countLabel(summary.count)}</p>
         {!summary.manual && <div className="reference-review-distribution" aria-label="Distribuição das notas">{[5, 4, 3, 2, 1].map(rating => <button type="button" className="reference-review-bar" data-review-bar={rating} aria-label={`Filtrar ${rating} ${rating === 1 ? 'estrela' : 'estrelas'}: ${dist[rating - 1] ?? 0} avaliações`} key={rating} onClick={() => setFilter(String(rating) as ReviewFilter)}>
           <span>{rating}</span><Star size={14} fill="currentColor" strokeWidth={0} aria-hidden /><span className="reference-review-track"><span style={{ width: `${Math.min(100, ((dist[rating - 1] ?? 0) / Math.max(1, total)) * 100)}%` }} /></span><span>{formatCount(dist[rating - 1] ?? 0)}</span>
         </button>)}</div>}
       </div>}
-      {external && <p className="reference-reviews-external">Avaliações no {external.source}: {formatRating(external.rating)} de 5{external.count ? ` (${formatCount(external.count)} ${countLabel(external.count)})` : ''}</p>}
+      {external && <p className="reference-reviews-external">Avaliações no {external.source}: {formatRating(external.rating, decimal)} de 5{external.count ? ` (${formatCount(external.count)} ${countLabel(external.count)})` : ''}</p>}
       <div className="reference-reviews-actions">
         <button type="button" className="reference-review-write" onClick={() => setWriting(true)}>Escrever uma avaliação</button>
         <select aria-label="Filtrar avaliações" value={filter} onChange={e => setFilter(e.target.value as ReviewFilter)}><option value="all">Todas</option><option value="media">Com fotos e vídeos</option>{[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} {n === 1 ? 'estrela' : 'estrelas'}</option>)}</select>
       </div>
       {!error && !cards.length && (loading || !current) && <p className="reference-reviews-status" role="status">Carregando avaliações…</p>}
-      {cards.length > 0 && <div className="reference-reviews-columns" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>{reviewColumns(cards, columns).map((lane, column) => <div key={column} className="reference-reviews-lane">{lane.map((review, index) => <ReviewCard key={`${product.id}-${column}-${review.name}-${index}`} review={review} onOpen={openViewer} />)}</div>)}</div>}
+      {cards.length > 0 && <div className="reference-reviews-columns" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>{reviewColumns(cards, columns).map((lane, column) => <div key={column} className="reference-reviews-lane">{lane.map((review, index) => <ReviewCard key={`${product.id}-${column}-${review.name}-${index}`} review={review} onOpen={openViewer} decimal={decimal} />)}</div>)}</div>}
       {!loading && current && !cards.length && !error && <p className="reference-reviews-status">{total ? 'Nenhuma avaliação neste filtro.' : 'Este produto ainda não tem avaliações. Seja o primeiro a avaliar.'}</p>}
       {error && <p className="reference-reviews-status" role="alert">{error} <button type="button" onClick={() => filter !== 'all' && !current ? setRetry(n => n + 1) : void loadMore()}>Tentar novamente</button></p>}
       {current && shown < filteredTotal && <button type="button" className="reference-review-more" disabled={loading} onClick={() => void loadMore()}>{loading ? 'Carregando…' : 'Ver mais avaliações'}</button>}

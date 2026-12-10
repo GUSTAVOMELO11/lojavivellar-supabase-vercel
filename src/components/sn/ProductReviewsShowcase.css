@@ -2,6 +2,9 @@
 .reference-reviews-inner { width: 100%; max-width: 1100px; margin-inline: auto; }
 .reference-reviews-summary { display: flex; flex-direction: column; align-items: center; max-width: 480px; margin: 0 auto; }
 .reference-reviews .reference-reviews-average { margin: 0 0 6px; font-family: inherit; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: var(--reviews-heading); }
+[data-review-summary-layout="compact-score"] h2.reference-reviews-title { width: 100%; margin: 0 0 20px; font-family: inherit; font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: var(--reviews-heading); text-align: center; }
+[data-review-summary-layout="compact-score"] .reference-reviews-average { display: inline-flex; align-items: flex-start; gap: 2px; font-size: 48px; }
+[data-review-summary-layout="compact-score"] .reference-reviews-scale { margin-top: 6px; font-size: 16px; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
 .reference-reviews .reference-reviews-count { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: var(--reviews-text); }
 .reference-review-distribution { display: grid; gap: 10px; width: 100%; margin: 22px 0 0; }
 section.reference-reviews button.reference-review-bar { display: grid; grid-template-columns: 14px 14px minmax(0, 1fr) 24px; gap: 8px; align-items: center; border: 0; padding: 0; background: transparent; font: inherit; font-size: 13px; line-height: 1.2; color: var(--reviews-text); text-align: left; cursor: pointer; }

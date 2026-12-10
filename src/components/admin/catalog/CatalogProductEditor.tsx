@@ -674,7 +674,7 @@ export function CatalogProductEditor({
 
           <Card title={`Avaliações do produto (${d.reviews.length} cadastradas)`} hint="Importe por CSV, edite, fixe e organize. Tudo vale só para este produto.">
             <div className="space-y-3">
-              <ProductReviewSummaryFields key={`${storeId}:${d.id}:summary`} product={d} disabled={uploading || saving} onChange={review_summary => setD(current => current && current.id === d.id ? { ...current, display: { ...current.display, review_summary } } : current)} />
+              <ProductReviewSummaryFields key={`${storeId}:${d.id}:summary`} product={d} storeId={storeId} disabled={uploading || saving} onChange={review_summary => setD(current => current && current.id === d.id ? { ...current, display: { ...current.display, review_summary } } : current)} />
               <div className="max-w-[240px]">
                 <Field label="Vendidos" value={String(d.sold_count)} onChange={(v) => set("sold_count", Math.max(0, Math.round(num(v))))} />
               </div>

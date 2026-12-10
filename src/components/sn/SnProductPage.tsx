@@ -181,7 +181,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           {infoAt("gallery")}{locatorAt("gallery")}
           <ProductBadges catalog={product.catalog} />
 
-          {ratingVisible && ratingAbove && <div className="mt-4"><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} /></div>}
+          {ratingVisible && ratingAbove && <div className="mt-4"><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} storeId={store.id} /></div>}
           <h1
             data-product-title
             className="mt-4 font-sn-display product-title-mt text-[26px] font-bold leading-[1.2] tracking-[-0.01em]"
@@ -196,7 +196,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           )}
           {vision?.divider_show && !titleDivider.enabled && <div data-vision-divider aria-hidden className="h-px w-full" style={{ background: vision.divider_color }} />}
           {infoAt("title")}{locatorAt("title")}
-          {ratingVisible && !ratingAbove && <div><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} /></div>}
+          {ratingVisible && !ratingAbove && <div><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} storeId={store.id} /></div>}
 
           {infoAt("rating")}{locatorAt("rating")}
           {summary && (

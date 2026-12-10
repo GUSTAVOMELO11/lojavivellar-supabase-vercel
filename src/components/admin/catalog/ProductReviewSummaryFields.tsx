@@ -2,9 +2,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { Product } from '@/lib/product-types';
 import { countLabel, formatCount, formatRating, reviewSummarySchema, shownReviewSummary, type ProductReviewSummary } from '@/lib/product-reviews';
 import { inputCls } from '../product-form-shared';
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 
 type Props = {
   product: Pick<Product, 'reviews' | 'reviews_meta' | 'display'>;
+  storeId?: string;
   disabled?: boolean;
   onChange: (summary: ProductReviewSummary) => void;
 };
@@ -35,7 +37,7 @@ function SummaryNumber({ label, value, rating = false, disabled, onChange }: { l
 }
 
 /** Only the current product draft; opening the controls never creates a manual override. */
-export function ProductReviewSummaryFields({ product, disabled = false, onChange }: Props) {
+export function ProductReviewSummaryFields({ product, disabled = false, onChange, storeId }: Props) {
   const summary = shownReviewSummary(product);
   const saved = reviewSummarySchema.safeParse(product.display?.review_summary);
   const current: ProductReviewSummary = saved.success ? saved.data : { source: 'auto', rating: summary.rating, count: summary.count };
@@ -48,7 +50,7 @@ export function ProductReviewSummaryFields({ product, disabled = false, onChange
       <SummaryNumber label="Nota média exibida" rating value={summary.rating} disabled={disabled || !summary.manual} onChange={rating => onChange({ ...current, rating })} />
       <SummaryNumber label="Quantidade de avaliações exibida" value={summary.count} disabled={disabled || !summary.manual} onChange={count => onChange({ ...current, count })} />
     </div>
-    <p className="text-xs" aria-live="polite">Exibido na página: <strong>{formatRating(summary.rating)} · {formatCount(summary.count)} {countLabel(summary.count)}</strong></p>
+    <p className="text-xs" aria-live="polite">Exibido na página: <strong>{formatRating(summary.rating, storeId === ROOT_STOREFRONT_ID ? 'dot' : 'comma')} · {formatCount(summary.count)} {countLabel(summary.count)}</strong></p>
     <p className="text-[11px] leading-relaxed text-muted-foreground">A mesma nota e quantidade aparecem abaixo do nome e na seção de avaliações. Salve o produto para aplicar. {summary.manual ? 'Comentários e fotos são preservados. O gráfico por estrelas fica oculto no modo manual.' : 'Modo automático: calculado pelas avaliações visíveis cadastradas neste produto.'}</p>
   </div>;
 }
