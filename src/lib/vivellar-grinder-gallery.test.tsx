@@ -21,8 +21,9 @@ describe("Vivellar grinder gallery", () => {
 
   it("preserves unknown or updated gallery photos and reuses the detail variants for the demo", () => {
     expect(vivellarGrinderGalleryImage("/api/public/media/new.webp")).toBeUndefined();
-    expect(GRINDER_DEMO_PHOTO.srcSet).toBe(vivellarGrinderGalleryImage(detailUrl)?.image.srcSet);
-    expect(GRINDER_DEMO_PHOTO.srcSet).toContain("/product-landings/moedor/01-moedor-carne-e-linguica.webp 1000w");
+    expect(vivellarGrinderGalleryImage(detailUrl)?.image.srcSet).toContain(GRINDER_DEMO_PHOTO.srcSet);
+    expect(GRINDER_DEMO_PHOTO.srcSet).not.toMatch(/720w|1000w/);
+    expect(GRINDER_DEMO_PHOTO.src).toContain("-480.webp");
   });
 
   it("applies the files only when opted into the grinder gallery and retains navigation", () => {

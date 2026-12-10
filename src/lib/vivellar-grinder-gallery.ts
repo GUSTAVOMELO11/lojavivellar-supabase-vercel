@@ -29,10 +29,10 @@ function variants(thumb: string, small: string, medium: string, large: string, f
 const main = variants(main160, main360, main480, main720, main1000);
 const detail = variants(detail160, detail360, detail480, detail720, detail1000);
 
-// Reuse the exact same files as the second gallery photo, including the full-size original.
+// Reuse only the smaller gallery copies while the video waits to play.
 export const GRINDER_DEMO_PHOTO = {
-  ...detail.image,
-  src: detail1000,
+  src: detail480,
+  srcSet: `${detail360} 360w, ${detail480} 480w`,
   sizes: "auto, (min-width: 1024px) 540px, calc(100vw - 64px)",
 };
 

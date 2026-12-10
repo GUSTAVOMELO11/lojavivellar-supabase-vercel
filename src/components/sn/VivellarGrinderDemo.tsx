@@ -7,7 +7,7 @@ export function VivellarGrinderDemo() {
       videoUrl="/product-landings/moedor/demo-quadrado.mp4"
       videoLabel="Demonstração da moagem de carne em um modelo semelhante"
       photo={GRINDER_DEMO_PHOTO}
-      photoSize={1000}
+      photoSize={480}
       photoAlt="Moedor elétrico prateado e preto, ao lado de uma porção de carne saindo pelo bocal."
     />
   );

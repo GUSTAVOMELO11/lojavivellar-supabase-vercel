@@ -68,7 +68,7 @@
   font-weight: 830;
 }
 .vivellar-grinder-landing .headline {
-  font-size: clamp(2.15rem, 8cqi, 3.4rem);
+  font-size: clamp(1.78rem, 6.2cqi, 3rem);
   line-height: 1.04;
   letter-spacing: -0.05em;
   font-weight: 860;
@@ -89,7 +89,7 @@
 }
 [data-store-typography] .vivellar-grinder-landing h2:not(.headline),
 .vivellar-grinder-landing h2:not(.headline) {
-  font-size: clamp(1.55rem, 4cqi, 2.45rem);
+  font-size: clamp(1.22rem, 4.4cqi, 2.32rem);
   color: #352016;
 }
 .vivellar-grinder-landing .copy > p,

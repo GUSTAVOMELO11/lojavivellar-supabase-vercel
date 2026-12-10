@@ -19,7 +19,9 @@ describe("Vivellar's electric grinder description", () => {
   it("renders accessible editorial content, with no CTA or video download on first render", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent).toContain("Moa em casa.");
+    expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Moa carne em casa.");
+    expect(doc.querySelector("#vivellar-moedor-titulo br")).toBeNull();
+    expect([...doc.querySelectorAll("h2")].every((heading) => (heading.textContent?.trim().length ?? 0) <= 24)).toBe(true);
     expect(doc.querySelector("h1, button, a, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).not.toMatch(/(?:500|1500)\s*W/i);
     const video = doc.querySelector("video")!;
@@ -37,7 +39,16 @@ describe("Vivellar's electric grinder description", () => {
     expect(images).toHaveLength(8);
     const paths = images.map((img) => img.getAttribute("src")!);
     expect(new Set(paths).size).toBe(8);
+    expect(paths.filter(path => path.endsWith("-640.webp"))).toHaveLength(7);
+    for (const img of images.slice(1)) {
+      expect(img.getAttribute("srcset")).toContain("1000w");
+      expect(img.getAttribute("sizes")).toMatch(/^auto,/);
+    }
+    expect(paths[0]).toContain("moedor-detalhe-480.webp");
+    expect(images[0]?.getAttribute("loading")).toBe("lazy");
+    expect(images[0]?.alt).toBeTruthy();
     for (const [i, path] of paths.entries()) {
+      if (i === 0) continue;
       expect(path).toMatch(/^\/product-landings\/moedor\/.+\.webp$/);
       expect(existsSync("public" + path)).toBe(true);
       expect(statSync("public" + path).size).toBeLessThan(100_000);

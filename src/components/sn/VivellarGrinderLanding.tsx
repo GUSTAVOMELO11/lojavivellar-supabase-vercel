@@ -12,9 +12,7 @@ export function VivellarGrinderLanding() {
         <div className="wrap feature">
           <div className="copy">
             <h2 id="vivellar-moedor-titulo" className="headline">
-              Escolha o corte.
-              <br />
-              <em>Moa em casa.</em>
+              Moa carne <em>em casa.</em>
             </h2>
             <p className="lead">
               Com o <strong>moedor de carne elétrico com funil</strong>, você prepara só a
@@ -30,7 +28,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section" aria-labelledby="vivellar-moedor-discos">
         <div className="intro">
-          <h2 id="vivellar-moedor-discos">O disco certo muda o ponto da moagem</h2>
+          <h2 id="vivellar-moedor-discos">Moagem no ponto certo</h2>
           <p>
             Alterne os discos conforme a textura que você quer. O grosso deixa a carne com pedaços
             mais perceptíveis; o fino ajuda quando a receita pede uma mistura mais delicada.
@@ -39,7 +37,9 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/02-disco-grosso.webp"
+              src="/product-landings/moedor/02-disco-grosso-640.webp"
+              srcSet="/product-landings/moedor/02-disco-grosso-640.webp 640w, /product-landings/moedor/02-disco-grosso.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -53,7 +53,9 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/03-disco-fino.webp"
+              src="/product-landings/moedor/03-disco-fino-640.webp"
+              srcSet="/product-landings/moedor/03-disco-fino-640.webp 640w, /product-landings/moedor/03-disco-fino.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -70,7 +72,7 @@ export function VivellarGrinderLanding() {
       <section className="tone" aria-labelledby="vivellar-moedor-linguica">
         <div className="wrap section feature flipped">
           <div className="copy">
-            <h2 id="vivellar-moedor-linguica">Linguiça caseira com o seu tempero</h2>
+            <h2 id="vivellar-moedor-linguica">Linguiça do seu jeito</h2>
             <p>
               Você decide a mistura de carnes e temperos. Depois da moagem, o funil incluso ajuda a
               preencher a tripa sem ter de rechear à mão.
@@ -90,7 +92,9 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/08-moedor-e-acessorios.webp"
+              src="/product-landings/moedor/08-moedor-e-acessorios-640.webp"
+              srcSet="/product-landings/moedor/08-moedor-e-acessorios-640.webp 640w, /product-landings/moedor/08-moedor-e-acessorios.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -102,7 +106,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section" aria-labelledby="vivellar-moedor-limpeza">
         <div className="intro">
-          <h2 id="vivellar-moedor-limpeza">Peças removíveis para facilitar a limpeza</h2>
+          <h2 id="vivellar-moedor-limpeza">Limpeza mais fácil</h2>
           <p>
             Ao terminar, desligue da tomada e desmonte apenas as peças que o manual indica. Limpe o
             conjunto de moagem separadamente e mantenha a base elétrica longe da água.
@@ -111,7 +115,9 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art">
             <img
-              src="/product-landings/moedor/04-pecas-removiveis.webp"
+              src="/product-landings/moedor/04-pecas-removiveis-640.webp"
+              srcSet="/product-landings/moedor/04-pecas-removiveis-640.webp 640w, /product-landings/moedor/04-pecas-removiveis.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -121,7 +127,9 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art">
             <img
-              src="/product-landings/moedor/06-lamina-de-inox.webp"
+              src="/product-landings/moedor/06-lamina-de-inox-640.webp"
+              srcSet="/product-landings/moedor/06-lamina-de-inox-640.webp 640w, /product-landings/moedor/06-lamina-de-inox.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -135,7 +143,7 @@ export function VivellarGrinderLanding() {
       <section className="tone" aria-labelledby="vivellar-moedor-montagem">
         <div className="wrap section feature">
           <div className="copy">
-            <h2 id="vivellar-moedor-montagem">Confira a montagem antes de ligar</h2>
+            <h2 id="vivellar-moedor-montagem">Monte antes de ligar</h2>
             <p>
               Com o moedor fora da tomada, consulte o manual para confirmar a posição da lâmina e do
               disco. Use o empurrador que acompanha o produto e nunca coloque a mão no bocal.
@@ -146,7 +154,9 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/07-encaixe-da-lamina.webp"
+              src="/product-landings/moedor/07-encaixe-da-lamina-640.webp"
+              srcSet="/product-landings/moedor/07-encaixe-da-lamina-640.webp 640w, /product-landings/moedor/07-encaixe-da-lamina.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
               width="1000"
               height="1000"
               loading="lazy"
@@ -158,7 +168,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section feature flipped" aria-labelledby="vivellar-moedor-duvidas">
         <div className="copy">
-          <h2 id="vivellar-moedor-duvidas">Antes de escolher</h2>
+          <h2 id="vivellar-moedor-duvidas">Dúvidas frequentes</h2>
           <dl className="faq">
             <div>
               <dt>É para uso profissional?</dt>
@@ -172,7 +182,9 @@ export function VivellarGrinderLanding() {
         </div>
         <figure className="art">
           <img
-            src="/product-landings/moedor/05-uso-domestico.webp"
+            src="/product-landings/moedor/05-uso-domestico-640.webp"
+              srcSet="/product-landings/moedor/05-uso-domestico-640.webp 640w, /product-landings/moedor/05-uso-domestico.webp 1000w"
+              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
             width="1000"
             height="1000"
             loading="lazy"
