@@ -17,6 +17,7 @@ import { laranjinha } from "./laranjinha.server";
 import { crazypay } from "./crazypay.server";
 import { celestefy } from "./celestefy.server";
 import { lunarpay } from "./lunarpay.server";
+import { woovi } from "./woovi.server";
 
 export type GatewayConfig = {
   provider: PaymentProviderId;
@@ -1189,7 +1190,7 @@ const umbrellapag: PaymentProvider = {
   },
 };
 
-const REGISTRY: Record<string, PaymentProvider> = { wappi, freepay, pinpay, blackcat, invictuspay, codefy, umbrellapag, westpay, venuspay, pixxblack, medusapay, mercadopago, asaas, laranjinha, crazypay, celestefy, lunarpay };
+const REGISTRY: Record<string, PaymentProvider> = { wappi, freepay, pinpay, blackcat, invictuspay, codefy, umbrellapag, westpay, venuspay, pixxblack, medusapay, mercadopago, asaas, laranjinha, crazypay, celestefy, lunarpay, woovi };
 
 export function getProvider(id: string): PaymentProvider | null {
   return REGISTRY[id] ?? null;

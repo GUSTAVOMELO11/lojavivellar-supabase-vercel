@@ -58,6 +58,7 @@ import { Route as ApiPublicWebhooksUmbrellapagRouteImport } from './routes/api/p
 import { Route as ApiPublicWebhooksVenuspayRouteImport } from './routes/api/public/webhooks.venuspay'
 import { Route as ApiPublicWebhooksWappiRouteImport } from './routes/api/public/webhooks.wappi'
 import { Route as ApiPublicWebhooksWestpayRouteImport } from './routes/api/public/webhooks.westpay'
+import { Route as ApiPublicWebhooksWooviRouteImport } from './routes/api/public/webhooks.woovi'
 import { Route as LojaSlugColecaoCollectionSlugRouteImport } from './routes/loja.$slug_.colecao.$collectionSlug'
 import { Route as LojaSlugPaginaPageSlugRouteImport } from './routes/loja.$slug_.pagina.$pageSlug'
 import { Route as ApiPublicPedidosOrderNumberStatusRouteImport } from './routes/api/public/pedidos.$orderNumber.status'
@@ -326,6 +327,11 @@ const ApiPublicWebhooksWestpayRoute =
     path: '/api/public/webhooks/westpay',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWebhooksWooviRoute = ApiPublicWebhooksWooviRouteImport.update({
+  id: '/api/public/webhooks/woovi',
+  path: '/api/public/webhooks/woovi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaSlugColecaoCollectionSlugRoute =
   LojaSlugColecaoCollectionSlugRouteImport.update({
     id: '/loja/$slug_/colecao/$collectionSlug',
@@ -399,6 +405,7 @@ export interface FileRoutesByFullPath {
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/api/public/webhooks/wappi': typeof ApiPublicWebhooksWappiRoute
   '/api/public/webhooks/westpay': typeof ApiPublicWebhooksWestpayRoute
+  '/api/public/webhooks/woovi': typeof ApiPublicWebhooksWooviRoute
   '/loja/$slug/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
@@ -452,6 +459,7 @@ export interface FileRoutesByTo {
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/api/public/webhooks/wappi': typeof ApiPublicWebhooksWappiRoute
   '/api/public/webhooks/westpay': typeof ApiPublicWebhooksWestpayRoute
+  '/api/public/webhooks/woovi': typeof ApiPublicWebhooksWooviRoute
   '/loja/$slug/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
@@ -508,6 +516,7 @@ export interface FileRoutesById {
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/api/public/webhooks/wappi': typeof ApiPublicWebhooksWappiRoute
   '/api/public/webhooks/westpay': typeof ApiPublicWebhooksWestpayRoute
+  '/api/public/webhooks/woovi': typeof ApiPublicWebhooksWooviRoute
   '/loja/$slug_/colecao/$collectionSlug': typeof LojaSlugColecaoCollectionSlugRoute
   '/loja/$slug_/pagina/$pageSlug': typeof LojaSlugPaginaPageSlugRoute
   '/api/public/pedidos/$orderNumber/status': typeof ApiPublicPedidosOrderNumberStatusRoute
@@ -564,6 +573,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/venuspay'
     | '/api/public/webhooks/wappi'
     | '/api/public/webhooks/westpay'
+    | '/api/public/webhooks/woovi'
     | '/loja/$slug/colecao/$collectionSlug'
     | '/loja/$slug/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
@@ -617,6 +627,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/venuspay'
     | '/api/public/webhooks/wappi'
     | '/api/public/webhooks/westpay'
+    | '/api/public/webhooks/woovi'
     | '/loja/$slug/colecao/$collectionSlug'
     | '/loja/$slug/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
@@ -672,6 +683,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/venuspay'
     | '/api/public/webhooks/wappi'
     | '/api/public/webhooks/westpay'
+    | '/api/public/webhooks/woovi'
     | '/loja/$slug_/colecao/$collectionSlug'
     | '/loja/$slug_/pagina/$pageSlug'
     | '/api/public/pedidos/$orderNumber/status'
@@ -716,6 +728,7 @@ export interface RootRouteChildren {
   ApiPublicWebhooksVenuspayRoute: typeof ApiPublicWebhooksVenuspayRoute
   ApiPublicWebhooksWappiRoute: typeof ApiPublicWebhooksWappiRoute
   ApiPublicWebhooksWestpayRoute: typeof ApiPublicWebhooksWestpayRoute
+  ApiPublicWebhooksWooviRoute: typeof ApiPublicWebhooksWooviRoute
   LojaSlugColecaoCollectionSlugRoute: typeof LojaSlugColecaoCollectionSlugRoute
   LojaSlugPaginaPageSlugRoute: typeof LojaSlugPaginaPageSlugRoute
   ApiPublicPedidosOrderNumberStatusRoute: typeof ApiPublicPedidosOrderNumberStatusRoute
@@ -1067,6 +1080,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksWestpayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/woovi': {
+      id: '/api/public/webhooks/woovi'
+      path: '/api/public/webhooks/woovi'
+      fullPath: '/api/public/webhooks/woovi'
+      preLoaderRoute: typeof ApiPublicWebhooksWooviRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja/$slug_/colecao/$collectionSlug': {
       id: '/loja/$slug_/colecao/$collectionSlug'
       path: '/loja/$slug/colecao/$collectionSlug'
@@ -1190,6 +1210,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWebhooksVenuspayRoute: ApiPublicWebhooksVenuspayRoute,
   ApiPublicWebhooksWappiRoute: ApiPublicWebhooksWappiRoute,
   ApiPublicWebhooksWestpayRoute: ApiPublicWebhooksWestpayRoute,
+  ApiPublicWebhooksWooviRoute: ApiPublicWebhooksWooviRoute,
   LojaSlugColecaoCollectionSlugRoute: LojaSlugColecaoCollectionSlugRoute,
   LojaSlugPaginaPageSlugRoute: LojaSlugPaginaPageSlugRoute,
   ApiPublicPedidosOrderNumberStatusRoute:

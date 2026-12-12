@@ -59,6 +59,7 @@ describe("Administrative Pix uses the same configured adapters", () => {
           secret_key: "fixture-secret",
           api_key: "sk_live_fixture",
           access_token: "fixture-access",
+          app_id: "fixture-app-id",
         },
         publicData: { public_key: "fixture-public" },
         observe: (event) => events.push(event),

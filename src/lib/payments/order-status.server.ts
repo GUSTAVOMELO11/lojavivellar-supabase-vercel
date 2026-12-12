@@ -13,6 +13,14 @@ export async function checkOrderPaymentStatus(orderNumber: string): Promise<{ fo
   const { loadOrderPayment, toGatewayConfig } = await import("./resolve.server");
   const settings = await loadOrderPayment(row.store_id as string, row);
   if (!settings || settings.provider === "none") return current;
+  if (row.payment_provider === "woovi" || settings.provider === "woovi") {
+    const payment = (row.payment ?? {}) as Record<string,unknown>;
+    if (row.payment_provider !== "woovi" || settings.provider !== "woovi" || settings.store_id !== row.store_id ||
+      payment["creation_environment"] !== settings.environment || payment["creation_configuration_version"] !== settings.configuration_version) return current;
+    const {wooviReference} = await import("./woovi-reference");
+    const {wooviMatchesOrder} = await import("./woovi-confirm.server");
+    if (!wooviMatchesOrder({paid:false,status:"pending",transaction_id:row.transaction_id,payment_method:"pix",amount_cents:Math.round(Number(row.total)*100),metadata:{correlation_id:wooviReference(row.store_id,row.id)}},{...row,store_id:row.store_id,total:Number(row.total)})) return current;
+  }
   const persistedLunarReference = (row.payment as { external_id?: unknown } | null)?.external_id;
   if (row.payment_provider === "lunarpay" || settings.provider === "lunarpay") {
     if (typeof persistedLunarReference !== "string" || settings.provider !== "lunarpay" || row.payment_provider !== "lunarpay" || row.payment_method !== "pix" || settings.store_id !== row.store_id) return current;
@@ -36,6 +44,12 @@ export async function checkOrderPaymentStatus(orderNumber: string): Promise<{ fo
     const result = row.payment_provider === "lunarpay" && typeof persistedLunarReference === "string"
       ? await gateway.getStatus(toGatewayConfig(settings), row.transaction_id, { external_id: persistedLunarReference })
       : await gateway.getStatus(toGatewayConfig(settings), row.transaction_id as string);
+    if (row.payment_provider === "woovi") {
+      const {confirmWooviOrder} = await import("./woovi-confirm.server");
+      const {sendPurchaseForOrder} = await import("../meta.server");
+      const paid = await confirmWooviOrder(supabaseAdmin,{...row,store_id:row.store_id,total:Number(row.total)},result,sendPurchaseForOrder);
+      return paid ? {found:true,status:"pago",paid_at:row.paid_at??result.paid_at??new Date().toISOString()} : current;
+    }
     if (row.payment_provider === "lunarpay") {
       const { confirmLunarpayOrder } = await import("./lunarpay-confirm.server");
       const { sendPurchaseForOrder } = await import("../meta.server");

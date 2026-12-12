@@ -10,7 +10,7 @@ async function assertAdmin(context: { supabase: any; userId: string }) {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (error || !data) throw new Error("Acesso restrito ao administrador.");
 }
-const providerId = z.enum(["wappi", "freepay", "pinpay", "blackcat", "invictuspay", "codefy", "umbrellapag", "westpay", "venuspay", "pixxblack", "medusapay", "mercadopago", "asaas", "laranjinha", "crazypay", "celestefy", "lunarpay"]);
+const providerId = z.enum(["wappi", "freepay", "pinpay", "blackcat", "invictuspay", "codefy", "umbrellapag", "westpay", "venuspay", "pixxblack", "medusapay", "mercadopago", "asaas", "laranjinha", "crazypay", "celestefy", "lunarpay", "woovi"]);
 const storeInput = z.object({ store_id: z.string().uuid() });
 const gatewayInput = storeInput.extend({ provider: providerId });
 const settingsInput = gatewayInput.extend({

@@ -53,3 +53,24 @@ describe("CrazyPay no gerenciador central (configurações simuladas)", () => {
     expect(mocks.activate).not.toHaveBeenCalled(); expect(mocks.test).not.toHaveBeenCalled(); expect(mocks.toggle).not.toHaveBeenCalled();
   });
 });
+
+
+describe("Woovi direta na configuração da loja", () => {
+ it("abre sem salvar e apresenta ambiente e webhook da loja correta", () => {
+  render(<StorePaymentsManager storeId="store-fixture" central />);
+  fireEvent.click(within(screen.getByRole("article", {name:"Woovi pix"})).getByRole("button",{name:"Conectar"}));
+  expect(screen.getByLabelText(/AppID da Woovi/)).toHaveAttribute("type","password");
+  expect(screen.getByText(/CHARGE_POST, CHARGE_GET e CHARGE_GET_LIST/)).toBeInTheDocument();
+  expect(screen.getByText(/api\/public\/webhooks\/woovi\?store_id=store-fixture/)).toBeInTheDocument();
+  expect(mocks.save).not.toHaveBeenCalled();expect(mocks.test).not.toHaveBeenCalled();expect(mocks.activate).not.toHaveBeenCalled();
+ });
+ it("salva somente o AppID e ambiente escolhidos sem trocar o processador ativo", async () => {
+  render(<StorePaymentsManager storeId="store-fixture" central />);
+  fireEvent.click(within(screen.getByRole("article", {name:"Woovi pix"})).getByRole("button",{name:"Conectar"}));
+  fireEvent.change(screen.getByLabelText(/AppID da Woovi/),{target:{value:"fixture-app-id"}});
+  fireEvent.change(screen.getByRole("combobox",{name:"Ambiente"}),{target:{value:"production"}});
+  fireEvent.click(screen.getByRole("button",{name:"Salvar credenciais"}));
+  await waitFor(()=>expect(mocks.save).toHaveBeenCalledWith({data:{store_id:"store-fixture",provider:"woovi",environment:"production",public_data:{},secret_data:{app_id:"fixture-app-id"}}}));
+  expect(mocks.activate).not.toHaveBeenCalled();expect(mocks.test).not.toHaveBeenCalled();expect(mocks.toggle).not.toHaveBeenCalled();
+ });
+});

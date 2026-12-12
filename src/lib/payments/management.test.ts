@@ -9,7 +9,7 @@ describe("Central de gateways", () => {
   });
   it("pesquisa por método com ou sem acento", () => {
     expect(filterGateways("card", "cartao")).toHaveLength(1);
-    expect(filterGateways("pix", "pix")).toHaveLength(17);
+    expect(filterGateways("pix", "pix")).toHaveLength(18);
     expect(filterGateways("pix", "Appmax")).toHaveLength(0);
   });
   it("provedor selecionado sem pagamentos habilitados não é ativo", () => {

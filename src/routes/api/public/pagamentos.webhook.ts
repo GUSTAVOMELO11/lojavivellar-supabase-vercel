@@ -45,13 +45,13 @@ export const Route = createFileRoute("/api/public/pagamentos/webhook")({
 
         if (!order || !order.store_id) return new Response("ok");
         // Celestefy has no callback integration: only its snapshot-checked polling may confirm.
-        if (order.payment_provider === "celestefy" || order.payment_provider === "lunarpay") return new Response("ok");
+        if (order.payment_provider === "woovi" || order.payment_provider === "celestefy" || order.payment_provider === "lunarpay") return new Response("ok");
         if (order.status === "pago") return new Response("ok");
 
         const { loadOrderPayment, toGatewayConfig } = await import("@/lib/payments/resolve.server");
         const row = await loadOrderPayment(order.store_id as string, order);
         if (!row || row.provider === "none") return new Response("ok");
-        if (row.provider === "celestefy" || row.provider === "lunarpay") return new Response("ok");
+        if (row.provider === "woovi" || row.provider === "celestefy" || row.provider === "lunarpay") return new Response("ok");
 
         const { getProvider } = await import("@/lib/payments/providers.server");
         const gateway = getProvider(row.provider);

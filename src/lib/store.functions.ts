@@ -576,6 +576,12 @@ export const createPixCharge = createServerFn({ method: "POST" })
     };
 
     if (!order.store_id) return notConfigured;
+    if (order.payment_provider === "woovi" && !order.transaction_id && ["creating", "woovi_uncertain"].includes(order.provider_status ?? "")) {
+      return { ...notConfigured, configured: true as const, provider: "woovi", retry_blocked: true, error: "A Woovi ainda precisa confirmar a geração do seu Pix. Aguarde antes de gerar outro pagamento." };
+    }
+    if (order.payment_provider === "woovi" && order.transaction_id && !((order.payment as { copy_paste?: string } | null)?.copy_paste)) {
+      return { ...notConfigured, configured: true as const, provider: "woovi", retry_blocked: true, error: "Este pedido já possui uma transação Woovi. Aguarde a confirmação da loja." };
+    }
     if (order.payment_provider === "lunarpay" && !order.transaction_id && ["creating", "lunarpay_uncertain"].includes(order.provider_status ?? "")) {
       return { ...notConfigured, configured: true as const, provider: "lunarpay", retry_blocked: true, error: "A LunarPay ainda precisa confirmar a geração do seu Pix. Aguarde antes de gerar outro pagamento." };
     }
@@ -643,7 +649,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
     const { getProvider } = await import("@/lib/payments/providers.server");
     const gateway = getProvider(row.provider);
     if (!gateway) return notConfigured;
-    if ((row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay") && (order.status !== "aguardando_pagamento" || row.store_id !== order.store_id)) return { ...notConfigured, configured: true as const, error: "Pedido indisponível para pagamento." };
+    if ((row.provider === "woovi" || row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay") && (order.status !== "aguardando_pagamento" || row.store_id !== order.store_id)) return { ...notConfigured, configured: true as const, error: "Pedido indisponível para pagamento." };
 
     const customer = (order.customer ?? {}) as { name?: string; email?: string; document?: string; phone?: string };
     const address = (order.address ?? {}) as { cep?: string; street?: string; number?: string; complement?: string; district?: string; city?: string; state?: string };
@@ -679,7 +685,9 @@ export const createPixCharge = createServerFn({ method: "POST" })
 
     // Trava contra clique duplo: só uma geração por vez para o mesmo pedido.
     const staleIso = new Date(Date.now() - 60000).toISOString();
-    const { data: locked } = row.provider === "laranjinha"
+    const { data: locked } = row.provider === "woovi"
+      ? { data: await (await import("./payments/woovi-charge.server")).claimWooviCharge(supabaseAdmin, { ...order, store_id: order.store_id }, row) ? [{ id: order.id }] : [] }
+      : row.provider === "laranjinha"
       ? { data: await (await import("./payments/laranjinha-charge.server")).claimLaranjinhaCharge(supabaseAdmin, order.id, order.payment) ? [{ id: order.id }] : [] }
       : row.provider === "lunarpay"
       ? { data: await (await import("./payments/lunarpay-charge.server")).claimLunarpayCharge(supabaseAdmin, { ...order, store_id: order.store_id }) ? [{ id: order.id }] : [] }
@@ -695,7 +703,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
       .or(row.provider === "westpay" ? "provider_status.is.null,and(provider_status.neq.creating,provider_status.neq.westpay_uncertain)" : row.provider === "venuspay" ? `provider_status.is.null,and(provider_status.neq.venuspay_uncertain,or(provider_status.neq.creating,updated_at.lt.${staleIso}))` : `provider_status.is.null,provider_status.neq.creating,updated_at.lt.${staleIso}`)
       .select("id");
     if (!locked || locked.length === 0) {
-      return { ...notConfigured, configured: true as const, provider: row.provider, retry_blocked: row.provider === "westpay" || row.provider === "laranjinha" || row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay", error: "Seu PIX já está sendo gerado. Aguarde alguns segundos." };
+      return { ...notConfigured, configured: true as const, provider: row.provider, retry_blocked: row.provider === "woovi" || row.provider === "westpay" || row.provider === "laranjinha" || row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay", error: "Seu PIX já está sendo gerado. Aguarde alguns segundos." };
     }
     const release = () => supabaseAdmin.from("orders").update({ provider_status: null } as never).eq("id", order.id).eq("provider_status", "creating");
 
@@ -705,7 +713,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
       const { getRequest } = await import("@tanstack/react-start/server");
       const origin = new URL(getRequest().url).origin;
       checkoutUrl = `${origin}/pagamento`;
-      if (origin.startsWith("https://")) postbackUrl = row.provider === "venuspay" ? `${origin}/api/public/webhooks/venuspay` : row.provider === "pixxblack" ? `${origin}/api/public/webhooks/pixxblack` : row.provider === "medusapay" ? `${origin}/api/public/webhooks/medusapay` : row.provider === "westpay" ? `${origin}/api/public/webhooks/westpay` : row.provider === "wappi" ? `${origin}/api/public/webhooks/wappi` : row.provider === "freepay" ? `${origin}/api/public/webhooks/freepay` : row.provider === "pinpay" ? `${origin}/api/public/webhooks/pinpay` : row.provider === "blackcat" ? `${origin}/api/public/webhooks/blackcat` : row.provider === "invictuspay" ? `${origin}/api/public/webhooks/invictuspay` : row.provider === "codefy" ? `${origin}/api/public/webhooks/codefy` : row.provider === "umbrellapag" ? `${origin}/api/public/webhooks/umbrellapag` : `${origin}/api/public/pagamentos/webhook`;
+      if (origin.startsWith("https://")) postbackUrl = row.provider === "woovi" ? `${origin}/api/public/webhooks/woovi?store_id=${encodeURIComponent(order.store_id)}` : row.provider === "venuspay" ? `${origin}/api/public/webhooks/venuspay` : row.provider === "pixxblack" ? `${origin}/api/public/webhooks/pixxblack` : row.provider === "medusapay" ? `${origin}/api/public/webhooks/medusapay` : row.provider === "westpay" ? `${origin}/api/public/webhooks/westpay` : row.provider === "wappi" ? `${origin}/api/public/webhooks/wappi` : row.provider === "freepay" ? `${origin}/api/public/webhooks/freepay` : row.provider === "pinpay" ? `${origin}/api/public/webhooks/pinpay` : row.provider === "blackcat" ? `${origin}/api/public/webhooks/blackcat` : row.provider === "invictuspay" ? `${origin}/api/public/webhooks/invictuspay` : row.provider === "codefy" ? `${origin}/api/public/webhooks/codefy` : row.provider === "umbrellapag" ? `${origin}/api/public/webhooks/umbrellapag` : `${origin}/api/public/pagamentos/webhook`;
     } catch {
       postbackUrl = undefined;
     }
@@ -747,6 +755,10 @@ export const createPixCharge = createServerFn({ method: "POST" })
         expiresInDays: pixDays,
       });
     } catch (err) {
+      if (row.provider === "woovi") {
+        await (await import("./payments/woovi-charge.server")).holdWooviCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
+        return { ...notConfigured, configured: true as const, provider: "woovi", retry_blocked: true, error: "A Woovi ainda precisa confirmar a geração do Pix. Aguarde antes de tentar novamente." };
+      }
       if (row.provider === "lunarpay") {
         await (await import("./payments/lunarpay-charge.server")).holdLunarpayCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
         return { ...notConfigured, configured: true as const, provider: "lunarpay", retry_blocked: true, error: "A LunarPay ainda precisa confirmar a geração do Pix. Aguarde antes de tentar novamente." };
@@ -778,10 +790,11 @@ export const createPixCharge = createServerFn({ method: "POST" })
       // VenusPay has no idempotency key or lookup by reference: never auto-retry an ambiguous POST.
       else if (row.provider === "venuspay") await supabaseAdmin.from("orders").update({ provider_status: "venuspay_uncertain", payment_provider: "venuspay" } as never).eq("id", order.id).eq("provider_status", "creating");
       else if (row.provider === "laranjinha") await (await import("./payments/laranjinha-charge.server")).holdLaranjinhaCharge(supabaseAdmin, order.id);
+      else if (row.provider === "woovi") await (await import("./payments/woovi-charge.server")).holdWooviCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
       else if (row.provider === "lunarpay") await (await import("./payments/lunarpay-charge.server")).holdLunarpayCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
       else if (row.provider === "celestefy") await (await import("./payments/celestefy-charge.server")).holdCelestefyCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
       else if (row.provider === "crazypay") await (await import("./payments/crazypay-charge.server")).holdCrazypayCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
-      return { ...notConfigured, configured: true as const, provider: row.provider, retry_blocked: (row.provider === "westpay" || row.provider === "venuspay" || row.provider === "laranjinha" || row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay") && Boolean(charge.uncertain), error: charge.error, ...(row.provider === "crazypay" && charge.provider_diagnostic ? { provider_diagnostic: charge.provider_diagnostic } : {}) };
+      return { ...notConfigured, configured: true as const, provider: row.provider, retry_blocked: (row.provider === "woovi" || row.provider === "westpay" || row.provider === "venuspay" || row.provider === "laranjinha" || row.provider === "crazypay" || row.provider === "celestefy" || row.provider === "lunarpay") && Boolean(charge.uncertain), error: charge.error, ...(row.provider === "crazypay" && charge.provider_diagnostic ? { provider_diagnostic: charge.provider_diagnostic } : {}) };
     }
 
     // New codes use the store's 30-minute window, including renewals. A provider's
@@ -791,7 +804,9 @@ export const createPixCharge = createServerFn({ method: "POST" })
       ...newPixWindow(charge),
     };
 
-    const { error: chargeSaveError } = row.provider === "laranjinha"
+    const { error: chargeSaveError } = row.provider === "woovi"
+      ? { error: await (await import("./payments/woovi-charge.server")).saveWooviCharge(supabaseAdmin, { ...order, store_id: order.store_id }, charge, amountCents, row) ? null : new Error("WOOVI_SAVE_FAILED") }
+      : row.provider === "laranjinha"
       ? { error: await (await import("./payments/laranjinha-charge.server")).saveLaranjinhaCharge(supabaseAdmin, order, charge, amountCents) ? null : new Error("LARANJINHA_SAVE_FAILED") }
       : row.provider === "lunarpay"
       ? { error: await (await import("./payments/lunarpay-charge.server")).saveLunarpayCharge(supabaseAdmin, { ...order, store_id: order.store_id }, charge, amountCents) ? null : new Error("LUNARPAY_SAVE_FAILED") }
@@ -821,6 +836,9 @@ export const createPixCharge = createServerFn({ method: "POST" })
       } as never)
       .eq("id", order.id);
 
+    if (row.provider === "woovi" && chargeSaveError) {
+      return { ...notConfigured, configured: true as const, provider: "woovi", retry_blocked: true, error: "Não foi possível salvar o Pix. Aguarde a confirmação da Woovi antes de tentar novamente." };
+    }
     if (row.provider === "laranjinha" && chargeSaveError) {
       return { ...notConfigured, configured: true as const, provider: "laranjinha", retry_blocked: true, error: "Não foi possível salvar o Pix. Aguarde a confirmação da Laranjinha antes de tentar novamente." };
     }

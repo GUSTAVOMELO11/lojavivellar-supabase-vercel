@@ -330,7 +330,8 @@ export const refreshAdminPixTest = createServerFn({ method: "POST" })
       (current.transaction_id && current.transaction_id !== row.transaction_id) ||
       (current.amount_cents != null && current.amount_cents !== row.amount_cents) ||
       (metadata["order_id"] && metadata["order_id"] !== row.id) ||
-      (metadata["store_id"] && metadata["store_id"] !== row.store_id)
+      (metadata["store_id"] && metadata["store_id"] !== row.store_id) ||
+      (row.provider === "woovi" && metadata["correlation_id"] !== `woovi:${row.store_id}:${row.id}`)
     ) {
       throw new Error("O gateway retornou dados divergentes. O resultado do teste foi preservado.");
     }

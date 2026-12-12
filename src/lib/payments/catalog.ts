@@ -3,7 +3,7 @@
  * Descreve apenas quais campos cada provedor precisa; nunca contém credenciais.
  */
 
-export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay";
+export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi";
 export type PaymentEnvironment = "sandbox" | "production";
 
 export type ProviderField = {
@@ -26,6 +26,11 @@ export type ProviderSpec = {
 
 export const PAYMENT_PROVIDERS: ProviderSpec[] = [
   { id: "none", name: "Nenhum", supportsPix: false, fields: [] },
+  {
+    id: "woovi", name: "Woovi", supportsPix: true,
+    docs: "Woovi > API/Plugins > Nova API/Plugin > API — https://developers.woovi.com/docs/apis/api-getting-started",
+    fields: [{ key: "app_id", label: "AppID da Woovi", secret: true, required: true, hint: "Use o AppID de uma integração backend (API), do mesmo ambiente selecionado. Sem o prefixo Bearer." }],
+  },
   {
     id: "lunarpay", name: "LunarPay", supportsPix: true, singleEnvironment: true,
     docs: "Painel da LunarPay > API — https://lunarpay.site/docs",

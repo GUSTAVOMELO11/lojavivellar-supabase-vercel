@@ -37,7 +37,7 @@ export function StorePaymentsManager({ storeId, central = false }: { storeId: st
   const available = PAYMENT_PROVIDERS.filter((item) => item.supportsPix && !gateways.some((g) => g.provider === item.id));
   const saved = gateways.find((g) => g.provider === provider);
   const spec = providerSpec(provider ?? "none");
-  const hookPath = provider === "laranjinha" ? `/api/public/webhooks/laranjinha?store_id=${encodeURIComponent(storeId)}` : provider && !["mercadopago", "asaas"].includes(provider) ? `/api/public/webhooks/${provider}` : "/api/public/pagamentos/webhook";
+  const hookPath = (provider === "laranjinha" || provider === "woovi") ? `/api/public/webhooks/${provider}?store_id=${encodeURIComponent(storeId)}` : provider && !["mercadopago", "asaas"].includes(provider) ? `/api/public/webhooks/${provider}` : "/api/public/pagamentos/webhook";
   const webhookUrl = typeof window === "undefined" ? hookPath : `${window.location.origin}${hookPath}`;
 
   function openEditor(id: GatewayId, isNew = false) {
@@ -162,6 +162,7 @@ export function StorePaymentsManager({ storeId, central = false }: { storeId: st
             <div className="flex items-center justify-between"><h3 className="text-[13px] font-extrabold">{adding ? "Adicionar gateway" : `Credenciais — ${spec.name}`}</h3></div>
             {adding && <label className="block text-xs font-bold">Gateway de pagamento<select aria-label="Gateway de pagamento" value={provider} onChange={(e) => openEditor(e.target.value as GatewayId, true)} className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-[13px]">{available.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
             {spec.docs && <p className="text-[11px] text-muted-foreground">Onde encontrar: {spec.docs}</p>}
+            {provider === "woovi" && <p className="text-xs text-muted-foreground">Permissões da API: CHARGE_POST, CHARGE_GET e CHARGE_GET_LIST. Escolha Produção para receber pagamentos reais; o ambiente de teste exige outro AppID. No painel da Woovi, cadastre o webhook abaixo para o evento OPENPIX:CHARGE_COMPLETED.</p>}
             {!spec.singleEnvironment && <label className="block text-xs font-bold">Ambiente<select value={environment} onChange={(e) => setEnvironment(e.target.value as "sandbox" | "production")} className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-[13px]"><option value="sandbox">Teste (sandbox)</option><option value="production">Produção (cobranças reais)</option></select></label>}
             <div className="grid gap-2 sm:grid-cols-2">{spec.fields.map((field) => {
               const locked = field.secret && saved?.secrets_masked[field.key] && !editing[field.key];
