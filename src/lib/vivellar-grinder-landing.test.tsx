@@ -19,16 +19,15 @@ describe("Vivellar's electric grinder description", () => {
   it("renders accessible editorial content, with no CTA, video cover, or video preload", () => {
     const html = renderToStaticMarkup(<VivellarGrinderLanding />);
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelector("h2#vivellar-moedor-titulo")?.textContent?.trim()).toBe("Da carne moída fresquinha à linguiça toscana");
-    expect([...doc.querySelectorAll("#vivellar-moedor-titulo .headline-line")].map((line) => line.textContent)).toEqual([
-      "Da carne moída fresquinha",
-      "à linguiça toscana",
-    ]);
-    expect(doc.querySelector(".hero .feature > :first-child #vivellar-moedor-titulo")).not.toBeNull();
+    const title = doc.querySelector("h2#vivellar-moedor-titulo");
+    expect(title?.textContent?.trim()).toBe("Da carne fresquinha à linguiça caseira!");
+    expect(doc.querySelector(".hero .feature > :first-child")).toBe(title);
+    expect(title?.children).toHaveLength(0);
     expect(doc.querySelector(".hero .lead")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "Escolha o corte e use os discos para moer na textura que você prefere. Para o churrasco, tempere a carne do seu jeito e use o funil incluso para encher a tripa.",
+      "Prepare carne moída do seu jeito e faça suas próprias linguiças em casa. Mais praticidade para suas receitas, churrascos e momentos especiais com a família.",
     );
-    expect([...doc.querySelectorAll("h2:not(.headline)")].every((heading) => (heading.textContent?.trim().length ?? 0) <= 24)).toBe(true);
+    expect(doc.body.textContent).not.toMatch(/Da carne moída fresquinha|Escolha o corte e use os discos/);
+    expect([...doc.querySelectorAll("h2:not(.hero-title)")].every((heading) => (heading.textContent?.trim().length ?? 0) <= 24)).toBe(true);
     expect(doc.querySelector("h1, button, a, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).not.toMatch(/(?:500|1500)\s*W/i);
     expect(doc.querySelectorAll("video")).toHaveLength(1);
@@ -50,9 +49,11 @@ describe("Vivellar's electric grinder description", () => {
     expect(existsSync("public/product-landings/moedor/demo-quadrado.mp4")).toBe(false);
     const images = [...doc.images];
     expect(images).toHaveLength(7);
-    const paths = images.map((img) => img.getAttribute("src")!);
+    expect(images.every((img) => img.getAttribute("src")?.endsWith("-640.webp?v=2"))).toBe(true);
+    const paths = images.map((img) => img.getAttribute("src")!.split("?")[0]!);
     expect(new Set(paths).size).toBe(7);
     expect(paths.filter(path => path.endsWith("-640.webp"))).toHaveLength(7);
+    expect(paths.reduce((bytes, path) => bytes + statSync("public" + path).size, 0)).toBeLessThan(240_000);
     for (const img of images) {
       expect(img.getAttribute("srcset")).toContain("1000w");
       expect(img.getAttribute("sizes")).toMatch(/^auto,/);
