@@ -67,11 +67,18 @@
 }
 .vivellar-grinder-landing .hero-title {
   grid-column: 1 / -1;
+  text-align: center;
 }
 [data-store-typography] .vivellar-grinder-landing h2,
 .vivellar-grinder-landing h2 {
   font-size: clamp(1.22rem, 4.4cqi, 2.32rem);
   color: #352016;
+}
+@container vivellar-grinder (width < 34rem) {
+  [data-store-typography] .vivellar-grinder-landing .hero-title,
+  .vivellar-grinder-landing .hero-title {
+    font-size: clamp(1rem, 4.45cqi, 1.22rem);
+  }
 }
 .vivellar-grinder-landing .copy > p,
 .vivellar-grinder-landing .intro > p {
