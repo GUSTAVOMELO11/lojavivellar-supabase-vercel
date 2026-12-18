@@ -1,3 +1,4 @@
+import { useUtmifyProducts } from "@/lib/utmify-products";
 import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
 import { ProductDetails, ProductAccordion as Accordion } from './ProductDetails';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
@@ -62,6 +63,7 @@ export function SnProductPage(props: Props) {
 
 function ProductPageContent({ product, store: inputStore, editorPreview = false, variantDevice }: Props) {
   const store = applyStorePalette(inputStore);
+  useUtmifyProducts(editorPreview ? undefined : store.id, "product", [product.id]);
   const [qty, setQty] = useState(1);
   const [expanded, setExpanded] = useState(false);
   const [showSticky, setShowSticky] = useState(false);

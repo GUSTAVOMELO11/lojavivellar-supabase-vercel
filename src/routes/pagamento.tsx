@@ -1,3 +1,4 @@
+import { useUtmifyProducts } from "@/lib/utmify-products";
 import { readTracking, useUtmifyScripts } from "@/lib/utm-tracking";
 import { logPixSubmit, pixRetryBlocked } from "@/lib/pix-attempt";
 import { ExitOfferPopup, useExitIntent } from "@/components/checkout/ExitOfferPopup";
@@ -105,6 +106,7 @@ function CheckoutRoute() {
   const store = storeQuery.data ?? defaultStore;
   useMetaPageView(store.id || null);
   useUtmifyScripts(store.id || null);
+  useUtmifyProducts(store.id, "checkout", [product?.id]);
   const checkoutStyle = checkoutTheme(store);
   const [step, setStep] = useState<Step>(1);
   const [form, setForm] = useState<CheckoutDraft>(emptyDraft);

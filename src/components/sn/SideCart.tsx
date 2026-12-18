@@ -1,3 +1,4 @@
+import { useUtmifyProducts } from "@/lib/utmify-products";
 import { useEffect, useRef } from "react";
 import { CHECKOUT_PATH } from "@/lib/checkout-route";
 import type { CSSProperties } from "react";
@@ -72,6 +73,7 @@ export function SideCart({
     };
   });
   const loading = !preview && (!ready || catalog.loading);
+  useUtmifyProducts(open && !preview ? store.id : undefined, "cart", lines.map(line => line.product?.id));
   const valid = !loading && !catalog.error && lines.length > 0 && lines.every((l) => l.valid);
   const units = items.reduce((s, i) => s + i.quantity, 0);
   const subtotalCents = lines.reduce((s, l) => s + l.subtotalCents, 0);

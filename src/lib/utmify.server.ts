@@ -14,7 +14,7 @@ export type UtmifyRow = {
   pixel_enabled: boolean;
   pixel_id: string | null;
   pixel_script_src: string | null;
-  extra_pixels?: { pixel_id: string; script_src: string; label: string; enabled: boolean; product_ids?: string[] }[] | null;
+  extra_pixels?: { pixel_id: string; script_src: string; label: string; enabled: boolean; scope?: "all" | "selected"; product_ids?: string[] }[] | null;
   primary_product_ids?: string[] | null;
   dashboard_tokens?: Record<string, string>;
 };
@@ -23,13 +23,15 @@ export const TRACKING_KEYS = ["src", "sck", "utm_source", "utm_campaign", "utm_m
 
 export async function loadUtmifySettings(storeId: string, withCredentials = true): Promise<UtmifyRow | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
+  const { data, error: readError } = await supabaseAdmin
     .from("store_utmify_settings")
     .select("enabled, api_token, utm_script_enabled, utm_script_src, pixel_enabled, pixel_id, pixel_script_src, extra_pixels, primary_product_ids")
     .eq("store_id", storeId)
     .maybeSingle();
+  if (readError) throw new Error("Não foi possível ler a configuração da UTMify.");
   const row = data as UtmifyRow | null;
-  if (!row || !withCredentials) return row;
+  // New pixel lists share only the store token. Legacy destinations remain untouched until the first save.
+  if (!row || !withCredentials || !row.extra_pixels?.some(pixel => !pixel.scope)) return row;
   const { data: credentials, error } = await supabaseAdmin.from('utmify_dashboard_credentials')
     .select('pixel_id, api_token').eq('store_id', storeId);
   if (error) throw new Error('Não foi possível carregar as credenciais adicionais.');
@@ -138,7 +140,7 @@ export async function syncUtmifyOrder(orderId: string): Promise<boolean> {
     const storeId = order.store_id;
     const body = buildUtmifyBody(order, status);
     const orderProductIds = orderProductLines(order).map((line) => line.product_id).filter(Boolean);
-    const destinations = additionalDestinations(settings.api_token, settings.extra_pixels ?? [], settings.dashboard_tokens ?? {}, orderProductIds);
+    const destinations = additionalDestinations(settings.api_token, (settings.extra_pixels ?? []).filter(pixel => !pixel.scope), settings.dashboard_tokens ?? {}, orderProductIds);
     const extraAttempt = dispatchAdditionalDashboards(destinations, status, {
       claim: async (destination, deliveryStatus) => {
         const key = { store_id: storeId, order_id: order.id, pixel_id: destination.pixel_id, status: deliveryStatus };

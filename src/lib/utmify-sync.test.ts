@@ -75,3 +75,14 @@ describe('sincronização real do código UTMify com serviços simulados', () =>
     expect(await loadUtmifySettings('missing-store')).toBeNull();
   });
 });
+it('envia a venda uma vez com a credencial da loja mesmo com vários pixels e credenciais antigas',async()=>{
+  const row = db.tables['store_utmify_settings']![0]!;
+  row['extra_pixels'] = ['pixel-extra','outro'].map(pixel_id => ({pixel_id, scope:'selected', product_ids:['outro-produto'],enabled:true}));
+  const request = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+  vi.stubGlobal('fetch', request);
+  await syncUtmifyOrder('fixture-order');
+  await syncUtmifyOrder('fixture-order');
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls[0]?.[1]?.headers['x-api-token']).toBe('fixture-primary');
+  expect(db.from).not.toHaveBeenCalledWith('utmify_dashboard_credentials');
+});

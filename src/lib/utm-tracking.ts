@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 
+import { matchesProducts, onProductScopeChange } from "./utmify-products";
 import { getStoreUtmifyScripts } from "./public-tracking.functions";
 
 export const TRACKING_KEYS = ["src", "sck", "utm_source", "utm_campaign", "utm_medium", "utm_content", "utm_term"] as const;
@@ -45,9 +46,20 @@ function addScript(src: string, attrs: Record<string, string> = {}) {
   document.head.appendChild(s);
 }
 
-let requested: string | null = null;
-type UtmifyTracker = { onDuplicateLoad: () => void };
-const storeTrackers = new Map<string, Map<string, UtmifyTracker>>();
+type UtmifyTracker = {
+  onDuplicateLoad: () => void;
+  owner?: { track: (...args: unknown[]) => unknown };
+};
+type Pixel = { pixel_id: string; script_src: string; product_ids?: string[] | undefined };
+type Session = {
+  store: string;
+  pixels: Pixel[];
+  trackers: Map<string, UtmifyTracker>;
+  attempted: Set<string>;
+  clients: number;
+  loading: boolean;
+};
+const sessions = new Map<string, Session>();
 
 /** The official SDK resets its page-level deduplication through this callback. */
 export function refreshUtmifyPage(trackers: Iterable<UtmifyTracker>) {
@@ -56,54 +68,89 @@ export function refreshUtmifyPage(trackers: Iterable<UtmifyTracker>) {
   }
 }
 
-/** Carrega uma única vez os scripts oficiais da UTMify configurados para a loja. */
+function eligible(session: Session, pixel: Pixel) {
+  return session.clients > 0 && matchesProducts(session.store, pixel.product_ids);
+}
+
+// Load one SDK copy at a time. Recheck the current page after every asynchronous load.
+function loadNext(session: Session) {
+  if (session.loading || !session.clients) return;
+  const px = session.pixels.find(p => eligible(session, p) && !session.attempted.has(p.pixel_id));
+  if (!px) return;
+  session.loading = true;
+  session.attempted.add(px.pixel_id);
+  const w = window as unknown as { pixelId?: string; __utmifyTrackers?: Record<string, UtmifyTracker> };
+  if (w.__utmifyTrackers) delete w.__utmifyTrackers["Meta"];
+  w.pixelId = px.pixel_id;
+  const script = document.createElement("script");
+  const sep = px.script_src.includes("?") ? "&" : "?";
+  script.src = session.pixels.length > 1 ? `${px.script_src}${sep}px=${encodeURIComponent(px.pixel_id)}` : px.script_src;
+  script.async = true;
+  script.dataset["utmifyPixel"] = px.pixel_id;
+  const advance = () => { session.loading = false; loadNext(session); };
+  script.onload = () => {
+    const tracker = w.__utmifyTrackers?.["Meta"];
+    if (tracker) {
+      session.trackers.set(px.pixel_id, tracker);
+      // The SDK keeps click and scroll listeners alive after SPA navigation.
+      // Gate its own dispatch too, not just our page refresh callback.
+      const owner = tracker.owner;
+      if (px.product_ids?.length && typeof owner?.track === "function") {
+        const track = owner.track.bind(owner);
+        owner.track = (...args) => eligible(session, px) ? track(...args) : Promise.resolve();
+      }
+      if (eligible(session, px)) refreshUtmifyPage([tracker]);
+    }
+    window.setTimeout(advance, 0);
+  };
+  script.onerror = () => { script.remove(); window.setTimeout(advance, 0); };
+  document.head.appendChild(script);
+}
+
+function schedule(session: Session) {
+  // Effects for the outgoing page, the header and the new product settle together.
+  void Promise.resolve().then(() => {
+    if (!session.clients) return;
+    for (const px of session.pixels) {
+      const tracker = session.trackers.get(px.pixel_id);
+      if (tracker && eligible(session, px)) refreshUtmifyPage([tracker]);
+    }
+    loadNext(session);
+  });
+}
+
+function startSession(store: string): Session {
+  const session: Session = { store, pixels: [], clients: 0, loading: false, trackers: new Map(), attempted: new Set() };
+  sessions.set(store, session);
+  void getStoreUtmifyScripts({ data: { store_id: store } }).then(cfg => {
+    if (!cfg || !session.clients) { sessions.delete(store); return; }
+    if (cfg.utm_script_src) addScript(cfg.utm_script_src, { "data-utmify-prevent-xcod-sck": "", "data-utmify-prevent-subids": "" });
+    const pixels = [
+      ...(cfg.pixel_script_src && cfg.pixel_id ? [{ pixel_id: cfg.pixel_id, script_src: cfg.pixel_script_src, product_ids: cfg.primary_product_ids }] : []),
+      ...(cfg.extra_pixels ?? []),
+    ];
+    const distinct = new Map<string, Pixel>();
+    for (const pixel of pixels) if (!distinct.has(pixel.pixel_id)) distinct.set(pixel.pixel_id, pixel);
+    session.pixels = [...distinct.values()];
+    const [primary, ...extras] = distinct.keys();
+    if (primary) {
+      try { migrateUtmifyLeads(window.localStorage, primary, extras); } catch { /* Storage may be disabled. */ }
+      if (extras.length) isolateUtmifyLeads(extras, [primary, ...extras]);
+    }
+    schedule(session);
+  }).catch(() => sessions.delete(store));
+  return session;
+}
+
 export function useUtmifyScripts(storeId: string | null | undefined) {
   const href = useLocation({ select: location => location.href });
   useEffect(() => {
     if (!storeId) return;
-    refreshUtmifyPage(storeTrackers.get(storeId)?.values() ?? []);
-    if (requested === storeId) return;
-    requested = storeId;
-    void getStoreUtmifyScripts({ data: { store_id: storeId } }).then((cfg) => {
-      if (requested !== storeId) return;
-      if (!cfg) { if (requested === storeId) requested = null; return; }
-      if (cfg.utm_script_src) addScript(cfg.utm_script_src, { "data-utmify-prevent-xcod-sck": "", "data-utmify-prevent-subids": "" });
-      const pixels = [
-        ...(cfg.pixel_script_src && cfg.pixel_id ? [{ pixel_id: cfg.pixel_id, script_src: cfg.pixel_script_src }] : []),
-        ...(cfg.extra_pixels ?? []),
-      ];
-      const primary = pixels[0]?.pixel_id;
-      if (primary) {
-        try { migrateUtmifyLeads(window.localStorage, primary, pixels.slice(1).map(p => p.pixel_id)); } catch { /* Storage may be disabled. */ }
-      }
-      // O script da UTMify lê window.pixelId ao iniciar e ignora uma segunda cópia na mesma
-      // página (registro __utmifyTrackers). Cada pixel recebe sua própria cópia do script
-      // (?px=) e o registro é liberado antes da próxima, com tempo para o PageView sair.
-      const w = window as unknown as { pixelId?: string; __utmifyTrackers?: Record<string, UtmifyTracker> };
-      const trackers = new Map<string, UtmifyTracker>();
-      storeTrackers.set(storeId, trackers);
-      if (pixels.length > 1) isolateUtmifyLeads(pixels.slice(1).map((p) => p.pixel_id), pixels.map((p) => p.pixel_id));
-      const next = (i: number) => {
-        const px = pixels[i]; if (!px) return;
-        if (i > 0 && w.__utmifyTrackers) delete w.__utmifyTrackers["Meta"];
-        w.pixelId = px.pixel_id;
-        const s = document.createElement("script");
-        const sep = px.script_src.includes("?") ? "&" : "?";
-        s.src = pixels.length > 1 ? `${px.script_src}${sep}px=${encodeURIComponent(px.pixel_id)}` : px.script_src;
-        s.async = true; s.setAttribute("data-utmify-pixel", px.pixel_id);
-        s.onload = () => {
-          const tracker = w.__utmifyTrackers?.["Meta"];
-          if (tracker) {
-            trackers.set(px.pixel_id, tracker);
-            refreshUtmifyPage([tracker]);
-          }
-          window.setTimeout(() => next(i + 1), pixels[i + 1] ? 1500 : 0);
-        };
-        s.onerror = () => { s.remove(); window.setTimeout(() => next(i + 1), 0); };
-        document.head.appendChild(s);
-      };
-      next(0);
-    }).catch(() => { if (requested === storeId) requested = null; });
+    const session = sessions.get(storeId) ?? startSession(storeId);
+    session.clients++;
+    schedule(session);
+    const unsubscribe = onProductScopeChange(() => schedule(session));
+    return () => { session.clients--; unsubscribe(); };
   }, [storeId, href]);
 }
 

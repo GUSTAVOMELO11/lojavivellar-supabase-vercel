@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Info, Package, Search, X } from 'lucide-react';
+import { Package, Search, X } from 'lucide-react';
 import { sizedImage } from '@/lib/media-url';
 
 export type UtmifyProduct = { id: string; name: string; image?: string | undefined };
@@ -20,8 +20,8 @@ export function UtmifyProductPicker({ products, value, onChange }: { products: U
   const [query, setQuery] = useState('');
   const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const shown = products.filter(product => normalize(product.name).includes(normalize(query.trim())));
-  return <section className="utmify-products" aria-labelledby={headingId}>
-    <div className="utmify-section-heading"><h3 id={headingId}>Produtos desta dashboard</h3><span className="utmify-count" aria-live="polite">{value.length ? `${value.length} ${value.length === 1 ? 'produto selecionado' : 'produtos selecionados'}` : 'Todos os produtos'}</span></div>
+  return <section aria-labelledby={headingId}>
+    <div className="utmify-section-heading"><h3 id={headingId}>Produtos</h3><span className="utmify-count" aria-live="polite">{value.length ? `${value.length} ${value.length === 1 ? 'produto selecionado' : 'produtos selecionados'}` : 'Selecione pelo menos um'}</span></div>
     <label className="utmify-search"><Search size={17} aria-hidden="true" /><input type="search" aria-label="Buscar produto" placeholder="Buscar produto..." value={query} onChange={event => setQuery(event.target.value)} /></label>
     {value.length > 0 && <div className="utmify-product-chips" aria-label="Produtos selecionados">
       {value.map(id => {
@@ -41,6 +41,5 @@ export function UtmifyProductPicker({ products, value, onChange }: { products: U
         </label>;
       })}
     </div>
-    <p className="utmify-scope-note"><Info size={15} aria-hidden="true" /><span>Sem produtos selecionados, esta dashboard recebe vendas de todos os produtos.</span></p>
   </section>;
 }

@@ -22,6 +22,7 @@ export const getStoreUtmifyScripts = createServerFn({ method: "GET" })
       utm_script_src: row.utm_script_enabled ? row.utm_script_src : null,
       pixel_script_src: row.pixel_enabled ? row.pixel_script_src : null,
       pixel_id: row.pixel_enabled ? row.pixel_id : null,
-      extra_pixels: (row.extra_pixels ?? []).filter((x) => x.enabled && x.pixel_id && x.script_src).map((x) => ({ pixel_id: x.pixel_id, script_src: x.script_src })),
+      ...(row.pixel_enabled && row.primary_product_ids?.length ? { primary_product_ids: row.primary_product_ids } : {}),
+      extra_pixels: (row.extra_pixels ?? []).filter((x) => x.enabled && x.pixel_id && x.script_src).map((x) => ({ pixel_id: x.pixel_id, script_src: x.script_src, ...(x.product_ids?.length ? { product_ids: x.product_ids } : {}) })),
     };
   });

@@ -50,26 +50,26 @@
 .utmify-panel .utmify-master { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 4px 18px; }
 .utmify-panel .utmify-master p { max-width: 680px; color: var(--utmify-muted); font-size: 11px; }
 .utmify-panel .utmify-workspace { display: grid; min-width: 0; gap: 16px; }
-.utmify-panel .utmify-dashboards { min-width: 0; padding: 16px; border: 1px solid var(--utmify-border); border-radius: 12px; background: #fff; }
-.utmify-panel .utmify-dashboard-list { display: grid; max-height: 320px; gap: 10px; overflow-y: auto; margin-top: 14px; padding: 3px; scrollbar-width: thin; }
-.utmify-panel .utmify-dashboard { display: block; min-width: 0; padding: 13px; border: 1px solid var(--utmify-border); border-radius: 10px; background: #fff; text-align: left; }
-.utmify-panel .utmify-dashboard:hover:not(:disabled) { background: #fffaf4; }
-.utmify-panel .utmify-dashboard[aria-pressed="true"] { border-color: var(--utmify-brown); background: #fff5e9; box-shadow: inset 2px 0 var(--utmify-brown); }
-.utmify-panel .utmify-dashboard-heading { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
-.utmify-panel .utmify-dashboard-heading > strong { flex: 1; min-width: 70px; font-size: 13px; overflow-wrap: anywhere; }
-.utmify-panel .utmify-dashboard-heading .utmify-icon { width: 32px; height: 32px; }
-.utmify-panel .utmify-dashboard-products { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.utmify-panel .utmify-pixels { min-width: 0; padding: 16px; border: 1px solid var(--utmify-border); border-radius: 12px; background: #fff; }
+.utmify-panel .utmify-pixel-list { display: grid; max-height: 320px; gap: 10px; overflow-y: auto; margin-top: 14px; padding: 3px; scrollbar-width: thin; }
+.utmify-panel .utmify-pixel { display: block; min-width: 0; padding: 13px; border: 1px solid var(--utmify-border); border-radius: 10px; background: #fff; text-align: left; }
+.utmify-panel .utmify-pixel:hover:not(:disabled) { background: #fffaf4; }
+.utmify-panel .utmify-pixel[aria-pressed="true"] { border-color: var(--utmify-brown); background: #fff5e9; box-shadow: inset 2px 0 var(--utmify-brown); }
+.utmify-panel .utmify-pixel-heading { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
+.utmify-panel .utmify-pixel-heading > strong { flex: 1; min-width: 70px; font-size: 13px; overflow-wrap: anywhere; }
+.utmify-panel .utmify-pixel-heading .utmify-icon { width: 32px; height: 32px; }
+.utmify-panel .utmify-pixel-products { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
 .utmify-panel .utmify-nav-chip { display: inline-flex; max-width: 100%; align-items: center; gap: 7px; padding: 3px 7px; border: 1px solid #e9d6bd; border-radius: 6px; color: var(--utmify-ink); font-size: 11px; overflow-wrap: anywhere; }
 .utmify-panel .utmify-nav-chip .utmify-product-symbol { width: 23px; height: 25px; flex-shrink: 0; }
-.utmify-panel .utmify-dashboard-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #eee4d6; color: var(--utmify-muted); font-size: 11px; }
-.utmify-panel .utmify-dashboard-summary > span { color: var(--utmify-brown); font-weight: 700; }
+.utmify-panel .utmify-pixel-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #eee4d6; color: var(--utmify-muted); font-size: 11px; }
+.utmify-panel .utmify-pixel-summary > span { color: var(--utmify-brown); font-weight: 700; }
 .utmify-panel .utmify-note { margin-top: 12px; color: var(--utmify-muted); font-size: 11px; }
 .utmify-panel .utmify-editor { min-width: 0; padding: 16px; border: 1px solid var(--utmify-border); border-radius: 12px; background: #fff; }
 .utmify-panel .utmify-editor-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .utmify-panel .utmify-editor-heading h3 { margin-top: 3px; overflow-wrap: anywhere; }
 .utmify-panel .utmify-eyebrow { color: var(--utmify-muted); font-size: 11px; }
 .utmify-panel .utmify-extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.utmify-panel .utmify-dashboard-label { margin-bottom: 16px; }
+.utmify-panel .utmify-pixel-label { margin-bottom: 16px; }
 .utmify-panel .utmify-fields { display: grid; min-width: 0; gap: 16px; }
 .utmify-panel :is(.utmify-credentials,.utmify-products) { min-width: 0; padding: 15px; border: 1px solid var(--utmify-border); border-radius: 10px; }
 .utmify-panel .utmify-credentials { display: flex; flex-direction: column; align-items: stretch; gap: 13px; }
@@ -122,7 +122,7 @@
 .utmify-panel .utmify-log-error p { margin-top: 5px; }
 .utmify-panel .utmify-history-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .utmify-panel .utmify-actions { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 20px; padding: 12px 0; border-top: 1px solid var(--utmify-border); background: rgb(253 251 247 / 94%); backdrop-filter: blur(12px); box-shadow: 0 -8px 18px -16px #4a3b2b66; }
-.utmify-panel .utmify-actions > :first-child { grid-column: 1 / -1; }
+.utmify-panel .utmify-actions > button:first-of-type { grid-column: 1 / -1; }
 .utmify-panel .utmify-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding: 13px; border: 1px solid var(--utmify-border); border-radius: 8px; background: #fff; }
 .utmify-panel .utmify-feedback[data-tone="success"] { color: #167237; }
 .utmify-panel .utmify-feedback[data-tone="error"] { color: #a93424; }
@@ -131,9 +131,9 @@
 .utmify-panel .utmify-loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 45px 16px; color: var(--utmify-muted); }
 @container utmify (min-width: 600px) {
   .utmify-panel .utmify-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .utmify-panel .utmify-dashboard-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .utmify-panel .utmify-pixel-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .utmify-panel .utmify-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .utmify-panel .utmify-actions > :first-child { grid-column: auto; }
+  .utmify-panel .utmify-actions > button:first-of-type { grid-column: auto; }
   .utmify-panel .utmify-log-head,.utmify-panel .utmify-log-row { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1fr); }
   .utmify-panel .utmify-log-head { gap: 8px; padding: 8px 12px; background: #f6f1e9; color: var(--utmify-muted); font-size: 11px; font-weight: 600; }
   .utmify-panel .utmify-log-row > strong,.utmify-panel .utmify-log-row time { grid-column: auto; }
@@ -145,8 +145,8 @@
 }
 @container utmify (min-width: 1150px) {
   .utmify-panel .utmify-workspace { grid-template-columns: 270px minmax(0,1fr); }
-  .utmify-panel .utmify-dashboard-list { grid-template-columns: minmax(0,1fr); max-height: 520px; }
-  .utmify-panel .utmify-dashboards { align-self: start; }
+  .utmify-panel .utmify-pixel-list { grid-template-columns: minmax(0,1fr); max-height: 520px; }
+  .utmify-panel .utmify-pixels { align-self: start; }
   .utmify-panel .utmify-global { grid-template-columns: minmax(0,1.3fr) auto minmax(0,1fr); }
   .utmify-panel .utmify-global-heading { grid-row: auto; }
 }
@@ -165,3 +165,15 @@
   .utmify-panel .utmify-toggle input:checked + .utmify-toggle-track { background: Highlight; }
   .utmify-panel .utmify-toggle-track > span { background: ButtonText; }
 }
+
+
+.utmify-panel .utmify-sales { margin: 12px 0 18px; }
+.utmify-panel .utmify-scope { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 16px; }
+.utmify-panel .utmify-scope label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.utmify-panel .utmify-scope input { accent-color: var(--utmify-brown); }
+.utmify-panel .utmify-pixel-summary small { overflow-wrap: anywhere; font: 11px/1.5 monospace; }
+.utmify-panel .utmify-pixels .utmify-search { margin-top: 12px; }
+.utmify-panel .utmify-pixel-list { grid-auto-rows: max-content; }
+.utmify-panel .utmify-empty svg { margin: 0 auto 10px; }
+
+.utmify-panel .utmify-editor { scroll-margin-block: 12px 130px; }

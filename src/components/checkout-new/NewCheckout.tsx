@@ -1,3 +1,4 @@
+import { useUtmifyProducts } from "@/lib/utmify-products";
 import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
 import { NcPixSavings, NcPixSecurity } from "./NcPixTrust";
 import "./checkout-layout.css";
@@ -189,6 +190,7 @@ export function NewCheckout({ store: inputStore, product, mode, config, catalog 
     const pricing = p ? variantPricing(p, item.variant) : null;
     return { item, product: p, pricing, key: cartItemKey(item), cents: pricing ? Math.round(pricing.price * 100) * item.quantity : 0 };
   });
+  useUtmifyProducts(preview ? undefined : store.id, "checkout", basketLines.map(line => line.product?.id));
   const cartReady = !!basketLines.length && !(!preview && form.items?.length && (basket.loading || basket.error)) && basketLines.every(l => l.product && l.pricing?.available && selectionComplete(l.product, l.item.variant) && l.item.quantity <= cartAvailableQuantity(l.product, l.item.variant, basketItems));
   function changeLine(key: string, quantity: number | null) {
     if (preview || !form.items) { if (quantity !== null) patch({ quantity }); return; }

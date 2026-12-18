@@ -59,3 +59,41 @@ describe("dois pixels no mesmo documento e na navegação interna", () => {
     view!.unmount();
   });
 });
+
+import { useUtmifyProducts } from "./utmify-products";
+it("restricts SDK initialization and later events to matching products and carts",async()=>{
+  const store="scope-store", url="https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+  config.mockResolvedValue({extra_pixels:[{pixel_id:"kitchen",script_src:url,product_ids:["A"]}]});
+  const route = (id:string,cart?:string[]) => <Page id={id} cart={cart}/>;
+  function Page({id,cart}:{id:string;cart:string[]|undefined}){
+    useUtmifyScripts(store);
+    useUtmifyProducts(store,"product",[id]);
+    useUtmifyProducts(cart ? store : undefined,"cart",cart ?? []);
+    return null;
+  }
+  const w = window as unknown as { __utmifyTrackers?: Record<string, unknown> };
+  const tracker={onDuplicateLoad:vi.fn(),owner:{track:vi.fn()}};
+  const original=tracker.owner.track;
+  const view=render(route("B"));
+  const script=()=>document.querySelector('script[data-utmify-pixel="kitchen"]');
+  await act(async()=>{});
+  expect(script()).toBeNull();
+  await act(async()=>view.rerender(route("A")));
+  expect(script()).not.toBeNull();
+  w.__utmifyTrackers={Meta:tracker};
+  await act(async()=>{script()!.dispatchEvent(new Event('load'));});
+  tracker.owner.track();
+  expect(original).toHaveBeenCalledTimes(1);
+  tracker.onDuplicateLoad.mockClear();
+  await act(async()=>view.rerender(route("B")));
+  tracker.owner.track();
+  expect(original).toHaveBeenCalledTimes(1);
+  expect(tracker.onDuplicateLoad).not.toHaveBeenCalled();
+  await act(async()=>view.rerender(route("B",["B","A"])));
+  tracker.owner.track();
+  expect(original).toHaveBeenCalledTimes(2);
+  expect(document.querySelectorAll('script[data-utmify-pixel="kitchen"]')).toHaveLength(1);
+  view.unmount();
+  script()?.remove();
+  delete w.__utmifyTrackers;
+});
