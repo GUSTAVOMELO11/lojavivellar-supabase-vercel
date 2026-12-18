@@ -76,6 +76,7 @@ export function SideCart({
   const units = items.reduce((s, i) => s + i.quantity, 0);
   const subtotalCents = lines.reduce((s, l) => s + l.subtotalCents, 0);
   const shipping = cartShipping(store.home?.shipping, preview ? undefined : draft?.shipping_id);
+  const showShippingBar = look.notice_enabled && valid && shipping.free && config?.notice_text === undefined;
   const totalCents = subtotalCents + Math.round(shipping.price * 100);
   const pixOff = cartPixDiscountCents(
     lines.map((l) => ({ subtotalCents: l.subtotalCents, sections: l.product?.sections })),
@@ -238,7 +239,7 @@ export function SideCart({
               {units} {units === 1 ? "produto no carrinho" : "produtos no carrinho"}
             </p>
           )}
-          {look.notice_enabled && look.notice_text.trim() && valid && (!look.notice_free_shipping_only || shipping.free) && (
+          {!showShippingBar && look.notice_enabled && look.notice_text.trim() && valid && (!look.notice_free_shipping_only || shipping.free) && (
             <div role="note" aria-label="Mensagem do carrinho" className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px] leading-relaxed" style={{ color: "var(--cart-title)", background: "color-mix(in srgb, var(--cart-ship) 8%, var(--cart-panel))" }}>
               <CircleCheck size={18} className="shrink-0" style={{ color: "var(--cart-ship)" }} aria-hidden="true" />
               <p className="min-w-0 whitespace-pre-line break-words [overflow-wrap:anywhere]">{look.notice_text}</p>
@@ -409,6 +410,20 @@ export function SideCart({
               paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
             }}
           >
+            {showShippingBar && (
+              <div role="note" aria-label="Mensagem do carrinho" style={{ color: "var(--cart-title)", marginBottom: 8 }}>
+                <p style={{ textAlign: "center", fontSize: "clamp(13px, 4vw, 15px)", lineHeight: "20px", fontFamily: "Vivellar Cards, Montserrat, sans-serif" }}>
+                  Parabéns, você ganhou <strong>Frete Grátis</strong>
+                </p>
+                <div aria-hidden="true" style={{ position: "relative", height: 32, display: "flex", alignItems: "center" }}>
+                  <div style={{ width: "100%", height: 14, border: "3px solid #ffe4cc", borderRadius: 7, backgroundColor: "var(--cart-btn)", backgroundImage: "linear-gradient(90deg, #ff9a32, var(--cart-btn))" }} />
+                  <svg viewBox="0 0 36 36" width="36" height="36" style={{ position: "absolute", right: 0, color: "var(--cart-btn)", filter: "drop-shadow(0 0 5px #dc570042)" }}>
+                    <circle cx="18" cy="18" r="17" fill="#fff" stroke="currentColor"/>
+                    <path fill="currentColor" fillRule="evenodd" d="M8.5 11.4A2.4 2.4 0 0 1 10.9 9H21a2.4 2.4 0 0 1 2.4 2.4v1h2.3a2.5 2.5 0 0 1 2 1l2.4 3.1c.5.6.7 1.2.7 2V23a1.4 1.4 0 0 1-1.4 1.4h-.8a3.4 3.4 0 0 1-6.8 0h-4.6a3.4 3.4 0 0 1-6.8 0H10A1.5 1.5 0 0 1 8.5 23v-1H7a1 1 0 0 1 0-2h3a.6.6 0 0 0 0-1.2H6a1 1 0 0 1 0-2h6.7a.6.6 0 0 0 0-1.2H7a1 1 0 0 1 0-2h8.3a.6.6 0 0 0 0-1.2H8.5Zm15 3.3v3.7h5l-2.8-3.7Zm-11.1 9.7a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0Zm11.4 0a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0Z"/>
+                  </svg>
+                </div>
+              </div>
+            )}
             <div className="space-y-2 text-[14px]" style={{ color: "var(--cart-title)" }}>
               <div className="flex justify-between gap-3">
                 <span>Subtotal</span>
