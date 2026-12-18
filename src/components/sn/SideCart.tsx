@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from 'sonner';
 
-import { CircleCheck, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { CircleCheck, Minus, Plus, Trash2, X } from "lucide-react";
 
 import { brl } from "@/lib/format";
 import { readDraft, writeDraft, useCheckoutDraft } from "@/lib/checkout-store";
@@ -191,7 +191,7 @@ export function SideCart({
       data-editor-section-id="cart"
       role="dialog"
       aria-modal="true"
-      aria-label="Meu Carrinho"
+      aria-label="Carrinho"
       className="fixed inset-0 z-[60]"
       style={vars}
     >
@@ -211,18 +211,22 @@ export function SideCart({
           style={{ borderColor: "var(--cart-border)" }}
         >
           <div className="flex items-center gap-3">
-            <ShoppingBag
-              size={26}
-              strokeWidth={1.9}
-              style={{ color: "var(--cart-title)" }}
-              className="shrink-0"
-            />
-            <h2
-              className="min-w-0 flex-1 truncate text-[20px] font-semibold"
-              style={{ color: "var(--cart-title)" }}
+            <div
+              className="flex min-w-0 flex-1 items-center gap-2"
+              style={{ color: "var(--cart-title)", fontFamily: "Vivellar Cards, Montserrat, sans-serif" }}
             >
-              Meu carrinho
-            </h2>
+              <h2 className="truncate text-[24px] font-bold leading-tight">Carrinho</h2>
+              {look.show_description && (
+                <span
+                  className="inline-flex shrink-0 items-center justify-center rounded-full text-xs font-normal tabular-nums"
+                  style={{ backgroundColor: "#e5e5e5", minWidth: 20, height: 20, paddingInline: 4 }}
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {units}<span className="sr-only">{units === 1 ? " produto" : " produtos"}</span>
+                </span>
+              )}
+            </div>
             <button
               ref={closeRef}
               type="button"
@@ -234,11 +238,6 @@ export function SideCart({
               <X size={26} strokeWidth={1.8} />
             </button>
           </div>
-          {look.show_description && (
-            <p className="mt-2 text-[14px]" style={{ color: "var(--cart-text)" }}>
-              {units} {units === 1 ? "produto no carrinho" : "produtos no carrinho"}
-            </p>
-          )}
           {!showShippingBar && look.notice_enabled && look.notice_text.trim() && valid && (!look.notice_free_shipping_only || shipping.free) && (
             <div role="note" aria-label="Mensagem do carrinho" className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px] leading-relaxed" style={{ color: "var(--cart-title)", background: "color-mix(in srgb, var(--cart-ship) 8%, var(--cart-panel))" }}>
               <CircleCheck size={18} className="shrink-0" style={{ color: "var(--cart-ship)" }} aria-hidden="true" />
