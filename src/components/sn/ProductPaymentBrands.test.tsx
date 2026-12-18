@@ -24,6 +24,21 @@ describe('Product payment brand strip', () => {
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
   });
 
+  it("places Discover between American Express and Diners only when enabled", () => {
+    const brands = ["Diners Club", "Discover", "American Express", "Visa"].map((name) => ({
+      id: name,
+      name,
+      url: "/brand.svg",
+      enabled: true,
+    }));
+    render(<ProductPaymentBrands pay={resolvePaymentMethods({ card: { brands } })} />);
+    expect(
+      screen
+        .getAllByRole("img")
+        .map((image) => image.getAttribute("aria-label") || image.getAttribute("alt")),
+    ).toEqual(["Pix", "Visa", "American Express", "Discover", "Diners Club"]);
+  });
+
   it('keeps enabled merchant artwork and order without restoring disabled custom brands', () => {
     const pay = resolvePaymentMethods({ card: { brands: [
       { id: 'custom-elo', name: 'Elo', url: '/api/public/media/1234.webp', enabled: true },
@@ -37,7 +52,7 @@ describe('Product payment brand strip', () => {
 
 it('keeps only the payment heading and the existing seven brands', () => {
   const { container } = render(<ProductPaymentBrands pay={resolvePaymentMethods(undefined)} />);
-  expect(container.querySelector('.product-payment-brands-heading')).toHaveTextContent('Formas de pagamento');
+  expect(container.querySelector('.product-payment-brands-heading')).toHaveTextContent('Formas de Pagamento');
   expect(container.querySelector('.product-payment-brands-heading svg')).toBeNull();
   expect(screen.getAllByRole('img').map(item => item.getAttribute('aria-label'))).toEqual(['Pix', 'Visa', 'Mastercard', 'Hipercard', 'Elo', 'American Express', 'Diners Club']);
   expect(container.querySelectorAll('use')).toHaveLength(6);

@@ -20,6 +20,23 @@ describe('Compact product information cards', () => {
     expect(cards.querySelectorAll('img')).toHaveLength(0);
   });
 
+  it("shows the seven-day policy for the legacy copy without overwriting later edits", () => {
+    const config = createProductInfo();
+    config.cards![1]!.description =
+      "Estorno de 100% do seu dinheiro\n7 dias após o recebimento da mercadoria.";
+    const section = () => (
+      <ProductInfoSection config={config} product={{} as never} store={{} as never} />
+    );
+    const { container, rerender } = render(section());
+    expect(container.querySelectorAll("[data-checked-benefit] svg")).toHaveLength(2);
+    expect(
+      screen.getByText("Solicite a devolução em até 7 dias após o recebimento."),
+    ).toBeVisible();
+    config.cards![1]!.description = "Consulte a política de devoluções.";
+    rerender(section());
+    expect(screen.getByText("Consulte a política de devoluções.")).toBeVisible();
+  });
+
   it('renders the reference cards and keeps linked descriptions expandable', () => {
     const config = createProductInfo();
     const { container } = render(<ProductInfoSection config={config} product={{ catalog: { description_html: '<p>Descrição real do produto</p>' } } as never} store={{ policies: { refund: 'Política real da loja' } } as never} />);

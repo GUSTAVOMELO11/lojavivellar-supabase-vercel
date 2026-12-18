@@ -43,6 +43,34 @@ function Content({ content }: { content: InfoContent }) {
   );
 }
 
+function CheckedBenefit({ shipping }: { shipping: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 48 44"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {shipping ? (
+        <>
+          <path d="M1.5 8h6l5.5 23h22l2.5-11M9 13h18" />
+          <circle cx="15" cy="38" r="2.5" />
+          <circle cx="32" cy="38" r="2.5" />
+          <circle cx="37" cy="11" r="9.5" />
+          <path d="m33 11 3 3 5-5" />
+        </>
+      ) : (
+        <>
+          <path d="M24 2Q16 7 7 8.5V16Q7 34 24 42Q41 34 41 16V8.5Q32 7 24 2Z" />
+          <path d="m17 22 5 5 10-10" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /** Seção "Informações e Garantias" da página de produto: cartões com ícone + abas expansíveis. */
 export function ProductInfoSection({ config: rawConfig, product, store, preview = false, iconStyle = "line" }: { config: ProductInfoConfig; product: Product; store: StoreSettings; preview?: boolean | undefined; iconStyle?: BenefitIconStyle | undefined }) {
   const config = normalizeProductInfo(rawConfig);
@@ -68,19 +96,68 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
         marginLeft: layout.align === "left" ? 0 : "auto", marginRight: layout.align === "right" ? 0 : "auto",
       }}
     >
-      {cards.length > 0 && <div className="product-info-compact-cards" style={cardVars} data-glow={appearance.glow} data-shadow={appearance.shadow}>
-        {cards.map(card => {
-          return <article key={card.id} data-info-card="compact" className="product-info-compact-card">
-            <span className="product-info-compact-icon" aria-hidden>
-              <BenefitIcon id={card.icon} style={appearance.icon_style} color={appearance.icon_color} size={appearance.icon_size} compact badgeBg="#ffffff" finish={appearance.glow && appearance.icon_style === 'minimal' ? 'luminous' : undefined} />
-            </span>
-            <div className="min-w-0">
-              {card.title && <p className="product-info-compact-title">{card.title}</p>}
-              {card.description && <p className="product-info-compact-description">{card.description}</p>}
-            </div>
-          </article>;
-        })}
-      </div>}
+      {cards.length > 0 && (
+        <div
+          className="product-info-compact-cards"
+          style={cardVars}
+          data-glow={appearance.glow}
+          data-shadow={appearance.shadow}
+        >
+          {cards.map((card) => {
+            const checked =
+              appearance.icon_style === "line" &&
+              ((card.id === "shipping" && card.icon === "truck") ||
+                (card.id === "returns" && card.icon === "shield"));
+            // Keep future merchant edits intact when replacing the legacy refund wording.
+            const description =
+              card.id === "returns" &&
+              card.description.trim() ===
+                "Estorno de 100% do seu dinheiro\n7 dias após o recebimento da mercadoria."
+                ? "Solicite a devolução em até 7 dias após o recebimento."
+                : card.description;
+            return (
+              <article
+                key={card.id}
+                data-checked-benefit={checked || undefined}
+                style={
+                  checked
+                    ? {
+                        borderColor: config.card_appearance?.border_color ?? "#c6c6c9",
+                        color: config.card_appearance?.icon_color ?? "#333",
+                      }
+                    : undefined
+                }
+                data-info-card="compact"
+                className="product-info-compact-card"
+              >
+                <span className="product-info-compact-icon" aria-hidden>
+                  {checked ? (
+                    <CheckedBenefit shipping={card.id === "shipping"} />
+                  ) : (
+                    <BenefitIcon
+                      id={card.icon}
+                      style={appearance.icon_style}
+                      color={appearance.icon_color}
+                      size={appearance.icon_size}
+                      compact
+                      badgeBg="#ffffff"
+                      finish={
+                        appearance.glow && appearance.icon_style === "minimal"
+                          ? "luminous"
+                          : undefined
+                      }
+                    />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  {card.title && <p className="product-info-compact-title">{card.title}</p>}
+                  {description && <p className="product-info-compact-description">{description}</p>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
       {items.length > 0 && as.cards && (
         // "Abas em cards": cada aba em um card individual, mantendo o mesmo abrir/fechar da lista.
         <div className="grid min-w-0" style={{ marginTop: cards.length ? layout.cards_to_accordion : 0, gap: as.card_gap }}>

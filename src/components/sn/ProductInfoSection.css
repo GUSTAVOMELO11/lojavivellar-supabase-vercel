@@ -34,3 +34,31 @@
   .product-info-compact-card { border-color: CanvasText; box-shadow: none !important; }
   .product-info-compact-card::before { display: none; }
 }
+
+.product-info-compact-cards:has([data-checked-benefit]) {
+  container-type: inline-size;
+  gap: 6px;
+  padding-top: 5px;
+}
+.product-info-compact-card[data-checked-benefit] {
+  grid-template-columns: var(--info-card-icon-size) minmax(0, 1fr);
+  align-items: center;
+  gap: 3cqw;
+  padding: 1.2cqw 3.6cqw;
+  font-family: "Vivellar Cards", sans-serif;
+}
+
+[data-checked-benefit] .product-info-compact-icon svg { width: 100%; }
+[data-checked-benefit] .product-info-compact-title {
+  font-size: clamp(12px, 3cqw, 15px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #050505;
+}
+[data-checked-benefit] .product-info-compact-description {
+  margin-top: 1px;
+  font-size: clamp(10px, 2.3cqw, 12px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #49494b;
+}
