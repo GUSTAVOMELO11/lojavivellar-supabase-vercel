@@ -25,6 +25,8 @@ vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from:
 vi.mock("./resolve.server", () => ({
   loadStorePayment: async () => ({
     provider: mocks.provider,
+    environment: "production",
+    configuration_version: 1,
     store_id: "eda7fb2e-72c7-483c-93a0-8bb7ecf9c4f8",
     enabled: true,
     pix_config: {},

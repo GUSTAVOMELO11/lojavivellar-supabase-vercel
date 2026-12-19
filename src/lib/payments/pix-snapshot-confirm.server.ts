@@ -14,24 +14,26 @@ type Order = {
 };
 
 /** Polling and postbacks share the same authenticated read and atomic transition. */
-export async function reconcileIronpay(
+export async function reconcileSnapshotPix(
+  provider: "ironpay" | "getnet",
   order: Order,
   settings: StorePaymentRow,
+  expectedE2e?: string,
 ): Promise<string | null> {
   const saved = (order.payment ?? {}) as Record<string, unknown>;
   const cents = Math.round(order.total * 100);
   if (
     order.status !== "aguardando_pagamento" ||
     !order.transaction_id ||
-    order.payment_provider !== "ironpay" ||
+    order.payment_provider !== provider ||
     order.payment_method !== "pix" ||
-    settings.provider !== "ironpay" ||
+    settings.provider !== provider ||
     settings.store_id !== order.store_id ||
     settings.environment !== "production" ||
     saved["creation_environment"] !== settings.environment ||
     !Number.isSafeInteger(settings.configuration_version) ||
     saved["creation_configuration_version"] !== settings.configuration_version ||
-    saved["provider"] !== "ironpay" ||
+    saved["provider"] !== provider ||
     saved["method"] !== "pix" ||
     saved["authenticated_creation"] !== true ||
     saved["creation_order_id"] !== order.id ||
@@ -46,16 +48,23 @@ export async function reconcileIronpay(
 
   const { getProvider } = await import("./providers.server");
   const { toGatewayConfig } = await import("./resolve.server");
-  const result = await getProvider("ironpay")?.getStatus(
-    toGatewayConfig(settings),
-    order.transaction_id,
-  );
+  const gateway = getProvider(provider);
+  const result =
+    provider === "getnet"
+      ? await gateway?.getStatus(toGatewayConfig(settings), order.transaction_id, {
+          external_id: order.id,
+        })
+      : await gateway?.getStatus(toGatewayConfig(settings), order.transaction_id);
   if (
     !result?.paid ||
     result.status !== "paid" ||
     result.transaction_id !== order.transaction_id ||
     result.payment_method !== "pix" ||
-    result.amount_cents !== cents
+    result.amount_cents !== cents ||
+    (provider === "getnet" &&
+      (result.metadata?.["order_id"] !== order.id ||
+        !result.e2e ||
+        (expectedE2e && result.e2e !== expectedE2e)))
   )
     return null;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -65,19 +74,20 @@ export async function reconcileIronpay(
     .update({
       status: "pago",
       provider_status: "paid",
+      ...(provider === "getnet" ? { e2e: result.e2e } : {}),
       paid_at: paidAt,
       payment: { ...saved, status: "pago", gateway_status: "paid" },
     })
     .eq("id", order.id)
     .eq("store_id", order.store_id)
     .eq("transaction_id", order.transaction_id)
-    .eq("payment_provider", "ironpay")
+    .eq("payment_provider", provider)
     .eq("payment_method", "pix")
     .eq("total", order.total)
     .eq("total_amount_cents", cents)
     .eq("status", "aguardando_pagamento")
     .select("id");
-  if (error) throw new Error("Não foi possível confirmar o Pix da IronPay.");
+  if (error) throw new Error("Não foi possível confirmar o pagamento Pix.");
   if (data?.length !== 1) return null;
   const { sendPurchaseForOrder } = await import("../meta.server");
   await sendPurchaseForOrder(order.id);

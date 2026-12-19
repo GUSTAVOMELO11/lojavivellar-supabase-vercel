@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ironHash } from "./ironpay.server";
-import { reconcileIronpay } from "./ironpay-confirm.server";
+import { reconcileSnapshotPix } from "./pix-snapshot-confirm.server";
 
 const notification = z.object({
   transaction_hash: ironHash.optional(),
@@ -52,7 +52,8 @@ export async function handleIronpayWebhook(request: Request): Promise<Response> 
     const settings = await loadOrderPayment(store.data, order);
     if (
       !settings ||
-      !(await reconcileIronpay(
+      !(await reconcileSnapshotPix(
+        "ironpay",
         { ...order, store_id: store.data, total: Number(order.total) },
         settings,
       ))

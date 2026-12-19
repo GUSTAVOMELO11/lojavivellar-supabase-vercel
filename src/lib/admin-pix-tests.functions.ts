@@ -320,7 +320,7 @@ export const refreshAdminPixTest = createServerFn({ method: "POST" })
     let current: import("@/lib/payments/providers.server").StatusResult;
     try {
       current = await gateway.getStatus(toGatewayConfig(config), row.transaction_id, {
-        external_id: lunarpayReference(row.store_id, row.id),
+        external_id: row.provider === "getnet" ? row.id : lunarpayReference(row.store_id, row.id),
       });
     } catch {
       throw new Error("Não foi possível consultar o gateway. O resultado do teste foi preservado.");

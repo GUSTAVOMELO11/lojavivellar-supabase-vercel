@@ -37,7 +37,7 @@ export function StorePaymentsManager({ storeId, central = false }: { storeId: st
   const available = PAYMENT_PROVIDERS.filter((item) => item.supportsPix && !gateways.some((g) => g.provider === item.id));
   const saved = gateways.find((g) => g.provider === provider);
   const spec = providerSpec(provider ?? "none");
-  const hookPath = (provider === "laranjinha" || provider === "woovi" || provider === "ironpay") ? `/api/public/webhooks/${provider}?store_id=${encodeURIComponent(storeId)}` : provider && !["mercadopago", "asaas"].includes(provider) ? `/api/public/webhooks/${provider}` : "/api/public/pagamentos/webhook";
+  const hookPath = (provider === "laranjinha" || provider === "woovi" || provider === "ironpay" || provider === "getnet") ? `/api/public/webhooks/${provider}?store_id=${encodeURIComponent(storeId)}` : provider && !["mercadopago", "asaas"].includes(provider) ? `/api/public/webhooks/${provider}` : "/api/public/pagamentos/webhook";
   const webhookUrl = typeof window === "undefined" ? hookPath : `${window.location.origin}${hookPath}`;
 
   function openEditor(id: GatewayId, isNew = false) {
@@ -158,10 +158,11 @@ export function StorePaymentsManager({ storeId, central = false }: { storeId: st
           </div>
           {!provider && available.length > 0 && <Button variant="outline" size="sm" disabled={busy !== null} onClick={() => { const first = available[0]; if (first) openEditor(first.id as GatewayId, true); }}><Plus size={14} />Adicionar gateway</Button>}
           </>}
-          <Dialog open={!!provider} onOpenChange={(open) => { if (!open && busy === null) { setProvider(null); setSecrets({}); setAdding(false); } }}><DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl"><DialogTitle className="sr-only">Configurar gateway</DialogTitle>{provider && <div data-settings-gateway-editor className="space-y-3">
+          <Dialog open={!!provider} onOpenChange={(open) => { if (!open && busy === null) { setProvider(null); setSecrets({}); setAdding(false); } }}><DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl"><DialogTitle className="sr-only">Configurar gateway</DialogTitle>{provider && <div data-settings-gateway-editor className="min-w-0 space-y-3">
             <div className="flex items-center justify-between"><h3 className="text-[13px] font-extrabold">{adding ? "Adicionar gateway" : `Credenciais — ${spec.name}`}</h3></div>
             {adding && <label className="block text-xs font-bold">Gateway de pagamento<select aria-label="Gateway de pagamento" value={provider} onChange={(e) => openEditor(e.target.value as GatewayId, true)} className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-[13px]">{available.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
-            {spec.docs && <p className="text-[11px] text-muted-foreground">Onde encontrar: {spec.docs}</p>}
+            {spec.docs && <p className="break-words text-[11px] text-muted-foreground">Onde encontrar: {spec.docs}</p>}
+            {provider === "getnet" && <p className="text-xs text-muted-foreground">Use as credenciais SEP do mesmo ambiente e uma chave Pix ativa na Getnet. Cole o endereço abaixo em “Callback de pagamento Pix”. O teste de conexão verifica o acesso à API. Para simular uma cobrança, use Teste (sandbox).</p>}
             {provider === "ironpay" && <p className="text-xs text-muted-foreground">Use o produto e a oferta da mesma conta IronPay. Eles serão usados em todos os pedidos Pix deste gateway. “Testar conexão” consulta o produto sem cobrar. “Testar Pix” gera uma cobrança real. O aviso de pagamento é enviado automaticamente com a cobrança.</p>}
             {provider === "woovi" && <p className="text-xs text-muted-foreground">Permissões da API: CHARGE_POST, CHARGE_GET e CHARGE_GET_LIST. Escolha Produção para receber pagamentos reais; o ambiente de teste exige outro AppID. No painel da Woovi, cadastre o webhook abaixo para o evento OPENPIX:CHARGE_COMPLETED.</p>}
             {!spec.singleEnvironment && <label className="block text-xs font-bold">Ambiente<select value={environment} onChange={(e) => setEnvironment(e.target.value as "sandbox" | "production")} className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3 text-[13px]"><option value="sandbox">Teste (sandbox)</option><option value="production">Produção (cobranças reais)</option></select></label>}

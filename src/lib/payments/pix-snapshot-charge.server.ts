@@ -1,7 +1,8 @@
 import type { PixChargeResult } from "./providers.server";
 
-/** Durable, store-scoped claim: no timeout unlock for ambiguous non-idempotent POSTs. */
-export async function claimIronpayCharge(
+/** Durable, store-scoped claim: no timeout unlock for ambiguous POSTs. */
+export async function claimSnapshotCharge(
+  provider: "ironpay" | "getnet",
   db: any,
   order: { id: string; store_id: string; payment: unknown },
   config: { environment: string; configuration_version: number },
@@ -10,13 +11,13 @@ export async function claimIronpayCharge(
   const { data, error } = await db
     .from("orders")
     .update({
-      payment_provider: "ironpay",
+      payment_provider: provider,
       payment_method: "pix",
       provider_status: "creating",
       updated_at: new Date().toISOString(),
       payment: {
         ...previous,
-        provider: "ironpay",
+        provider,
         method: "pix",
         status: "pendente",
         creation_environment: config.environment,
@@ -28,24 +29,26 @@ export async function claimIronpayCharge(
     .eq("status", "aguardando_pagamento")
     .is("transaction_id", null)
     .or(
-      "provider_status.is.null,and(provider_status.neq.creating,provider_status.neq.ironpay_uncertain)",
+      "provider_status.is.null,and(provider_status.neq.creating,provider_status.neq.ironpay_uncertain,provider_status.neq.getnet_uncertain)",
     )
     .select("id");
   return !error && data?.length === 1;
 }
-export async function holdIronpayCharge(
+export async function holdSnapshotCharge(
+  provider: "ironpay" | "getnet",
   db: any,
   order: { id: string; store_id: string },
 ): Promise<void> {
   await db
     .from("orders")
-    .update({ provider_status: "ironpay_uncertain" })
+    .update({ provider_status: provider + "_uncertain" })
     .eq("id", order.id)
     .eq("store_id", order.store_id)
-    .eq("payment_provider", "ironpay")
+    .eq("payment_provider", provider)
     .eq("provider_status", "creating");
 }
-export async function saveIronpayCharge(
+export async function saveSnapshotCharge(
+  provider: "ironpay" | "getnet",
   db: any,
   order: { id: string; store_id: string; payment: unknown },
   charge: Extract<PixChargeResult, { ok: true }>,
@@ -65,7 +68,7 @@ export async function saveIronpayCharge(
         e2e: charge.e2e ?? null,
         payment: {
           ...previous,
-          provider: "ironpay",
+          provider,
           method: "pix",
           status: "pendente",
           authenticated_creation: true,
@@ -83,7 +86,7 @@ export async function saveIronpayCharge(
       })
       .eq("id", order.id)
       .eq("store_id", order.store_id)
-      .eq("payment_provider", "ironpay")
+      .eq("payment_provider", provider)
       .eq("status", "aguardando_pagamento")
       .eq("provider_status", "creating")
       .eq("total", amountCents / 100)
@@ -93,6 +96,6 @@ export async function saveIronpayCharge(
   } catch {
     /* The durable creating lock must remain even if the database is unreachable. */
   }
-  await holdIronpayCharge(db, order);
+  await holdSnapshotCharge(provider, db, order);
   return false;
 }

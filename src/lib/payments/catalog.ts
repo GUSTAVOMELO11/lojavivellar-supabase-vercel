@@ -3,7 +3,7 @@
  * Descreve apenas quais campos cada provedor precisa; nunca contém credenciais.
  */
 
-export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi" | "ironpay";
+export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi" | "ironpay" | "getnet";
 export type PaymentEnvironment = "sandbox" | "production";
 
 export type ProviderField = {
@@ -186,6 +186,15 @@ export const PAYMENT_PROVIDERS: ProviderSpec[] = [
       { key: "api_token", label: "Token da API", secret: true, required: true },
       { key: "product_hash", label: "Hash do produto", secret: true, required: true },
       { key: "offer_hash", label: "Hash da oferta", secret: true, required: true },
+    ],
+  },
+  {
+    id: "getnet", name: "Getnet", supportsPix: true,
+    docs: "Getnet • Single Entry Point (SEP) — https://docs.globalgetnet.com/pt/BR/products/online-payments/regional-api?doc=pix-payment",
+    fields: [
+      { key: "client_id", label: "Client ID", secret: true, required: true },
+      { key: "client_secret", label: "Client Secret", secret: true, required: true },
+      { key: "seller_id", label: "Seller ID", secret: true, required: true },
     ],
   },
 ];

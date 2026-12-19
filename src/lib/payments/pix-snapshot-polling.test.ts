@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { handleGetnetWebhook } from "./getnet-webhook.server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   row: {} as Record<string, unknown>,
@@ -221,5 +222,79 @@ describe("Notificação IronPay", () => {
     await Promise.all([notify(), checkOrderPaymentStatus("MOCK-1234")]);
     expect(mocks.purchase).toHaveBeenCalledTimes(1);
     expect(mocks.updateCount).toBe(1);
+  });
+});
+
+describe("Callback de pagamento Pix da Getnet", () => {
+  const store = "eda7fb2e-72c7-483c-93a0-8bb7ecf9c4f8";
+  const order = "b34b25ab-ade5-4fb6-9b37-e815d76069a8";
+  const seller = "5c42af6b-bff7-47e2-9a95-fbe15a5df2a5";
+  const e2e = "E" + "1".repeat(31);
+  beforeEach(() => {
+    Object.assign(mocks.row, { id: order, store_id: store, payment_provider: "getnet" });
+    Object.assign(mocks.row["payment"] as object, {
+      provider: "getnet",
+      creation_order_id: order,
+      creation_store_id: store,
+    });
+    Object.assign(mocks.settings, {
+      store_id: store,
+      provider: "getnet",
+      secret_data: { seller_id: seller },
+    });
+    mocks.status.mockResolvedValue({
+      status: "paid",
+      paid: true,
+      transaction_id: mocks.row["transaction_id"],
+      payment_method: "pix",
+      amount_cents: 1234,
+      metadata: { order_id: order },
+      e2e,
+    });
+  });
+  function notify(patch: Record<string, unknown> = {}) {
+    return handleGetnetWebhook(
+      new Request("https://store.example/api/public/webhooks/getnet?store_id=" + store, {
+        method: "POST",
+        body: JSON.stringify({
+          payment_type: "pix",
+          status: "APPROVED",
+          payment_id: mocks.row["transaction_id"],
+          amount: 1234,
+          seller_id: seller,
+          order_id: order,
+          idempotency_key: order,
+          end_to_end_id: e2e,
+          ...patch,
+        }),
+      }),
+    );
+  }
+  it("confirma somente no servidor, com trava e rastreamento único", async () => {
+    await Promise.all([notify(), checkOrderPaymentStatus("MOCK-1234")]);
+    await notify();
+    expect(mocks.updateCount).toBe(1);
+    expect(mocks.row["e2e"]).toBe(e2e);
+    expect(mocks.purchase).toHaveBeenCalledExactlyOnceWith(order);
+    expect(mocks.status).toHaveBeenCalledWith(mocks.settings, mocks.row["transaction_id"], {
+      external_id: order,
+    });
+  });
+  it.each([
+    { amount: 1 },
+    { status: "WAITING" },
+    { payment_id: store },
+    { seller_id: store },
+    { order_id: store },
+    { end_to_end_id: "E" + "2".repeat(31) },
+  ])("descarta evento divergente %j", async (patch) => {
+    await notify(patch);
+    expect(mocks.updateCount).toBe(0);
+    expect(mocks.purchase).not.toHaveBeenCalled();
+  });
+  it("o corpo da notificação não comprova o pagamento", async () => {
+    mocks.status.mockResolvedValueOnce({ paid: false, status: "pending" });
+    expect((await notify()).status).toBe(503);
+    expect(mocks.updateCount).toBe(0);
   });
 });

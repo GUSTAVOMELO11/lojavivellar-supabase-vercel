@@ -49,6 +49,7 @@ import { Route as ApiPublicReviewsSubmitRouteImport } from './routes/api/public/
 import { Route as ApiPublicWebhooksBlackcatRouteImport } from './routes/api/public/webhooks.blackcat'
 import { Route as ApiPublicWebhooksCodefyRouteImport } from './routes/api/public/webhooks.codefy'
 import { Route as ApiPublicWebhooksFreepayRouteImport } from './routes/api/public/webhooks.freepay'
+import { Route as ApiPublicWebhooksGetnetRouteImport } from './routes/api/public/webhooks.getnet'
 import { Route as ApiPublicWebhooksInvictuspayRouteImport } from './routes/api/public/webhooks.invictuspay'
 import { Route as ApiPublicWebhooksIronpayRouteImport } from './routes/api/public/webhooks.ironpay'
 import { Route as ApiPublicWebhooksLaranjinhaRouteImport } from './routes/api/public/webhooks.laranjinha'
@@ -276,6 +277,11 @@ const ApiPublicWebhooksFreepayRoute =
     path: '/api/public/webhooks/freepay',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWebhooksGetnetRoute = ApiPublicWebhooksGetnetRouteImport.update({
+  id: '/api/public/webhooks/getnet',
+  path: '/api/public/webhooks/getnet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWebhooksInvictuspayRoute =
   ApiPublicWebhooksInvictuspayRouteImport.update({
     id: '/api/public/webhooks/invictuspay',
@@ -403,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
+  '/api/public/webhooks/getnet': typeof ApiPublicWebhooksGetnetRoute
   '/api/public/webhooks/invictuspay': typeof ApiPublicWebhooksInvictuspayRoute
   '/api/public/webhooks/ironpay': typeof ApiPublicWebhooksIronpayRoute
   '/api/public/webhooks/laranjinha': typeof ApiPublicWebhooksLaranjinhaRoute
@@ -458,6 +465,7 @@ export interface FileRoutesByTo {
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
+  '/api/public/webhooks/getnet': typeof ApiPublicWebhooksGetnetRoute
   '/api/public/webhooks/invictuspay': typeof ApiPublicWebhooksInvictuspayRoute
   '/api/public/webhooks/ironpay': typeof ApiPublicWebhooksIronpayRoute
   '/api/public/webhooks/laranjinha': typeof ApiPublicWebhooksLaranjinhaRoute
@@ -516,6 +524,7 @@ export interface FileRoutesById {
   '/api/public/webhooks/blackcat': typeof ApiPublicWebhooksBlackcatRoute
   '/api/public/webhooks/codefy': typeof ApiPublicWebhooksCodefyRoute
   '/api/public/webhooks/freepay': typeof ApiPublicWebhooksFreepayRoute
+  '/api/public/webhooks/getnet': typeof ApiPublicWebhooksGetnetRoute
   '/api/public/webhooks/invictuspay': typeof ApiPublicWebhooksInvictuspayRoute
   '/api/public/webhooks/ironpay': typeof ApiPublicWebhooksIronpayRoute
   '/api/public/webhooks/laranjinha': typeof ApiPublicWebhooksLaranjinhaRoute
@@ -574,6 +583,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
+    | '/api/public/webhooks/getnet'
     | '/api/public/webhooks/invictuspay'
     | '/api/public/webhooks/ironpay'
     | '/api/public/webhooks/laranjinha'
@@ -629,6 +639,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
+    | '/api/public/webhooks/getnet'
     | '/api/public/webhooks/invictuspay'
     | '/api/public/webhooks/ironpay'
     | '/api/public/webhooks/laranjinha'
@@ -686,6 +697,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/blackcat'
     | '/api/public/webhooks/codefy'
     | '/api/public/webhooks/freepay'
+    | '/api/public/webhooks/getnet'
     | '/api/public/webhooks/invictuspay'
     | '/api/public/webhooks/ironpay'
     | '/api/public/webhooks/laranjinha'
@@ -732,6 +744,7 @@ export interface RootRouteChildren {
   ApiPublicWebhooksBlackcatRoute: typeof ApiPublicWebhooksBlackcatRoute
   ApiPublicWebhooksCodefyRoute: typeof ApiPublicWebhooksCodefyRoute
   ApiPublicWebhooksFreepayRoute: typeof ApiPublicWebhooksFreepayRoute
+  ApiPublicWebhooksGetnetRoute: typeof ApiPublicWebhooksGetnetRoute
   ApiPublicWebhooksInvictuspayRoute: typeof ApiPublicWebhooksInvictuspayRoute
   ApiPublicWebhooksIronpayRoute: typeof ApiPublicWebhooksIronpayRoute
   ApiPublicWebhooksLaranjinhaRoute: typeof ApiPublicWebhooksLaranjinhaRoute
@@ -1031,6 +1044,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksFreepayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/getnet': {
+      id: '/api/public/webhooks/getnet'
+      path: '/api/public/webhooks/getnet'
+      fullPath: '/api/public/webhooks/getnet'
+      preLoaderRoute: typeof ApiPublicWebhooksGetnetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/webhooks/invictuspay': {
       id: '/api/public/webhooks/invictuspay'
       path: '/api/public/webhooks/invictuspay'
@@ -1222,6 +1242,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWebhooksBlackcatRoute: ApiPublicWebhooksBlackcatRoute,
   ApiPublicWebhooksCodefyRoute: ApiPublicWebhooksCodefyRoute,
   ApiPublicWebhooksFreepayRoute: ApiPublicWebhooksFreepayRoute,
+  ApiPublicWebhooksGetnetRoute: ApiPublicWebhooksGetnetRoute,
   ApiPublicWebhooksInvictuspayRoute: ApiPublicWebhooksInvictuspayRoute,
   ApiPublicWebhooksIronpayRoute: ApiPublicWebhooksIronpayRoute,
   ApiPublicWebhooksLaranjinhaRoute: ApiPublicWebhooksLaranjinhaRoute,

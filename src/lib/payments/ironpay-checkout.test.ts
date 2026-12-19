@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPixCharge } from "../store.functions";
-import { claimIronpayCharge } from "./ironpay-charge.server";
+import { claimSnapshotCharge } from "./pix-snapshot-charge.server";
 const mocks = vi.hoisted(() => ({
   order: {} as Record<string, any>,
   create: vi.fn(),
@@ -161,7 +161,8 @@ describe("IronPay no fluxo existente do checkout", () => {
   it("trava atomicamente quando dois pedidos já fizeram a leitura inicial", async () => {
     const db = { from: mocks.from };
     const claimed = await Promise.all([
-      claimIronpayCharge(
+      claimSnapshotCharge(
+        "ironpay",
         db,
         {
           id: mocks.order["id"],
@@ -170,7 +171,8 @@ describe("IronPay no fluxo existente do checkout", () => {
         },
         { environment: "production", configuration_version: 1 },
       ),
-      claimIronpayCharge(
+      claimSnapshotCharge(
+        "ironpay",
         db,
         {
           id: mocks.order["id"],

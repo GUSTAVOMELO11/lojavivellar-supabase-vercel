@@ -91,3 +91,16 @@ it("IronPay salva campos privados da loja sem ativar ou cobrar", async () => {
   expect(mocks.test).not.toHaveBeenCalled();
   expect(mocks.toggle).not.toHaveBeenCalled();
 });
+
+it("Getnet SEP oferece somente Pix e exibe o callback correto da loja", () => {
+  render(<StorePaymentsManager storeId="store-fixture" central />);
+  fireEvent.click(within(screen.getByRole("article", {name:"Getnet pix"})).getByRole("button",{name:"Conectar"}));
+  expect(screen.getByRole("combobox",{name:"Ambiente"})).toHaveValue("sandbox");
+  expect(screen.getByText(/api\/public\/webhooks\/getnet\?store_id=store-fixture/)).toBeInTheDocument();
+  for (const label of ["Client ID", "Client Secret", "Seller ID"]) {
+    expect(screen.getByLabelText(label + " *")).toHaveAttribute("type","password");
+  }
+  expect(mocks.save).not.toHaveBeenCalled();
+  expect(mocks.activate).not.toHaveBeenCalled();
+  expect(mocks.test).not.toHaveBeenCalled();
+});

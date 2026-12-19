@@ -9,7 +9,9 @@ describe("Central de gateways", () => {
   });
   it("pesquisa por método com ou sem acento", () => {
     expect(filterGateways("card", "cartao")).toHaveLength(1);
-    expect(filterGateways("pix", "pix")).toHaveLength(19);
+    expect(filterGateways("pix", "pix")).toHaveLength(20);
+    expect(filterGateways("pix", "Getnet").map(g => g.id)).toEqual(["getnet"]);
+    expect(filterGateways("card", "Getnet")).toHaveLength(0);
     expect(filterGateways("pix", "ironpay").map(g => g.id)).toEqual(["ironpay"]);
     expect(filterGateways("card", "ironpay")).toHaveLength(0);
     expect(filterGateways("pix", "Appmax")).toHaveLength(0);

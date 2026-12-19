@@ -25,6 +25,7 @@ export function gatewayActivationBlock(row: GatewaySettings & { configuration_ve
   if (method && !methods.includes(method)) return `${name} não suporta ${method === "card" ? "cartão" : "Pix"} nesta plataforma.`;
   const missing = missingGatewayFields(row);
   if (missing.length) return `Credenciais obrigatórias ausentes: ${missing.join(", ")}.`;
+  if (row.provider === "getnet" && row.environment !== "production") return "Use o sandbox apenas em Testar Pix. Selecione Produção e valide as credenciais para ativar na loja.";
   if (!validation) return `Teste a conexão da ${name} para salvar a validação antes de ativar.`;
   if (validation.configuration_version !== row.configuration_version) return "As credenciais mudaram após o último teste. Teste a conexão novamente.";
   if (!validation.ok) return validation.reason || "O último teste de conexão falhou. Teste novamente antes de ativar.";

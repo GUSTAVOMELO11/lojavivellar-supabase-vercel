@@ -50,6 +50,7 @@ describe("Administrative Pix uses the same configured adapters", () => {
               { status: 400 },
             ),
         );
+      if (provider === "getnet") fetcher.mockResolvedValueOnce(Response.json({access_token:"test-token",token_type:"Bearer",expires_in:3600}));
       vi.stubGlobal("fetch", fetcher);
       const config: GatewayConfig = {
         provider,
@@ -60,6 +61,9 @@ describe("Administrative Pix uses the same configured adapters", () => {
           api_key: "sk_live_fixture",
           access_token: "fixture-access",
           app_id: "fixture-app-id",
+          client_id: "fixture-client",
+          client_secret: "fixture-secret",
+          seller_id: store,
           api_token: "fixture-token",
           product_hash: "fixture-product",
           offer_hash: "fixture-offer",
