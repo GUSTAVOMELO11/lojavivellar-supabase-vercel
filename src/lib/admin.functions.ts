@@ -1154,23 +1154,25 @@ export const syncGetnetPayments = createServerFn({ method: "POST" })
     const settings = await loadStorePayment(storeId, "getnet");
     if (!settings) return { checked: 0, confirmed: 0 };
     let confirmed = 0;
-    for (const row of rows) {
-      try {
-        const candidate = {
-          ...(row as Record<string, unknown>),
-          store_id: storeId,
-          total: Number(row.total),
-        } as Parameters<typeof reconcileSnapshotPix>[1];
-        const paidAt = await reconcileSnapshotPix(
-          "getnet",
-          candidate,
-          settings,
-        );
-        if (paidAt) confirmed += 1;
-      } catch {
-        // Uma consulta ambígua não altera o pedido. O callback ou a próxima sincronização tenta de novo.
+    const queue = [...rows];
+    const worker = async () => {
+      while (queue.length) {
+        const row = queue.shift();
+        if (!row) return;
+        try {
+          const candidate = {
+            ...(row as Record<string, unknown>),
+            store_id: storeId,
+            total: Number(row.total),
+          } as Parameters<typeof reconcileSnapshotPix>[1];
+          const paidAt = await reconcileSnapshotPix("getnet", candidate, settings);
+          if (paidAt) confirmed += 1;
+        } catch {
+          // Uma consulta ambígua não altera o pedido. O callback ou a próxima sincronização tenta de novo.
+        }
       }
-    }
+    };
+    await Promise.all(Array.from({ length: Math.min(6, rows.length) }, () => worker()));
     return { checked: rows.length, confirmed };
   });
 
