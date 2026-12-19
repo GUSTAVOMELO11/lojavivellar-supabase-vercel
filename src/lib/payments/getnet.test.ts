@@ -67,6 +67,16 @@ function info(patch: Record<string, unknown> = {}, paid = true) {
     ],
   };
 }
+function pendingRecord(patch = {}, source = {}) {
+  return {
+    rel: "PIX",
+    idempotency_key: order,
+    items: [
+      { type: "request", content: { ...sent, ...source } },
+      { type: "response", content: { ...issued, order_id: order, seller_id: seller, ...patch } },
+    ],
+  };
+}
 const token = () =>
   Response.json({ access_token: "test-access", token_type: "Bearer", expires_in: 3600 });
 let fetcher = vi.fn();
@@ -162,6 +172,83 @@ describe("Getnet SEP Pix", () => {
   ])("mantém a trava após resposta ambígua %j", async (patch) => {
     fetcher.mockResolvedValueOnce(Response.json({ ...issued, ...patch }, { status: 201 }));
     expect(await getnet.createPix(config, input)).toMatchObject({ ok: false, uncertain: true });
+  });
+  it.each([{ idempotency_key: store }, { additional_data: {} }, { status: null }])(
+    "recupera o mesmo Pix por GET, sem repetir a criação %j",
+    async (patch) => {
+      fetcher
+        .mockResolvedValueOnce(Response.json({ ...issued, ...patch }, { status: 201 }))
+        .mockResolvedValueOnce(Response.json(pendingRecord()));
+      const result = await getnet.createPix(config, input);
+      expect(result).toMatchObject({
+        ok: true,
+        transaction_id: payment,
+        amount_cents: 1234,
+        copy_paste: issued.additional_data.qr_code,
+        provider_status: "pending",
+      });
+      expect(fetcher.mock.calls.slice(1).map(([, init]) => init.method)).toEqual(["POST", "GET"]);
+      expect(fetcher.mock.calls[2]?.[0]).toBe(
+        api + "/dpm/hub-payment-info/v1/payments/info/" + payment + "/" + order,
+      );
+    },
+  );
+  it.each([
+    { seller_id: store },
+    { order_id: store },
+    { payment_id: store },
+    { idempotency_key: store },
+    { status: "APPROVED" },
+    { amount: 999 },
+    { additional_data: { qr_code: issued.additional_data.qr_code + "other" } },
+  ])("não exibe um Pix divergente na consulta de recuperação %j", async (patch) => {
+    fetcher
+      .mockResolvedValueOnce(Response.json({ ...issued, idempotency_key: store }, { status: 201 }))
+      .mockResolvedValueOnce(Response.json(pendingRecord(patch)));
+    expect(await getnet.createPix(config, input)).toMatchObject({ ok: false, uncertain: true });
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+  it.each([
+    pendingRecord({}, { amount: 10 }),
+    pendingRecord({}, { currency: "USD" }),
+    pendingRecord({}, { order_id: store }),
+    pendingRecord({}, { idempotency_key: store }),
+    { ...pendingRecord(), idempotency_key: store },
+    { ...pendingRecord(), items: [...pendingRecord().items, { type: "PIX_CONFIRM" }] },
+  ])("não reapresenta confirmação ou solicitação incompatível", async (result) => {
+    fetcher
+      .mockResolvedValueOnce(Response.json({ ...issued, additional_data: {} }, { status: 201 }))
+      .mockResolvedValueOnce(Response.json(result));
+    expect(await getnet.createPix(config, input)).toMatchObject({ ok: false, uncertain: true });
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+  it("mantém a trava e identifica a etapa sem vazar o retorno ou as credenciais", async () => {
+    fetcher.mockResolvedValueOnce(new Response("conteudo-privado", { status: 502 }));
+    const result = await getnet.createPix(config, input);
+    expect(result).toMatchObject({
+      ok: false,
+      uncertain: true,
+      error: expect.stringContaining("GN-HTTP-502"),
+    });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(result)).not.toMatch(/privado|test-secret|test-access/);
+  });
+  it("preserva o código do Pix quando apenas a imagem local falha", async () => {
+    vi.doMock("qrcode", () => ({ toDataURL: vi.fn().mockRejectedValue(new Error("private")) }));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      fetcher.mockResolvedValueOnce(Response.json(issued, { status: 201 }));
+      expect(await getnet.createPix(config, input)).toMatchObject({
+        ok: true,
+        transaction_id: payment,
+        copy_paste: issued.additional_data.qr_code,
+        qr_code: null,
+      });
+      expect(warn).toHaveBeenCalledWith("[getnet] GN-IMAGEM");
+    } finally {
+      warn.mockRestore();
+      vi.doUnmock("qrcode");
+    }
   });
   it("confirma pelo registro PIX_CONFIRM autenticado e guarda o E2E", async () => {
     fetcher.mockResolvedValueOnce(Response.json(info()));

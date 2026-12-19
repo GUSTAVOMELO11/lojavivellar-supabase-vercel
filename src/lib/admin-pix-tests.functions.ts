@@ -240,7 +240,9 @@ export const createAdminPixTest = createServerFn({ method: "POST" })
         status = charge.uncertain || !safeRejection ? "uncertain" : "refused";
         const fallback = pixTestDiagnostic(lastStatus, { message: charge.error }, sensitive);
         result = {
-          diagnostic: diagnostic ?? fallback,
+          // A successful Getnet HTTP response can still fail local Pix validation.
+          diagnostic:
+            data.provider === "getnet" && charge.uncertain ? fallback : (diagnostic ?? fallback),
           error:
             status === "uncertain"
               ? "A geração precisa ser confirmada no gateway antes de uma nova tentativa."

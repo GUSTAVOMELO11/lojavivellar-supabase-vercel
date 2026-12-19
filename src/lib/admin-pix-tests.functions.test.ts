@@ -366,6 +366,33 @@ describe("Authenticated administrative Pix tests", () => {
     expect((await create({ data: { ...data, id: nextId }, context })).status).toBe("generated");
     expect(state.create).toHaveBeenCalledTimes(2);
   });
+  it("reports the Getnet validation code instead of a misleading HTTP success message", async () => {
+    state.load.mockResolvedValueOnce({
+      store_id: storeId,
+      provider: "getnet",
+      environment: "production",
+      configuration_version: 1,
+      enabled: true,
+      public_data: {},
+      pix_config: {},
+      secret_data: {
+        client_id: "fixture-id",
+        client_secret: "fixture-secret",
+        seller_id: otherStore,
+      },
+    });
+    state.create.mockImplementationOnce(async (config: GatewayConfig) => {
+      config.observe?.({ stage: "request" });
+      config.observe?.({ stage: "response", http_status: 201, body: { description: "QR criado" } });
+      return { ok: false, uncertain: true, error: "Aguarde a confirmação. (GN-LOJA)" };
+    });
+    const result = await create({ data: { ...data, provider: "getnet" }, context });
+    expect(result.status).toBe("uncertain");
+    expect(result.result.diagnostic).toMatchObject({
+      http_status: 201,
+      message: expect.stringContaining("GN-LOJA"),
+    });
+  });
   it("keeps the creating lock when persistence fails after generation", async () => {
     state.failUpdate = true;
     expect((await create({ data, context })).status).toBe("creating");

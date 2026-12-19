@@ -18,18 +18,26 @@ const access = z.object({
   token_type: z.string().regex(/^bearer$/i),
   expires_in: z.number().int().positive(),
 });
-const created = z.object({
+const pendingStatus = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .pipe(z.enum(["WAITING", "PENDING"]));
+const pending = z.object({
   payment_id: uuid,
-  status: z.enum(["WAITING", "PENDING"]),
+  status: pendingStatus.nullish(),
   seller_id: uuid.optional(),
   order_id: uuid.optional(),
   idempotency_key: uuid.optional(),
   amount: z.number().int().positive().optional(),
   currency: z.literal("BRL").optional(),
+});
+const created = pending.extend({
+  status: pendingStatus,
   additional_data: z.object({
     qr_code: z.string().trim().startsWith("000201").min(20).max(2200),
     expiration_date_qrcode: z.string().optional(),
-    creation_date_qrcode: z.string().optional(),
+    creation_date_qrcode: z.string().nullish(),
   }),
 });
 const entries = z.array(
@@ -101,6 +109,32 @@ async function authenticate(config: GatewayConfig, force = false) {
   } catch {
     return null;
   }
+}
+
+type Auth = NonNullable<Awaited<ReturnType<typeof authenticate>>>;
+
+async function lookup(auth: Auth, paymentId: string, orderId: string) {
+  const res = await fetch(
+    auth.base + "/dpm/hub-payment-info/v1/payments/info/" + paymentId + "/" + orderId,
+    {
+      method: "GET",
+      headers: auth.headers,
+      redirect: "manual",
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  if (res.status === 401) auth.invalidate();
+  return res;
+}
+
+// Only literal support codes and the HTTP status are exposed, never the response body.
+function uncertain(code: string) {
+  return {
+    ok: false as const,
+    uncertain: true,
+    error: `Aguarde a confirmação da Getnet antes de tentar gerar outro Pix. (GN-${code})`,
+  };
 }
 
 function parseRecord(
@@ -186,6 +220,7 @@ export const getnet: PaymentProvider = {
     if (!auth) return { ok: false, error: unavailable };
     const id = order.data;
     const start = Date.now();
+    let stage = "REDE";
     try {
       const res = await gatewayRequest(
         config,
@@ -211,20 +246,65 @@ export const getnet: PaymentProvider = {
         },
       );
       if (res.status === 401) auth.invalidate();
-      if ([400, 401, 403, 422].includes(res.status))
-        return {
-          ok: false,
-          error: "A Getnet recusou a solicitação de Pix. Verifique a configuração.",
-        };
-      if (!res.ok) throw new Error();
-      const tx = created.parse(await res.json());
-      if (
-        (tx.idempotency_key && tx.idempotency_key !== id) ||
-        (tx.seller_id && tx.seller_id !== auth.seller_id) ||
-        (tx.amount && tx.amount !== amount) ||
-        (tx.order_id && tx.order_id !== id)
-      )
-        throw new Error();
+      stage = "HTTP-" + res.status;
+      if (!res.ok) {
+        if ([400, 401, 403, 422].includes(res.status))
+          return {
+            ok: false,
+            error: `A Getnet recusou a solicitação de Pix. Verifique a configuração. (GN-${stage})`,
+          };
+        return uncertain(stage);
+      }
+      stage = "JSON-" + res.status;
+      const body: unknown = await res.json();
+      const ref = pending.safeParse(body);
+      if (!ref.success) {
+        const field = ref.error.issues[0]?.path[0];
+        if (field === "status") return uncertain("STATUS");
+        if (field === "payment_id") return uncertain("ID");
+        if (field === "seller_id") return uncertain("LOJA");
+        if (field === "order_id") return uncertain("PEDIDO");
+        if (field === "idempotency_key") return uncertain("CHAVE-FORMATO");
+        if (field === "amount" || field === "currency") return uncertain("VALOR");
+        return uncertain("FORMATO");
+      }
+      const { payment_id, seller_id, order_id, idempotency_key } = ref.data;
+      if (seller_id && seller_id !== auth.seller_id) return uncertain("LOJA");
+      if (ref.data.amount && ref.data.amount !== amount) return uncertain("VALOR");
+      if (order_id && order_id !== id) return uncertain("PEDIDO");
+
+      const direct = created.safeParse(body);
+      let tx: z.infer<typeof created>;
+      if (direct.success && (!idempotency_key || idempotency_key === id)) {
+        tx = direct.data;
+      } else {
+        // Never replay a POST. Query using our original key, not an unexpected echo.
+        stage = !ref.data.status
+          ? "STATUS"
+          : idempotency_key && idempotency_key !== id
+            ? "CHAVE"
+            : "QR";
+        const response = await lookup(auth, payment_id, id);
+        if (response.status !== 200) return uncertain(stage + "-" + response.status);
+        const info = record.parse(await response.json());
+        if (info.idempotency_key !== id || info.items.length !== 2)
+          return uncertain(stage + "-REGISTRO");
+        const source = request.parse(info.items.find((item) => item.type === "request")?.content);
+        tx = created.parse(info.items.find((item) => item.type === "response")?.content);
+        if (
+          source.order_id !== id ||
+          source.idempotency_key !== id ||
+          source.amount !== amount ||
+          tx.payment_id !== payment_id ||
+          tx.order_id !== id ||
+          tx.seller_id !== auth.seller_id ||
+          tx.idempotency_key !== id ||
+          (tx.amount !== undefined && tx.amount !== amount) ||
+          (direct.success && tx.additional_data.qr_code !== direct.data.additional_data.qr_code)
+        )
+          return uncertain(stage + "-DADOS");
+      }
+      stage = "VALIDADE";
       const data = tx.additional_data;
       let deadline = start + PIX_VALIDITY_SECONDS * 1000;
       if (data.expiration_date_qrcode) {
@@ -237,12 +317,19 @@ export const getnet: PaymentProvider = {
           );
       }
       if (!Number.isFinite(deadline) || deadline <= Date.now()) throw new Error();
-      const QR = await import("qrcode");
-      const qr = await QR.toDataURL(data.qr_code, {
-        width: 320,
-        margin: 4,
-        errorCorrectionLevel: "M",
-      });
+      // The checkout renders PixQr locally from the verified copy-and-paste payload.
+      let qr: string | null = null;
+      try {
+        const QR = await import("qrcode");
+        qr = await QR.toDataURL(data.qr_code, {
+          width: 320,
+          margin: 4,
+          errorCorrectionLevel: "M",
+        });
+      } catch {
+        console.warn("[getnet] GN-IMAGEM");
+      }
+      if (deadline <= Date.now()) return uncertain(stage);
       return {
         ok: true,
         transaction_id: tx.payment_id,
@@ -254,11 +341,7 @@ export const getnet: PaymentProvider = {
         expires_in: Math.max(0, Math.floor((deadline - Date.now()) / 1000)),
       };
     } catch {
-      return {
-        ok: false,
-        uncertain: true,
-        error: "Aguarde a confirmação da Getnet antes de tentar gerar outro Pix.",
-      };
+      return uncertain(stage);
     }
   },
   async getStatus(config, paymentId, context) {
@@ -268,17 +351,7 @@ export const getnet: PaymentProvider = {
     const auth = await authenticate(config);
     if (!auth) throw new Error(unavailable);
     try {
-      const res = await fetch(
-        auth.base + "/dpm/hub-payment-info/v1/payments/info/" + paymentId + "/" + orderId,
-        {
-          method: "GET",
-          headers: auth.headers,
-          redirect: "manual",
-          cache: "no-store",
-          signal: AbortSignal.timeout(10000),
-        },
-      );
-      if (res.status === 401) auth.invalidate();
+      const res = await lookup(auth, paymentId, orderId);
       if (res.status !== 200) throw new Error();
       return parseRecord(await res.json(), paymentId, orderId, auth.seller_id);
     } catch {
