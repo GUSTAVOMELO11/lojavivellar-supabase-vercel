@@ -17,6 +17,8 @@ import { resolvePaymentMethods } from "@/lib/payment-methods";
 import { orderPaymentMethod } from "@/lib/order-payment";
 import { adminOrderFilters, scopeOrderQuery } from "@/lib/admin-order-filters";
 import { originalOrderProvider } from "@/lib/payments/gateway-settings";
+import { loadStorePayment } from "@/lib/payments/resolve.server";
+import { reconcileSnapshotPix } from "@/lib/payments/pix-snapshot-confirm.server";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -1125,6 +1127,51 @@ export const listAdminOrders = createServerFn({ method: "GET" })
       customer_email: String((o.customer ?? {}).email ?? ""),
       product_title: orderProductLines(o).map(i => `${i.quantity}× ${i.title}`).join(" + "),
     }));
+  });
+
+/** Reconsulta pagamentos Getnet pendentes e só marca como pagos após a confirmação autenticada. */
+export const syncGetnetPayments = createServerFn({ method: "POST" })
+  .middleware([requireAdminAuth])
+  .inputValidator((input: unknown) => storeScopeInput.parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context as never);
+    const storeId = requireStoreId(data.store_id);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const since = new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString();
+    const { data: rows, error } = await supabaseAdmin
+      .from("orders")
+      .select("id,store_id,status,payment_provider,payment_method,total,transaction_id,payment,paid_at,total_amount_cents")
+      .eq("store_id", storeId)
+      .eq("status", "aguardando_pagamento")
+      .eq("payment_provider", "getnet")
+      .eq("payment_method", "pix")
+      .not("transaction_id", "is", null)
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .limit(40);
+    if (error) throw new Error("Não foi possível consultar os pagamentos Getnet.");
+    if (!rows?.length) return { checked: 0, confirmed: 0 };
+    const settings = await loadStorePayment(storeId, "getnet");
+    if (!settings) return { checked: 0, confirmed: 0 };
+    let confirmed = 0;
+    for (const row of rows) {
+      try {
+        const candidate = {
+          ...(row as Record<string, unknown>),
+          store_id: storeId,
+          total: Number(row.total),
+        } as Parameters<typeof reconcileSnapshotPix>[1];
+        const paidAt = await reconcileSnapshotPix(
+          "getnet",
+          candidate,
+          settings,
+        );
+        if (paidAt) confirmed += 1;
+      } catch {
+        // Uma consulta ambígua não altera o pedido. O callback ou a próxima sincronização tenta de novo.
+      }
+    }
+    return { checked: rows.length, confirmed };
   });
 
 /** Importação de avaliações: baixa imagens de URLs externas para o armazenamento próprio. */

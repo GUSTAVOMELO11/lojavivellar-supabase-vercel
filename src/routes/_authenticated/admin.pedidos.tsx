@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, CreditCard, Package, QrCode, Loader2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
-import { getAdminStore, listAdminOrders } from "@/lib/admin.functions";
+import { getAdminStore, listAdminOrders, syncGetnetPayments } from "@/lib/admin.functions";
 import { PAYMENT_PROVIDERS } from "@/lib/payments/catalog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -36,18 +36,31 @@ function OrdersPage() {
   const navigate = Route.useNavigate();
   const storeId = search.store_id;
   const status = search.status ?? '', from = search.from ?? '', to = search.to ?? '';
-  const list = useServerFn(listAdminOrders), store = useServerFn(getAdminStore);
+  const list = useServerFn(listAdminOrders), store = useServerFn(getAdminStore), sync = useServerFn(syncGetnetPayments);
   const [selected, setSelected] = useState<Order | null>(null);
   const [method, setMethod] = useState('');
+  const getnetSync = useQuery({ queryKey: ['admin-getnet-sync', storeId], enabled: Boolean(storeId), staleTime: 60_000, retry: false, queryFn: () => { if (!storeId) throw new Error('Selecione uma loja.'); return sync({ data: { store_id: storeId } }); } });
   const { data: info } = useQuery({ queryKey: ['order-store', storeId], enabled: Boolean(storeId), queryFn: () => { if (!storeId) throw new Error('Selecione uma loja.'); return store({ data: { id: storeId } }); } });
   const { data = [], isFetching, error, refetch } = useQuery({ queryKey: ['admin-orders', storeId, status, from, to], enabled: Boolean(storeId), queryFn: () => { if (!storeId) throw new Error('Selecione uma loja.'); return list({ data: { store_id: storeId, status, from, to } }); } });
+  useEffect(() => { if (getnetSync.isSuccess) void refetch(); }, [getnetSync.isSuccess, refetch]);
+  const [syncing, setSyncing] = useState(false);
+  const refreshPayments = async () => {
+    if (!storeId || syncing) return;
+    setSyncing(true);
+    try {
+      await sync({ data: { store_id: storeId } });
+      await refetch();
+    } finally {
+      setSyncing(false);
+    }
+  };
   const rows = useMemo(() => data.filter(o => !method || o.payment_method === method), [data, method]);
   const paid = rows.filter(o => PAID.has(o.status));
   const setFilter = (key: 'status' | 'from' | 'to', value: string) => void navigate({ search: prev => ({ ...prev, [key]: value || undefined }) });
   if (!storeId) return <main className="mx-auto max-w-6xl px-5 py-8"><h1 className="text-2xl font-bold">Pedidos</h1><p className="my-4 text-muted-foreground">Selecione uma loja para consultar seus pedidos.</p><Button asChild><Link to="/admin">Selecionar loja</Link></Button></main>;
   return <main className="mx-auto max-w-6xl space-y-5 px-3 py-5 sm:px-6">
     <Link to="/admin/loja/$storeId" params={{ storeId }} className="inline-flex items-center gap-1 text-xs font-bold text-primary"><ChevronLeft size={16} />Voltar ao painel da loja</Link>
-    <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-bold">Pedidos</h1><p className="mt-1 text-sm text-muted-foreground">{info?.store.name ?? 'Loja selecionada'}</p></div><Button variant="outline" size="sm" onClick={() => void refetch()} disabled={isFetching}>Atualizar</Button></header>
+    <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-bold">Pedidos</h1><p className="mt-1 text-sm text-muted-foreground">{info?.store.name ?? 'Loja selecionada'}</p></div><div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => void refreshPayments()} disabled={syncing || isFetching}>{syncing ? 'Consultando Getnet…' : 'Sincronizar Getnet'}</Button><Button variant="outline" size="sm" onClick={() => void refetch()} disabled={isFetching || syncing}>Atualizar</Button></div></header>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[['Pedidos', rows.length], ['Pagos', paid.length], ['Pendentes', rows.filter(o => o.status === 'aguardando_pagamento').length], ['Vendido (pagos)', brl(paid.reduce((s,o) => s+o.total,0))]].map(([label,value]) => <div key={label} className="rounded-lg border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-2 text-xl font-bold tnum">{value}</p></div>)}</div>
     <div className="grid gap-3 border-y border-border py-4 sm:grid-cols-4">
       <label className="text-xs text-muted-foreground">Status<select aria-label="Status" value={status} onChange={e => setFilter('status',e.target.value)} className="mt-2 w-full rounded-lg border border-input bg-card p-2 text-foreground"><option value="">Todos</option>{Object.entries(STATUS).map(([k,v]) => <option key={k} value={k}>{v}</option>)}</select></label>
