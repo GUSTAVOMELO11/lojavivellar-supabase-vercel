@@ -105,7 +105,7 @@ export const renewExpiredPixOrder = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: o } = await supabaseAdmin
       .from("orders")
-      .select("status, store_id, product_snapshot, variant, quantity, shipping_label, shipping_price, customer, address, payment, pix_expiration_date")
+      .select("id, status, store_id, product_snapshot, variant, quantity, shipping_label, shipping_price, customer, address, payment, pix_expiration_date, payment_provider, payment_method, transaction_id, total, total_amount_cents, paid_at")
       .eq("access_token", data.token)
       .maybeSingle();
     if (!o) return { ok: false as const, error: "Pedido não encontrado." };
@@ -113,6 +113,23 @@ export const renewExpiredPixOrder = createServerFn({ method: "POST" })
     const exp = (o.pix_expiration_date as string | null) ?? pay.expiration_date ?? null;
     const expired = o.status === "aguardando_pagamento" && !!exp && new Date(exp).getTime() <= Date.now();
     if (!expired) return { ok: false as const, error: "Este pedido não está expirado." };
+    if (o.payment_provider === "fluxpay") {
+      try {
+        const { loadOrderPayment } = await import("./payments/resolve.server");
+        const { readSnapshotPix, reconcileSnapshotPix } = await import("./payments/pix-snapshot-confirm.server");
+        const settings = o.store_id && await loadOrderPayment(o.store_id, o);
+        if (!settings || !o.store_id || !o.transaction_id) throw new Error();
+        const original = { ...o, store_id: o.store_id, total: Number(o.total) };
+        const result = await readSnapshotPix("fluxpay", original, settings);
+        if (result?.paid) {
+          await reconcileSnapshotPix("fluxpay", original, settings);
+          return { ok: false as const, error: "O pagamento deste pedido já foi confirmado pelo FluxPay." };
+        }
+        if (result?.status !== "expired") throw new Error();
+      } catch {
+        return { ok: false as const, error: "Ainda não foi possível confirmar no FluxPay que o Pix expirou." };
+      }
+    }
 
     const slug = ((o.product_snapshot ?? {}) as { slug?: string }).slug;
     if (!slug) return { ok: false as const, error: "Produto indisponível." };

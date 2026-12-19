@@ -56,8 +56,8 @@ describe("Administrative Pix uses the same configured adapters", () => {
         provider,
         environment: "production",
         secrets: {
-          public_key: "fixture-public",
-          secret_key: "fixture-secret",
+          public_key: provider === "fluxpay" ? "pk_live_" + "a".repeat(32) : "fixture-public",
+          secret_key: provider === "fluxpay" ? "sk_live_" + "b".repeat(64) : "fixture-secret",
           api_key: "sk_live_fixture",
           access_token: "fixture-access",
           app_id: "fixture-app-id",

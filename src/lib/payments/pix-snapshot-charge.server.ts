@@ -1,8 +1,10 @@
 import type { PixChargeResult } from "./providers.server";
 
+type SnapshotProvider = "ironpay" | "getnet" | "fluxpay";
+
 /** Durable, store-scoped claim: no timeout unlock for ambiguous POSTs. */
 export async function claimSnapshotCharge(
-  provider: "ironpay" | "getnet",
+  provider: SnapshotProvider,
   db: any,
   order: { id: string; store_id: string; payment: unknown },
   config: { environment: string; configuration_version: number },
@@ -29,13 +31,13 @@ export async function claimSnapshotCharge(
     .eq("status", "aguardando_pagamento")
     .is("transaction_id", null)
     .or(
-      "provider_status.is.null,and(provider_status.neq.creating,provider_status.neq.ironpay_uncertain,provider_status.neq.getnet_uncertain)",
+      "provider_status.is.null,and(provider_status.neq.creating,provider_status.neq.ironpay_uncertain,provider_status.neq.getnet_uncertain,provider_status.neq.fluxpay_uncertain)",
     )
     .select("id");
   return !error && data?.length === 1;
 }
 export async function holdSnapshotCharge(
-  provider: "ironpay" | "getnet",
+  provider: SnapshotProvider,
   db: any,
   order: { id: string; store_id: string },
 ): Promise<void> {
@@ -48,7 +50,7 @@ export async function holdSnapshotCharge(
     .eq("provider_status", "creating");
 }
 export async function saveSnapshotCharge(
-  provider: "ironpay" | "getnet",
+  provider: SnapshotProvider,
   db: any,
   order: { id: string; store_id: string; payment: unknown },
   charge: Extract<PixChargeResult, { ok: true }>,

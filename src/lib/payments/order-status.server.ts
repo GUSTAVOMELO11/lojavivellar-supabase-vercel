@@ -13,8 +13,8 @@ export async function checkOrderPaymentStatus(orderNumber: string): Promise<{ fo
   const { loadOrderPayment, toGatewayConfig } = await import("./resolve.server");
   const settings = await loadOrderPayment(row.store_id as string, row);
   if (!settings || settings.provider === "none") return current;
-  if (row.payment_provider === "ironpay" || settings.provider === "ironpay" || row.payment_provider === "getnet" || settings.provider === "getnet") {
-    if (settings.provider !== "getnet" && settings.provider !== "ironpay") return current;
+  if (row.payment_provider === "ironpay" || settings.provider === "ironpay" || row.payment_provider === "getnet" || settings.provider === "getnet" || row.payment_provider === "fluxpay" || settings.provider === "fluxpay") {
+    if (settings.provider !== "getnet" && settings.provider !== "ironpay" && settings.provider !== "fluxpay") return current;
     const { reconcileSnapshotPix } = await import("./pix-snapshot-confirm.server");
     try {
       const paidAt = await reconcileSnapshotPix(settings.provider, { ...row, store_id: row.store_id, total: Number(row.total) }, settings);

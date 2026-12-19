@@ -3,7 +3,7 @@
  * Descreve apenas quais campos cada provedor precisa; nunca contém credenciais.
  */
 
-export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi" | "ironpay" | "getnet";
+export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi" | "ironpay" | "getnet" | "fluxpay";
 export type PaymentEnvironment = "sandbox" | "production";
 
 export type ProviderField = {
@@ -25,6 +25,14 @@ export type ProviderSpec = {
 };
 
 export const PAYMENT_PROVIDERS: ProviderSpec[] = [
+  {
+    id: "fluxpay", name: "FluxPay", supportsPix: true, singleEnvironment: true,
+    docs: "FluxPay → Credenciais API → chaves do checkout",
+    fields: [
+      { key: "public_key", label: "Chave pública do FluxPay", secret: true, required: true, hint: "Começa com pk_live_" },
+      { key: "secret_key", label: "Chave secreta do FluxPay", secret: true, required: true, hint: "Começa com sk_live_" },
+    ],
+  },
   { id: "none", name: "Nenhum", supportsPix: false, fields: [] },
   {
     id: "woovi", name: "Woovi", supportsPix: true,

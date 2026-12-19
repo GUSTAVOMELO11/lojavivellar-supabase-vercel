@@ -322,7 +322,7 @@ export const refreshAdminPixTest = createServerFn({ method: "POST" })
     let current: import("@/lib/payments/providers.server").StatusResult;
     try {
       current = await gateway.getStatus(toGatewayConfig(config), row.transaction_id, {
-        external_id: row.provider === "getnet" ? row.id : lunarpayReference(row.store_id, row.id),
+        external_id: row.provider === "fluxpay" ? `test-${row.id}` : row.provider === "getnet" ? row.id : lunarpayReference(row.store_id, row.id),
       });
     } catch {
       throw new Error("Não foi possível consultar o gateway. O resultado do teste foi preservado.");
@@ -331,7 +331,7 @@ export const refreshAdminPixTest = createServerFn({ method: "POST" })
     if (
       (current.transaction_id && current.transaction_id !== row.transaction_id) ||
       (current.amount_cents != null && current.amount_cents !== row.amount_cents) ||
-      (metadata["order_id"] && metadata["order_id"] !== row.id) ||
+      (metadata["order_id"] && metadata["order_id"] !== (row.provider === "fluxpay" ? `test-${row.id}` : row.id)) ||
       (metadata["store_id"] && metadata["store_id"] !== row.store_id) ||
       (row.provider === "woovi" && metadata["correlation_id"] !== `woovi:${row.store_id}:${row.id}`)
     ) {

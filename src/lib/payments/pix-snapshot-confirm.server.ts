@@ -13,13 +13,14 @@ type Order = {
   paid_at: string | null;
 };
 
-/** Polling and postbacks share the same authenticated read and atomic transition. */
-export async function reconcileSnapshotPix(
-  provider: "ironpay" | "getnet",
+type SnapshotProvider = "ironpay" | "getnet" | "fluxpay";
+
+/** Read the upstream status only after validating the original order snapshot. */
+export async function readSnapshotPix(
+  provider: SnapshotProvider,
   order: Order,
   settings: StorePaymentRow,
-  expectedE2e?: string,
-): Promise<string | null> {
+) {
   const saved = (order.payment ?? {}) as Record<string, unknown>;
   const cents = Math.round(order.total * 100);
   if (
@@ -50,23 +51,34 @@ export async function reconcileSnapshotPix(
   const { toGatewayConfig } = await import("./resolve.server");
   const gateway = getProvider(provider);
   const result =
-    provider === "getnet"
+    provider === "getnet" || provider === "fluxpay"
       ? await gateway?.getStatus(toGatewayConfig(settings), order.transaction_id, {
           external_id: order.id,
         })
       : await gateway?.getStatus(toGatewayConfig(settings), order.transaction_id);
   if (
-    !result?.paid ||
-    result.status !== "paid" ||
+    !result ||
     result.transaction_id !== order.transaction_id ||
     result.payment_method !== "pix" ||
     result.amount_cents !== cents ||
-    (provider === "getnet" &&
-      (result.metadata?.["order_id"] !== order.id ||
-        !result.e2e ||
-        (expectedE2e && result.e2e !== expectedE2e)))
+    ((provider === "getnet" || provider === "fluxpay") && result.metadata?.["order_id"] !== order.id)
   )
     return null;
+  return result;
+}
+
+/** Polling and postbacks share the same authenticated read and atomic transition. */
+export async function reconcileSnapshotPix(
+  provider: SnapshotProvider,
+  order: Order,
+  settings: StorePaymentRow,
+  expectedE2e?: string,
+): Promise<string | null> {
+  const result = await readSnapshotPix(provider, order, settings);
+  if (!order.transaction_id || !result?.paid || result.status !== "paid" ||
+      (provider === "getnet" && (!result.e2e || (expectedE2e && result.e2e !== expectedE2e)))) return null;
+  const saved = (order.payment ?? {}) as Record<string, unknown>;
+  const cents = Math.round(order.total * 100);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const paidAt = order.paid_at ?? result.paid_at ?? new Date().toISOString();
   const { data, error } = await supabaseAdmin
