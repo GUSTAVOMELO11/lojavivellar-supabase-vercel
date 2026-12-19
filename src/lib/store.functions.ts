@@ -812,6 +812,16 @@ export const createPixCharge = createServerFn({ method: "POST" })
       // VenusPay has no idempotency key or lookup by reference: never auto-retry an ambiguous POST.
       else if (row.provider === "venuspay") await supabaseAdmin.from("orders").update({ provider_status: "venuspay_uncertain", payment_provider: "venuspay" } as never).eq("id", order.id).eq("provider_status", "creating");
       else if (row.provider === "laranjinha") await (await import("./payments/laranjinha-charge.server")).holdLaranjinhaCharge(supabaseAdmin, order.id);
+      else if (row.provider === "getnet" && charge.getnet_hold) {
+        // Preserve the authenticated payment reference for reconciliation. Never
+        // display an unverified code or permit another POST for this order.
+        const { saveSnapshotCharge } = await import("./payments/pix-snapshot-charge.server");
+        await saveSnapshotCharge("getnet", supabaseAdmin, { ...order, store_id: order.store_id }, {
+          ok: true, transaction_id: charge.getnet_hold.transaction_id,
+          provider_status: "getnet_uncertain", getnet_timing: charge.getnet_hold.timing,
+          qr_code: null, copy_paste: null, expires_in: 0, expiration_date: null,
+        }, amountCents, row);
+      }
       else if (row.provider === "ironpay" || row.provider === "getnet") await (await import("./payments/pix-snapshot-charge.server")).holdSnapshotCharge(row.provider, supabaseAdmin, { id: order.id, store_id: order.store_id });
       else if (row.provider === "woovi") await (await import("./payments/woovi-charge.server")).holdWooviCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });
       else if (row.provider === "lunarpay") await (await import("./payments/lunarpay-charge.server")).holdLunarpayCharge(supabaseAdmin, { id: order.id, store_id: order.store_id });

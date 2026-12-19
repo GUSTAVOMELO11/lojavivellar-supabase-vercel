@@ -359,7 +359,82 @@ describe("validade do Pix Getnet", () => {
         ok: false,
         uncertain: true,
       });
-      expect(fetcher).toHaveBeenCalledTimes(2);
+      expect(fetcher.mock.calls.slice(1).map(([, init]) => init.method)).toEqual(["POST", "GET"]);
     },
   );
+  const stale = {
+    ...issued.additional_data,
+    creation_date_qrcode: "2026-12-18T23:05:18Z",
+    expiration_date_qrcode: "2026-12-18T23:08:18Z",
+  };
+  async function fromRegistry(registered_at: string | null, patch = {}, amount = 13965) {
+    fetcher.mockReset().mockResolvedValueOnce(token());
+    expect(await getnet.testConnection(config)).toEqual({ ok: true });
+    const record = pendingRecord({ additional_data: stale, ...patch }, { amount });
+    fetcher
+      .mockResolvedValueOnce(Response.json({ ...issued, additional_data: stale }, { status: 200 }))
+      .mockImplementationOnce(async () => {
+        vi.advanceTimersByTime(2200);
+        return Response.json({ ...record, registered_at });
+      });
+    return getnet.createPix(config, { ...input, amount: 139.65, amountCents: 13965 });
+  }
+  it("confirma o prazo de um Pix de R$ 139,65 pelo registro independente sem reiniciar o relógio", async () => {
+    const result = await fromRegistry(new Date(start + 1000).toISOString());
+    expect(result).toMatchObject({
+      ok: true,
+      amount_cents: 13965,
+      transaction_id: payment,
+      copy_paste: stale.qr_code,
+      expires_in: 177,
+      expiration_date: new Date(start + 180000).toISOString(),
+      getnet_timing: {
+        http: 200,
+        lookup: 200,
+        issued_s: -10800,
+        expires_s: -10620,
+        registered_s: 1,
+      },
+    });
+    expect(fetcher.mock.calls.slice(1).map(([, init]) => init.method)).toEqual(["POST", "GET"]);
+  });
+  it("usa a data corrigida pelo registro para o mesmo código", async () => {
+    const result = await fromRegistry(new Date(start).toISOString(), {
+      additional_data: {
+        ...stale,
+        creation_date_qrcode: new Date(start).toISOString(),
+        expiration_date_qrcode: new Date(start + 120000).toISOString(),
+      },
+    });
+    expect(result).toMatchObject({ ok: true, expires_in: 117 });
+  });
+  it.each([null, "2026-12-18T23:05:18Z", "2026-12-19T02:50:18Z"])(
+    "preserva somente a referência sem registro recente %s",
+    async (stamp) => {
+      const result = await fromRegistry(stamp);
+      expect(result).toMatchObject({
+        ok: false,
+        uncertain: true,
+        getnet_hold: { transaction_id: payment, timing: { http: 200, lookup: 200 } },
+      });
+      expect(JSON.stringify(result)).not.toContain(stale.qr_code);
+    },
+  );
+  it.each([
+    { seller_id: store },
+    { payment_id: store },
+    { order_id: store },
+    { idempotency_key: store },
+    { additional_data: { ...stale, qr_code: stale.qr_code + "other" } },
+  ])("bloqueia consulta de identidade divergente %j", async (patch) => {
+    const result = await fromRegistry(new Date(start).toISOString(), patch);
+    expect(result).toMatchObject({ ok: false, uncertain: true });
+    expect(result).not.toHaveProperty("getnet_hold");
+  });
+  it("não aceita valor divergente mesmo com registro recente", async () => {
+    expect(await fromRegistry(new Date(start).toISOString(), {}, 100)).toMatchObject({
+      ok: false,
+      uncertain: true,
+    });
+  });
 });

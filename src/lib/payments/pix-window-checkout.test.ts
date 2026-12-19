@@ -167,3 +167,23 @@ describe("shared Pix deadline in every registered checkout provider", () => {
     expect(await invoke()).toMatchObject({ ok: true, expires_in: 1200, expires_at: "2026-11-21T12:20:00.000Z" });
   });
 });
+
+it("guarda a referência Getnet sem expor o QR bloqueado nem criar um segundo Pix", async () => {
+  mocks.provider = "getnet";
+  const id = "f47ac10b-58cc-4372-a567-0e02b2c3d479";
+  const timing = { http: 200, lookup: 404, issued_s: -10800, expires_s: -9000, registered_s: null };
+  mocks.create.mockResolvedValue({
+    ok: false, error: "GN-VALIDADE-404", uncertain: true, getnet_hold: { transaction_id: id, timing },
+  });
+  const result = await invoke();
+  expect(result).toMatchObject({ ok: false, retry_blocked: true });
+  expect(result).not.toHaveProperty("getnet_hold");
+  expect(mocks.order).toMatchObject({
+    provider_status: "getnet_uncertain", status: "aguardando_pagamento", transaction_id: id,
+    payment: { getnet_timing: timing, custom: "preserve", qr_code: null, copy_paste: null,
+      creation_transaction_id: id, creation_amount_cents: 13100, creation_order_id: mocks.order["id"] },
+  });
+  expect(await invoke()).toMatchObject({ ok: false, retry_blocked: true });
+  expect(mocks.create).toHaveBeenCalledTimes(1);
+  expect(mocks.sync).not.toHaveBeenCalled();
+});

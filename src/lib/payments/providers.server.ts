@@ -49,6 +49,15 @@ export type PixChargeInput = {
   expiresInDays?: number;
 };
 
+// Seconds relative to the original Getnet POST. No payload, secrets or buyer data.
+type GetnetTiming = {
+  http: number;
+  lookup: number | null;
+  issued_s: number | null;
+  expires_s: number | null;
+  registered_s: number | null;
+};
+
 export type PixChargeResult =
   | {
       ok: true;
@@ -61,9 +70,10 @@ export type PixChargeResult =
       e2e?: string | null;
       amount_cents?: number | null;
       payment_url?: string | null;
+      getnet_timing?: GetnetTiming;
     }
   /** uncertain = timeout/rede: o gateway pode ter criado a cobrança, então não liberar nova tentativa na hora. */
-  | { ok: false; error: string; uncertain?: boolean; provider_diagnostic?: { http_status: number; fields: string[]; terms: string[] } };
+  | { ok: false; error: string; uncertain?: boolean; getnet_hold?: {transaction_id: string; timing: GetnetTiming}; provider_diagnostic?: { http_status: number; fields: string[]; terms: string[] } };
 
 export type StatusResult = { paid: boolean; status: string; transaction_id?: string; payment_method?: string; e2e?: string | null; paid_at?: string | null; amount_cents?: number | null; metadata?: Record<string, unknown> };
 

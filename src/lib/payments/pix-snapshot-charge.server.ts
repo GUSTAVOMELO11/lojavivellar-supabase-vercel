@@ -72,6 +72,7 @@ export async function saveSnapshotCharge(
           method: "pix",
           status: "pendente",
           authenticated_creation: true,
+          ...(provider === "getnet" && charge.getnet_timing ? { getnet_timing: charge.getnet_timing } : {}),
           creation_order_id: order.id,
           creation_store_id: order.store_id,
           creation_transaction_id: charge.transaction_id,

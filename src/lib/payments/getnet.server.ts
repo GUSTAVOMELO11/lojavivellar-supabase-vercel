@@ -93,15 +93,45 @@ function qrDeadline(
   return Math.min(limit, expires, start + duration);
 }
 
+// Only use a duration against a second clock when the authenticated registry
+// places this exact Pix inside the original creation request. A lookup never
+// restarts the countdown and cannot turn a confirmation into a new payment.
+function registeredDeadline(
+  data: z.infer<typeof created>["additional_data"],
+  start: number,
+  registeredAt: number,
+) {
+  const now = Date.now();
+  if (!Number.isFinite(registeredAt) || registeredAt < start - 5000 || registeredAt > now + 5000)
+    return NaN;
+  const issued = qrTime(data.creation_date_qrcode);
+  const expires = qrTime(data.expiration_date_qrcode);
+  const duration = expires - issued;
+  const base = Math.min(start, registeredAt);
+  const limit = base + PIX_VALIDITY_SECONDS * 1000;
+  if (expires > now) return Math.min(limit, expires, duration > 0 ? base + duration : limit);
+  // A plausible elapsed deadline is final. Only timestamps preceding the
+  // bank's own registration by more than the clock tolerance contradict it.
+  if (expires >= registeredAt - 5000) return NaN;
+  if (Number.isFinite(duration) && duration > 0) return Math.min(limit, base + duration);
+  return NaN;
+}
+
 const entries = z.array(
   z.object({
     type: z.string(),
+    registered_at: z.unknown().optional(),
     content: z.unknown().optional(),
     rel: z.string().optional(),
     items: z.unknown().optional(),
   }),
 );
-const record = z.object({ rel: z.literal("PIX"), idempotency_key: uuid, items: entries });
+const record = z.object({
+  rel: z.literal("PIX"),
+  idempotency_key: uuid,
+  items: entries,
+  registered_at: z.unknown().optional(),
+});
 const request = z.object({
   amount: z.number().int().positive(),
   currency: z.literal("BRL"),
@@ -327,42 +357,76 @@ export const getnet: PaymentProvider = {
       if (order_id && order_id !== id) return uncertain("PEDIDO");
 
       const direct = created.safeParse(body);
-      let tx: z.infer<typeof created>;
       const useDirect = direct.success && (!idempotency_key || idempotency_key === id);
-      if (useDirect) {
-        tx = direct.data;
-      } else {
-        // Never replay a POST. Query using our original key, not an unexpected echo.
-        stage = !ref.data.status
-          ? "STATUS"
-          : idempotency_key && idempotency_key !== id
-            ? "CHAVE"
-            : "QR";
-        const response = await lookup(auth, payment_id, id);
-        if (response.status !== 200) return uncertain(stage + "-" + response.status);
-        const info = record.parse(await response.json());
-        if (info.idempotency_key !== id || info.items.length !== 2)
-          return uncertain(stage + "-REGISTRO");
-        const source = request.parse(info.items.find((item) => item.type === "request")?.content);
-        tx = created.parse(info.items.find((item) => item.type === "response")?.content);
-        if (
-          source.order_id !== id ||
-          source.idempotency_key !== id ||
-          source.amount !== amount ||
-          tx.payment_id !== payment_id ||
-          tx.order_id !== id ||
-          tx.seller_id !== auth.seller_id ||
-          tx.idempotency_key !== id ||
-          (tx.amount !== undefined && tx.amount !== amount) ||
-          (direct.success && tx.additional_data.qr_code !== direct.data.additional_data.qr_code)
-        )
-          return uncertain(stage + "-DADOS");
+      let tx = useDirect ? direct.data : null;
+      let deadline = tx ? qrDeadline(tx.additional_data, start, res.status === 201) : NaN;
+      let registeredAt = NaN;
+      let lookupStatus: number | null = null;
+      const timing = () => {
+        const offset = (value: number) =>
+          Number.isFinite(value) ? Math.round((value - start) / 1000) : null;
+        return {
+          http: res.status,
+          lookup: lookupStatus,
+          issued_s: offset(qrTime(tx?.additional_data.creation_date_qrcode)),
+          expires_s: offset(qrTime(tx?.additional_data.expiration_date_qrcode)),
+          registered_s: offset(registeredAt),
+        };
+      };
+      const hold = (reason: string) => ({
+        ...uncertain(reason),
+        ...(tx ? { getnet_hold: { transaction_id: payment_id, timing: timing() } } : {}),
+      });
+
+      if (!tx || !Number.isFinite(deadline) || deadline <= Date.now()) {
+        // Read the original record once. Never POST a second QR code.
+        stage = tx
+          ? "VALIDADE"
+          : !ref.data.status
+            ? "STATUS"
+            : idempotency_key && idempotency_key !== id
+              ? "CHAVE"
+              : "QR";
+        try {
+          const response = await lookup(auth, payment_id, id);
+          lookupStatus = response.status;
+          if (response.status !== 200) return hold(stage + "-" + response.status);
+          const info = record.parse(await response.json());
+          if (info.idempotency_key !== id || info.items.length !== 2)
+            return hold(stage + "-REGISTRO");
+          const source = request.parse(info.items.find((item) => item.type === "request")?.content);
+          const entry = info.items.find((item) => item.type === "response");
+          const verified = created.parse(entry?.content);
+          if (
+            source.order_id !== id ||
+            source.idempotency_key !== id ||
+            source.amount !== amount ||
+            verified.payment_id !== payment_id ||
+            verified.order_id !== id ||
+            verified.seller_id !== auth.seller_id ||
+            verified.idempotency_key !== id ||
+            (verified.amount !== undefined && verified.amount !== amount) ||
+            (direct.success &&
+              verified.additional_data.qr_code !== direct.data.additional_data.qr_code)
+          )
+            return uncertain(stage + "-DADOS");
+          const stamp = entry?.registered_at ?? info.registered_at;
+          if (typeof stamp === "string" && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(stamp))
+            registeredAt = Date.parse(stamp);
+          const hadInvalidExpiry = tx !== null;
+          tx = verified;
+          const data = tx.additional_data;
+          // An old or undated record cannot override a failed expiration check.
+          deadline = hadInvalidExpiry ? NaN : qrDeadline(data, start, false);
+          if (!Number.isFinite(deadline) || deadline <= Date.now())
+            deadline = registeredDeadline(data, start, registeredAt);
+        } catch {
+          return hold(stage + "-CONSULTA");
+        }
       }
       stage = "VALIDADE";
       const data = tx.additional_data;
-      const deadline = qrDeadline(data, start, useDirect && res.status === 201);
-      if (!Number.isFinite(deadline)) return uncertain("VALIDADE-FORMATO");
-      if (deadline <= Date.now()) return uncertain("VALIDADE-EXPIRADO");
+      if (!Number.isFinite(deadline) || deadline <= Date.now()) return hold("VALIDADE-REGISTRO");
       // The checkout renders PixQr locally from the verified copy-and-paste payload.
       let qr: string | null = null;
       try {
@@ -375,10 +439,11 @@ export const getnet: PaymentProvider = {
       } catch {
         console.warn("[getnet] GN-IMAGEM");
       }
-      if (deadline <= Date.now()) return uncertain(stage);
+      if (deadline <= Date.now()) return hold(stage);
       return {
         ok: true,
         transaction_id: tx.payment_id,
+        getnet_timing: timing(),
         amount_cents: amount,
         provider_status: "pending",
         qr_code: qr,
