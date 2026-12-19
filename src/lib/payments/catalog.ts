@@ -3,7 +3,7 @@
  * Descreve apenas quais campos cada provedor precisa; nunca contém credenciais.
  */
 
-export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi";
+export type PaymentProviderId = "none" | "wappi" | "freepay" | "pinpay" | "blackcat" | "invictuspay" | "codefy" | "umbrellapag" | "westpay" | "venuspay" | "pixxblack" | "medusapay" | "mercadopago" | "asaas" | "laranjinha" | "crazypay" | "celestefy" | "lunarpay" | "woovi" | "ironpay";
 export type PaymentEnvironment = "sandbox" | "production";
 
 export type ProviderField = {
@@ -177,6 +177,15 @@ export const PAYMENT_PROVIDERS: ProviderSpec[] = [
     fields: [
       { key: "api_key", label: "Chave de API", secret: true, required: true },
       { key: "webhook_secret", label: "Token do webhook", secret: true, required: false },
+    ],
+  },
+  {
+    id: "ironpay", name: "IronPay", supportsPix: true, singleEnvironment: true,
+    docs: "Painel da IronPay — https://docs.ironpayapp.com.br/",
+    fields: [
+      { key: "api_token", label: "Token da API", secret: true, required: true },
+      { key: "product_hash", label: "Hash do produto", secret: true, required: true },
+      { key: "offer_hash", label: "Hash da oferta", secret: true, required: true },
     ],
   },
 ];

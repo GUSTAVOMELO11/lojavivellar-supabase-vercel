@@ -10,7 +10,7 @@ async function assertAdmin(context: { supabase: any; userId: string }) {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (error || !data) throw new Error("Acesso restrito ao administrador.");
 }
-const providerId = z.enum(["wappi", "freepay", "pinpay", "blackcat", "invictuspay", "codefy", "umbrellapag", "westpay", "venuspay", "pixxblack", "medusapay", "mercadopago", "asaas", "laranjinha", "crazypay", "celestefy", "lunarpay", "woovi"]);
+const providerId = z.enum(["wappi", "freepay", "pinpay", "blackcat", "invictuspay", "codefy", "umbrellapag", "westpay", "venuspay", "pixxblack", "medusapay", "mercadopago", "asaas", "laranjinha", "crazypay", "celestefy", "lunarpay", "woovi", "ironpay"]);
 const storeInput = z.object({ store_id: z.string().uuid() });
 const gatewayInput = storeInput.extend({ provider: providerId });
 const settingsInput = gatewayInput.extend({
@@ -61,7 +61,7 @@ export const saveStorePaymentSettings = createServerFn({ method: "POST" })
     const missing = missingGatewayFields({ provider: data.provider, environment: data.environment, public_data: publicData, secret_data: { ...current?.secret_data, ...secrets } });
     if (missing.length) return { ok: false as const, error: `Preencha: ${missing.join(", ")}.` };
     const { error } = await supabaseAdmin.rpc("save_store_payment_gateway", {
-      p_store_id: data.store_id, p_provider: data.provider, p_environment: data.provider === "laranjinha" || data.provider === "crazypay" || data.provider === "celestefy" || data.provider === "lunarpay" ? "production" : data.environment, p_public_data: publicData, p_secret_data: secrets,
+      p_store_id: data.store_id, p_provider: data.provider, p_environment: data.provider === "laranjinha" || data.provider === "crazypay" || data.provider === "celestefy" || data.provider === "lunarpay" || data.provider === "ironpay" ? "production" : data.environment, p_public_data: publicData, p_secret_data: secrets,
     });
     if (error) return { ok: false as const, error: "Não foi possível salvar este gateway. A configuração anterior foi mantida." };
     return { ok: true as const };

@@ -13,6 +13,15 @@ export async function checkOrderPaymentStatus(orderNumber: string): Promise<{ fo
   const { loadOrderPayment, toGatewayConfig } = await import("./resolve.server");
   const settings = await loadOrderPayment(row.store_id as string, row);
   if (!settings || settings.provider === "none") return current;
+  if (row.payment_provider === "ironpay" || settings.provider === "ironpay") {
+    const { reconcileIronpay } = await import("./ironpay-confirm.server");
+    try {
+      const paidAt = await reconcileIronpay({ ...row, store_id: row.store_id, total: Number(row.total) }, settings);
+      return paidAt ? { found: true, status: "pago", paid_at: paidAt } : current;
+    } catch {
+      return current;
+    }
+  }
   if (row.payment_provider === "woovi" || settings.provider === "woovi") {
     const payment = (row.payment ?? {}) as Record<string,unknown>;
     if (row.payment_provider !== "woovi" || settings.provider !== "woovi" || settings.store_id !== row.store_id ||

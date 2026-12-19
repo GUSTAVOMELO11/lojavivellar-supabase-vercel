@@ -74,3 +74,20 @@ describe("Woovi direta na configuração da loja", () => {
   expect(mocks.activate).not.toHaveBeenCalled();expect(mocks.test).not.toHaveBeenCalled();expect(mocks.toggle).not.toHaveBeenCalled();
  });
 });
+
+it("IronPay salva campos privados da loja sem ativar ou cobrar", async () => {
+  render(<StorePaymentsManager storeId="store-fixture" central />);
+  fireEvent.click(within(screen.getByRole("article", {name:"IronPay pix"})).getByRole("button",{name:"Conectar"}));
+  expect(screen.queryByRole("combobox",{name:"Ambiente"})).not.toBeInTheDocument();
+  expect(screen.getByText(/api\/public\/webhooks\/ironpay\?store_id=store-fixture/)).toBeInTheDocument();
+  for (const [label, value] of [["Token da API", "token"], ["Hash do produto", "prod"], ["Hash da oferta", "oferta"]]) {
+    const field = screen.getByLabelText(label + " *");
+    expect(field).toHaveAttribute("type","password");
+    fireEvent.change(field, {target:{value}});
+  }
+  fireEvent.click(screen.getByRole("button",{name:"Salvar credenciais"}));
+  await waitFor(()=>expect(mocks.save).toHaveBeenCalledWith({data:expect.objectContaining({store_id:"store-fixture",provider:"ironpay",public_data:{},secret_data:{api_token:"token",product_hash:"prod",offer_hash:"oferta"}})}));
+  expect(mocks.activate).not.toHaveBeenCalled();
+  expect(mocks.test).not.toHaveBeenCalled();
+  expect(mocks.toggle).not.toHaveBeenCalled();
+});
