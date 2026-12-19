@@ -32,14 +32,67 @@ const pending = z.object({
   amount: z.number().int().positive().optional(),
   currency: z.literal("BRL").optional(),
 });
+const qrTimestamp = z.union([z.string(), z.number()]).nullish();
 const created = pending.extend({
   status: pendingStatus,
   additional_data: z.object({
     qr_code: z.string().trim().startsWith("000201").min(20).max(2200),
-    expiration_date_qrcode: z.string().optional(),
-    creation_date_qrcode: z.string().nullish(),
+    expiration_date_qrcode: qrTimestamp,
+    creation_date_qrcode: qrTimestamp,
   }),
 });
+// Keep the SEP timestamp variants local to Getnet. Never let Date.parse guess
+// whether a date such as 04/05 is in Brazilian or US order.
+function qrTime(value: string | number | null | undefined) {
+  if (value == null) return NaN;
+  const normalized = String(value)
+    .trim()
+    .replace(/^(\d{2})[/-](\d{2})[/-](\d{4})[ T]/, "$3-$2-$1T")
+    .replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1-$2-$3T$4:$5:$6")
+    .replace(/\s+(?=[+-]\d{2}:?\d{2}$|Z$)/i, "")
+    .replace(/,(?=\d{1,9}(?:Z|[+-]\d{2}:?\d{2})?$)/i, ".");
+  return parseGatewayDate(normalized);
+}
+
+function qrDeadline(
+  data: z.infer<typeof created>["additional_data"],
+  start: number,
+  fresh: boolean,
+) {
+  const limit = start + PIX_VALIDITY_SECONDS * 1000;
+  const issued = qrTime(data.creation_date_qrcode);
+  const expires = qrTime(data.expiration_date_qrcode);
+  // Anchor the requested TTL to the original POST, including an immediate lookup.
+  if (!Number.isFinite(expires)) {
+    if (!fresh && data.expiration_date_qrcode) return NaN;
+    return Number.isFinite(issued) ? Math.min(limit, issued + PIX_VALIDITY_SECONDS * 1000) : limit;
+  }
+  if (!Number.isFinite(issued)) return Math.min(limit, expires);
+
+  const duration = expires - issued;
+  // A local Brasília clock labelled UTC shifts BOTH dates back by three hours.
+  // Only correct a new 201 when the shifted issuance coincides with this POST.
+  const brOffset = 3 * 60 * 60 * 1000;
+  const localIssued = issued + brOffset;
+  const utcSuffix = /(?:Z|[+-]00:?00)$/i;
+  if (
+    fresh &&
+    utcSuffix.test(String(data.creation_date_qrcode).trim()) &&
+    utcSuffix.test(String(data.expiration_date_qrcode).trim()) &&
+    expires <= start &&
+    duration > 0 &&
+    localIssued >= start - 5000 &&
+    localIssued <= Date.now() + 5000
+  ) {
+    return Math.min(limit, expires + brOffset, start + duration);
+  }
+  // A missing offset on creation alone can make it look later than expiry.
+  // In that case the explicit future expiry still bounds the payment.
+  if (duration < 0 && expires > start && Math.abs(issued - brOffset - start) < 30000)
+    return Math.min(limit, expires);
+  return Math.min(limit, expires, start + duration);
+}
+
 const entries = z.array(
   z.object({
     type: z.string(),
@@ -275,7 +328,8 @@ export const getnet: PaymentProvider = {
 
       const direct = created.safeParse(body);
       let tx: z.infer<typeof created>;
-      if (direct.success && (!idempotency_key || idempotency_key === id)) {
+      const useDirect = direct.success && (!idempotency_key || idempotency_key === id);
+      if (useDirect) {
         tx = direct.data;
       } else {
         // Never replay a POST. Query using our original key, not an unexpected echo.
@@ -306,17 +360,9 @@ export const getnet: PaymentProvider = {
       }
       stage = "VALIDADE";
       const data = tx.additional_data;
-      let deadline = start + PIX_VALIDITY_SECONDS * 1000;
-      if (data.expiration_date_qrcode) {
-        const expiry = parseGatewayDate(data.expiration_date_qrcode);
-        deadline = Math.min(deadline, expiry);
-        if (data.creation_date_qrcode)
-          deadline = Math.min(
-            deadline,
-            start + (expiry - parseGatewayDate(data.creation_date_qrcode)),
-          );
-      }
-      if (!Number.isFinite(deadline) || deadline <= Date.now()) throw new Error();
+      const deadline = qrDeadline(data, start, useDirect && res.status === 201);
+      if (!Number.isFinite(deadline)) return uncertain("VALIDADE-FORMATO");
+      if (deadline <= Date.now()) return uncertain("VALIDADE-EXPIRADO");
       // The checkout renders PixQr locally from the verified copy-and-paste payload.
       let qr: string | null = null;
       try {

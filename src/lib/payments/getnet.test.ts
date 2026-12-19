@@ -284,3 +284,82 @@ describe("Getnet SEP Pix", () => {
     await expect(getnet.getStatus(config, payment, { external_id: order })).rejects.toThrow();
   });
 });
+describe("validade do Pix Getnet", () => {
+  const start = Date.parse("2026-12-19T02:05:18Z");
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(start);
+  });
+  afterEach(() => vi.useRealTimers());
+  const charge = async (creation: unknown, expiration: unknown, status = 201) => {
+    // Reauthenticate at the simulated time so the fixture does not depend on CI's wall clock.
+    fetcher.mockReset().mockResolvedValueOnce(token());
+    expect(await getnet.testConnection(config)).toEqual({ ok: true });
+    fetcher.mockResolvedValueOnce(
+      Response.json(
+        {
+          ...issued,
+          additional_data: {
+            ...issued.additional_data,
+            creation_date_qrcode: creation,
+            expiration_date_qrcode: expiration,
+          },
+        },
+        { status },
+      ),
+    );
+    return getnet.createPix(config, { ...input, amount: 108.3, amountCents: 10830 });
+  };
+
+  it.each([
+    ["18/12/2026 23:05:18", "18/12/2026 23:35:18", 1800],
+    ["20261218230518", "20261218230818", 180],
+    ["2026-12-18T23:05:18", "2026-12-18T23:10:18", 300],
+    ["2026-12-19T02:05:18Z", "2026-12-19T02:08:18Z", 180],
+    ["2026-12-18 23:05:18 -0300", "2026-12-18 23:08:18 -0300", 180],
+    ["2026-12-18T23:05:18Z", "2026-12-18T23:08:18Z", 180],
+    ["2026-12-18T23:05:18+0000", "2026-12-18T23:08:18+0000", 180],
+    ["2026-12-19T02:05:18", "2026-12-19T02:08:18", 180],
+    ["2026-12-19T02:05:18", "2026-12-19T02:08:18Z", 180],
+    ["indisponível", "2026-12-18T23:08:18-03:00", 180],
+    [null, "2026-12-18T23:08:18-03:00", 180],
+    [start / 1000, (start + 120000) / 1000, 120],
+    [null, null, 1800],
+    ["", "indisponível", 1800],
+    ["2026-12-18T23:05:18", "2026-12-19T00:05:18", 1800],
+  ] as const)("mantém a janela de %s até %s", async (creation, expiration, seconds) => {
+    expect(await charge(creation, expiration)).toMatchObject({
+      ok: true,
+      transaction_id: payment,
+      amount_cents: 10830,
+      copy_paste: issued.additional_data.qr_code,
+      expires_in: seconds,
+      expiration_date: new Date(start + seconds * 1000).toISOString(),
+    });
+    expect(fetcher.mock.calls.slice(1).map(([, init]) => init.method)).toEqual(["POST"]);
+  });
+
+  it("respeita o prazo menor ao cruzar a meia-noite em Brasília", async () => {
+    vi.setSystemTime(new Date("2026-12-19T02:59:40Z"));
+    expect(await charge("18/12/2026 23:59:40", "19/12/2026 00:02:40")).toMatchObject({
+      ok: true,
+      expires_in: 180,
+      expiration_date: "2026-12-19T03:02:40.000Z",
+    });
+  });
+  it.each([
+    ["2026-12-19T02:00:18Z", "2026-12-19T02:03:18Z", 201],
+    ["2026-12-18T23:05:18Z", "2026-12-18T23:08:18Z", 200],
+    [null, "2026-12-19T02:05:17Z", 201],
+    ["2026-12-19T02:05:18Z", "2026-12-19T02:05:18Z", 201],
+  ] as const)(
+    "não renova um código vencido (%s até %s, HTTP %i)",
+    async (creation, expiration, status) => {
+      expect(await charge(creation, expiration, status)).toMatchObject({
+        ok: false,
+        uncertain: true,
+      });
+      expect(fetcher).toHaveBeenCalledTimes(2);
+    },
+  );
+});
