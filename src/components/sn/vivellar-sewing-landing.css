@@ -19,13 +19,14 @@
   & .split { display: grid; align-items: center; gap: clamp(18px, 4cqi, 40px); }
   & .split > * { min-width: 0; }
   & :is(h2,h3,h4) {
+    text-align: center;
     color: var(--ink);
     font-weight: 700;
     text-wrap: balance;
     letter-spacing: -.032em;
     line-height: 1.2;
   }
-  & h2 { font-size: clamp(19px, 5.95cqi, 32px); }
+  & h2 { font-size: clamp(17px, 4.65cqi, 28px); }
   & h3 { font-size: clamp(18px, 5.55cqi, 30px); }
   & .copy, & .intro { text-align: left; }
   & p { font-size: clamp(15px, 2.65cqi, 17px); line-height: 1.6; color: #534b48; margin-top: 12px; text-wrap: pretty; }
@@ -57,7 +58,7 @@
   & .visual-duo, & .sheet { display: grid; gap: 16px; }
   & .sheet { margin-top: 24px; font-size: 14px; line-height: 1.45; }
   & .sheet > div { background: white; border-radius: 14px; padding: clamp(12px, 4cqi, 24px); }
-  & h4 { display: flex; align-items: center; gap: 9px; font-size: clamp(17px, 4cqi, 22px); margin-bottom: 14px; }
+  & h4 { display: flex; justify-content: center; align-items: center; gap: 9px; font-size: clamp(17px, 4cqi, 22px); margin-bottom: 14px; }
   & .facts div, & .box li { display: grid; align-items: baseline; gap: 12px; border-top: 1px solid #f1e8e2; padding-block: 10px; }
   & .facts div { grid-template-columns: 1fr auto; }
   & .facts dt { color: #534b48; }
