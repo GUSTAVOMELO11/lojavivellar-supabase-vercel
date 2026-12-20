@@ -1,3 +1,4 @@
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import { ChevronRight, LockKeyhole, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Store, X } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -29,7 +30,7 @@ export function NcFooter({ store, config, payments, preview = false }: { store: 
   const hasWhatsapp = whatsapp.length >= 10 && whatsapp.length <= 15;
   const seals = [{ label: f.secure_label, Icon: ShieldCheck }, { label: f.protected_label, Icon: LockKeyhole }, { label: f.support_label, Icon: MessageCircle }].filter(s => s.label.trim());
   const style = { '--nc-footer-bg': f.bg, '--nc-footer-text': f.text_color, '--nc-footer-accent': f.accent, '--nc-footer-radius': `${f.radius}px`, '--nc-footer-gap': `${f.gap}px`, '--nc-footer-logo': `${f.logo_width}px` } as CSSProperties;
-  return <footer ref={setPortalContainer} className="nc-footer" data-nc-type="content" style={style}>
+  return <footer ref={setPortalContainer} className="nc-footer" data-vivellar-footer={store.id === ROOT_STOREFRONT_ID || undefined} data-nc-type="content" style={style}>
     <div className="nc-footer-inner">
       {f.security_visible && <>
         {(f.security_title.trim() || f.security_subtitle.trim()) && <div className="nc-footer-secure"><ShieldCheck aria-hidden /><div>{f.security_title.trim() && <h2 data-nc-type="title">{f.security_title}</h2>}{f.security_subtitle.trim() && <p data-nc-type="content">{f.security_subtitle}</p>}</div></div>}
