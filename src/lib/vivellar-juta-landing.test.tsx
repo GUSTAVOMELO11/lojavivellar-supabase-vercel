@@ -27,13 +27,21 @@ describe("Vivellar Juta landing", () => {
     const images = Array.from(doc.querySelectorAll("img"));
     expect(images.map((img) => img.getAttribute("src"))).toEqual(
       ["oferta", "organizacao", "gavetas", "ambientes", "montagem", "medidas"].map(
-        (name) => `/product-landings/gaveteiro/${name}.webp`,
+        (name) => `/product-landings/gaveteiro/${name}-720.webp`,
       ),
     );
     for (const image of images) {
       expect(image.getAttribute("loading")).toBe("lazy");
       expect(image.alt).toBeTruthy();
-      expect(statSync("public" + image.getAttribute("src")).size).toBeGreaterThan(0);
+      expect(image.sizes).toMatch(/^auto,/);
+      expect(image.getAttribute("width")).toBe("1080");
+      expect(image.getAttribute("height")).toBe("1080");
+      const candidates = image.srcset.split(", ");
+      expect(candidates.map((entry) => entry.split(" ")[1])).toEqual(["480w", "720w", "1080w"]);
+      for (const candidate of candidates) {
+        const file = candidate.split(" ")[0]!.split("?")[0]!;
+        expect(statSync("public" + file).size).toBeLessThan(150_000);
+      }
     }
   });
 });

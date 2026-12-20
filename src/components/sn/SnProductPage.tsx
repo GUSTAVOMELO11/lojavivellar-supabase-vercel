@@ -29,6 +29,7 @@ import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-e
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { hasVivellarPetitImageAssets, optimizeVivellarPetitDescriptionImages, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
+import { vivellarJutaGalleryImage } from "@/lib/vivellar-juta-gallery";
 import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
 import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
@@ -191,7 +192,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       <main className="store-product-main mx-auto max-w-[1200px] pt-2 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-6 lg:pt-6">
         <div>
-          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing || petitImages) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
+          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing || isJuta || petitImages) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : isJuta ? vivellarJutaGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
         <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>
@@ -339,7 +340,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       {customPage && sectionsAt(customPage, "before_reviews").length > 0 && <div className="mx-auto mt-10 max-w-[1200px] px-4 lg:px-6">{customAt("before_reviews")}</div>}
 
-      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing || isGrinder} />}
+      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing || isGrinder || isJuta} />}
 
       {infoOn && infoCfg && infoPosition(infoCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{infoAt("reviews")}</div>}
       {locatorOn && locatorCfg && locatorPosition(locatorCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{locatorAt("reviews")}</div>}
