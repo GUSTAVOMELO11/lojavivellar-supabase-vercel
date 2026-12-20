@@ -36,6 +36,10 @@ describe("mini sewing public gallery", () => {
     expect(thumbs).toHaveLength(6);
     expect(slides[0]!.getAttribute("srcset")).toBe(vivellarSewingGalleryImage(urls[0]!)?.image.srcSet);
     expect(slides[0]!.getAttribute("loading")).toBe("eager");
+    const hero = vivellarSewingGalleryImage(urls[0]!)!.image;
+    expect(hero.srcSet).not.toContain("/api/public/media");
+    expect(hero.srcSet).toContain("/product-gallery/costura/slide-1-1080.webp?v=2 1080w");
+    expect(statSync("public/product-gallery/costura/slide-1-1080.webp").size).toBeLessThan(98_000);
     for (let i = 1; i < slides.length; i++) {
       expect(slides[i]!.getAttribute("src")).toBe(thumbs[i]!.getAttribute("src"));
       expect(slides[i]!.getAttribute("loading")).toBe("lazy");
