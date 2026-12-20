@@ -313,7 +313,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
           </button>
         )}
       </div>
-      {(c.buy_show || c.cart_show) && <ProductPaymentBrands pay={pay} visible={c.methods_show && store.home?.product_payment_options?.enabled !== false} />}
+      {(c.buy_show || c.cart_show) && <ProductPaymentBrands storeId={store.id} pay={pay} visible={c.methods_show && store.home?.product_payment_options?.enabled !== false} />}
       </div>
 
     </div>

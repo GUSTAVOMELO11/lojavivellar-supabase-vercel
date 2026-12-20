@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+import { ChevronDown, ShieldCheck, Truck } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { Block } from "@/components/product/DescriptionBlocks";
 import { ProductRichText } from '@/components/product/ProductRichText';
@@ -81,6 +82,7 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
     '--info-card-border-width': `${appearance.border_width}px`, '--info-card-radius': `${appearance.radius}px`,
     '--info-card-icon-size': `${appearance.icon_size}px`,
   } as CSSProperties;
+  const vivellar = store.id === ROOT_STOREFRONT_ID;
   const cards = visibleInfoCards(config);
   const items = visibleInfoItems(config, { product, policies: store.policies }, preview);
   const [open, setOpen] = useState<string[]>([]);
@@ -99,6 +101,7 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
       {cards.length > 0 && (
         <div
           className="product-info-compact-cards"
+          data-vivellar-benefits={vivellar || undefined}
           style={cardVars}
           data-glow={appearance.glow}
           data-shadow={appearance.shadow}
@@ -110,11 +113,13 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
                 (card.id === "returns" && card.icon === "shield"));
             // Keep future merchant edits intact when replacing the legacy refund wording.
             const description =
-              card.id === "returns" &&
+              !vivellar && card.id === "returns" &&
               card.description.trim() ===
                 "Estorno de 100% do seu dinheiro\n7 dias após o recebimento da mercadoria."
                 ? "Solicite a devolução em até 7 dias após o recebimento."
-                : card.description;
+                : vivellar && card.id === "shipping" && card.description === "Entrega gratuita para todo o Brasil, sem custo de envio."
+                  ? "Entrega gratuita para todo o Brasil,\nsem custo de envio."
+                  : card.description;
             return (
               <article
                 key={card.id}
@@ -122,8 +127,8 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
                 style={
                   checked
                     ? {
-                        borderColor: config.card_appearance?.border_color ?? "#c6c6c9",
-                        color: config.card_appearance?.icon_color ?? "#333",
+                        borderColor: config.card_appearance?.border_color ?? (vivellar ? "#f5f5f7" : "#c6c6c9"),
+                        color: config.card_appearance?.icon_color ?? (vivellar ? "#111" : "#333"),
                       }
                     : undefined
                 }
@@ -131,7 +136,9 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
                 className="product-info-compact-card"
               >
                 <span className="product-info-compact-icon" aria-hidden>
-                  {checked ? (
+                  {checked && vivellar ? (
+                    card.id === "shipping" ? <Truck size={22} /> : <ShieldCheck size={22} />
+                  ) : checked ? (
                     <CheckedBenefit shipping={card.id === "shipping"} />
                   ) : (
                     <BenefitIcon

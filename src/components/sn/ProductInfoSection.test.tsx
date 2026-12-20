@@ -1,9 +1,19 @@
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createProductInfo, INFO_CARDS_VERSION, normalizeProductInfo, productInfoSchema } from '@/lib/product-info';
 import { ProductInfoSection } from './ProductInfoSection';
 
 describe('Compact product information cards', () => {
+  it('shows the Vivellar truck, shield and configured refund copy', () => {
+    const config = createProductInfo();
+    config.cards![1]!.description = "Estorno de 100% do seu dinheiro\n7 dias após o recebimento da mercadoria.";
+    const { container } = render(<ProductInfoSection config={config} product={{} as never} store={{ id: ROOT_STOREFRONT_ID } as never} />);
+    expect(container.querySelector('[data-vivellar-benefits] .lucide-truck')).toBeInTheDocument();
+    expect(container.querySelector('[data-vivellar-benefits] .lucide-shield-check')).toBeInTheDocument();
+    expect(screen.getByText(/Estorno de 100% do seu dinheiro/)).toBeVisible();
+  });
+
   it('applies current card appearance and keeps vector gradient IDs unique', () => {
     const config = { ...createProductInfo(), show_accordion: false, card_appearance: { border_width: 0, radius: 18, glow: false, shadow: false, icon_style: '3d' as const, icon_size: 38 } };
     const { container } = render(<ProductInfoSection config={config} product={{} as never} store={{ home: { product_purchase: { model: 'vision', vision: { cart_bg: '#dc5700' } } } } as never} />);

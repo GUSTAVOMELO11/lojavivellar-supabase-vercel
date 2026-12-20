@@ -1,9 +1,18 @@
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { resolvePaymentMethods } from '@/lib/payment-methods';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
 
 describe('Product payment brand strip', () => {
+  it('uses the Vivellar logo sequence and respects disabled Pix', () => {
+    const { container, rerender } = render(<ProductPaymentBrands storeId={ROOT_STOREFRONT_ID} pay={resolvePaymentMethods(undefined)} />);
+    expect(container.querySelector('.product-payment-brands-heading svg')).toBeInTheDocument();
+    expect(screen.getAllByRole('img').map(image => image.getAttribute('aria-label'))).toEqual(['Visa', 'Mastercard', 'Hipercard', 'Elo', 'American Express', 'Diners Club', 'Pix']);
+    rerender(<ProductPaymentBrands storeId={ROOT_STOREFRONT_ID} pay={resolvePaymentMethods({ pix: { enabled: false } })} />);
+    expect(screen.queryByRole('img', { name: 'Pix' })).not.toBeInTheDocument();
+  });
+
   it('puts Pix first and displays all six vector card logos', () => {
     render(<ProductPaymentBrands pay={resolvePaymentMethods(undefined)} />);
     const strip = screen.getByRole('region', { name: 'Formas de pagamento' });

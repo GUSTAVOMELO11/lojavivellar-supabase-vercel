@@ -62,3 +62,25 @@
   line-height: 1.25;
   color: #49494b;
 }
+
+[data-vivellar-benefits]:has([data-checked-benefit]) {
+  padding-top: 5px;
+  gap: 5px;
+}
+[data-vivellar-benefits] [data-checked-benefit] {
+  align-items: start;
+  gap: clamp(10px, 3.6cqw, 18px);
+  padding: 10px clamp(10px, 3cqw, 15px) 12px;
+  min-height: 73px;
+  box-shadow: 0 2px 7px #00000003;
+}
+[data-vivellar-benefits] .product-info-compact-icon { margin-top: 2px; }
+[data-store-typography] [data-vivellar-benefits] [data-checked-benefit] .product-info-compact-title {
+  font: 700 14px/18px "Vivellar Cards", sans-serif;
+  color: #080808;
+}
+[data-vivellar-benefits] [data-checked-benefit] .product-info-compact-description {
+  margin: 0;
+  font: 400 12px/15px "Vivellar Cards", sans-serif;
+  color: #818898;
+}
