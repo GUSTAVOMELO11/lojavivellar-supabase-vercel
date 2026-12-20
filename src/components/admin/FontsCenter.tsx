@@ -91,7 +91,7 @@ export function FontsCenter({ storeId, draft, onSave, onSaveCombinations }: { st
     // Peso/itálico escolhidos que a nova família não suporta voltam ao padrão.
     setRole(role, { font, weight: family && roles[role].weight && !family.weights.includes(roles[role].weight!) ? undefined : roles[role].weight, italic: family && !family.italic ? undefined : roles[role].italic });
   }
-  function save() { onSave({ ...roles, source }); toast.success("Fontes salvas no rascunho. Clique em Publicar para aplicar na loja."); }
+  function save() { onSave({ ...typography, ...roles, source }); toast.success("Fontes salvas no rascunho. Clique em Publicar para aplicar na loja."); }
   function storeCombination(replace: boolean) {
     const clean = name.trim();
     if (!clean) return;

@@ -1,6 +1,8 @@
 /* The current store's approved palette; no global or administrative overrides. */
 [data-store-palette="florita-wine-cream-v1"][data-store-typography] {
   --collection-label-base: 13px;
+  --vivellar-heading: var(--store-font-heading);
+  --vivellar-copy: var(--store-font-body);
   font-family: var(--store-font-body, "Poppins", ui-sans-serif, system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
 }
@@ -65,3 +67,14 @@
   .premium-glass-surface[data-store-palette="florita-wine-cream-v1"][data-header-surface="glass"],
   [data-store-palette="florita-wine-cream-v1"] .nc-header[data-header-surface="glass"] { background: Canvas; }
 }
+
+/* Match the selected storefront roles on components with their own fonts. */
+[data-store-palette="florita-wine-cream-v1"][data-store-typography] :is(
+  .order-tracking-page, .product-info-compact-card[data-checked-benefit],
+  .store-page-content, .store-page-block, .vivellar-processor-landing,
+  .vivellar-sewing-landing, .vivellar-grinder-landing
+) { font-family: var(--store-font-body); }
+[data-store-palette="florita-wine-cream-v1"][data-store-typography] :is(
+  .product-payment-brands-heading, .product-info-compact-title, .collection-filters__title,
+  .tracking-hero h1, .tracking-step-copy h3, .reference-reviews-title
+) { font-family: var(--store-font-heading); }

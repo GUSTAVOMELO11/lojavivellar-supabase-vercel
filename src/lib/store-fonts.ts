@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import vivellarStylesheetHref from '../assets/fonts/vivellar.css?url';
 import poppinsStylesheetHref from '../assets/fonts/poppins/poppins.css?url';
 
 /**
@@ -19,6 +20,7 @@ export const FONT_FAMILIES: FontFamily[] = [
   { id: 'montserrat', name: 'Montserrat', stack: '"Montserrat", ui-sans-serif, system-ui, sans-serif', google: 'Montserrat:ital,wght@0,400..800;1,400..800', italic: true, weights: [400, 500, 600, 700, 800], description: 'Moderna, versátil e profissional. Ótima para e-commerces.', sample: 'sans' },
   { id: 'inter', name: 'Inter', stack: '"Inter", ui-sans-serif, system-ui, sans-serif', google: 'Inter:ital,wght@0,400..800;1,400..800', italic: true, weights: [400, 500, 600, 700, 800], description: 'Limpa, moderna e altamente legível. Perfeita para descrições, interfaces e informações comerciais.', sample: 'sans', source: 'Fonte web (Google Fonts)' },
   { id: 'plus-jakarta-sans', name: 'Plus Jakarta Sans', stack: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif', google: 'Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800', italic: true, weights: [400, 500, 600, 700, 800], description: 'Contemporânea e legível, com pesos de Regular a ExtraBold.', sample: 'sans', source: 'Fonte web (Google Fonts)' },
+  { id: 'lexend-deca', name: 'Lexend Deca', stack: '"Lexend Deca", ui-sans-serif, system-ui, sans-serif', google: 'Lexend+Deca:wght@100..900', italic: false, weights: [100, 200, 300, 400, 500, 600, 700, 800, 900], description: 'Leitura confortável em descrições e textos de apoio.', sample: 'sans' },
   // Poppins não é variável: cada peso é um arquivo oficial próprio (o navegador baixa só os pesos realmente usados).
   { id: 'poppins', name: 'Poppins', stack: '"Poppins", ui-sans-serif, system-ui, sans-serif', google: 'Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900', italic: true, weights: [300, 400, 500, 600, 700, 800, 900], description: 'Geométrica, moderna e elegante. Pesos de Light (300) a Black (900).', sample: 'sans', source: 'Fonte web (Google Fonts)' },
   // Helvetica Neue não tem licença web gratuita: usa a fonte instalada no aparelho (Apple) e cai para Helvetica/Arial nos demais.
@@ -36,6 +38,7 @@ export const FONT_OPTIONS: FontOption[] = [
   { id: 'montserrat-semibold', label: 'Montserrat SemiBold', family: 'montserrat', weight: 600 },
   { id: 'inter', label: 'Inter', family: 'inter' },
   { id: 'plus-jakarta-sans', label: 'Plus Jakarta Sans', family: 'plus-jakarta-sans' },
+  { id: 'lexend-deca', label: 'Lexend Deca', family: 'lexend-deca' },
   { id: 'poppins', label: 'Poppins', family: 'poppins' },
   { id: 'helvetica-neue', label: 'Helvetica Neue (sistema)', family: 'helvetica-neue' },
   { id: 'arial', label: 'Arial (sistema)', family: 'arial' },
@@ -70,7 +73,7 @@ export type TypographyRoles = z.infer<typeof typographyRolesSchema>;
 export const savedCombinationSchema = z.object({ id: z.string().max(40), name: z.string().trim().min(1).max(40), roles: typographyRolesSchema });
 export type SavedCombination = z.infer<typeof savedCombinationSchema>;
 /** Tipografia publicada da loja; papéis ausentes mantêm as fontes atuais. */
-export const storeTypographySchema = z.object({ source: z.enum(['checkout', 'custom']).optional(), scale_version: z.literal(1).optional(), ...rolesShape, saved: z.array(savedCombinationSchema).max(30).optional() });
+export const storeTypographySchema = z.object({ source: z.enum(['checkout', 'custom']).optional(), scale_version: z.literal(1).optional(), font_version: z.literal(1).optional(), ...rolesShape, saved: z.array(savedCombinationSchema).max(30).optional() });
 export type StoreTypography = z.infer<typeof storeTypographySchema>;
 
 /** Combinação sugerida inicialmente na Central — exibida, nunca aplicada sozinha. */
@@ -194,6 +197,7 @@ export function typographyFontsHref(roles: TypographyRoles | undefined, extraFam
   for (const role of TYPOGRAPHY_ROLES) { const family = findFontOption(roles?.[role]?.font).family; if (family) ids.add(family); }
   const families = FONT_FAMILIES.filter(f => ids.has(f.id) && f.google);
   if (!families.length) return null;
+  if (families.length === 2 && ids.has('poppins') && ids.has('lexend-deca')) return vivellarStylesheetHref;
   if (families.length === 1 && families[0]?.id === 'poppins') return poppinsStylesheetHref;
   return `https://fonts.googleapis.com/css2?${families.map(f => `family=${f.google}`).join('&')}&display=swap`;
 }

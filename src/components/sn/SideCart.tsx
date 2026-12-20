@@ -215,7 +215,7 @@ export function SideCart({
           <div className="flex items-center gap-3">
             <div
               className="flex min-w-0 flex-1 items-center gap-2"
-              style={{ color: "var(--cart-title)", fontFamily: "Vivellar Cards, Montserrat, sans-serif" }}
+              style={{ color: "var(--cart-title)", fontFamily: "var(--vivellar-heading, Vivellar Cards, Montserrat, sans-serif)" }}
             >
               <h2 className="truncate text-[24px] font-bold leading-tight">Carrinho</h2>
               {look.show_description && (
@@ -413,7 +413,7 @@ export function SideCart({
           >
             {showShippingBar && (
               <div role="note" aria-label="Mensagem do carrinho" style={{ color: "var(--cart-title)", marginBottom: 8 }}>
-                <p style={{ textAlign: "center", fontSize: "clamp(13px, 4vw, 15px)", lineHeight: "20px", fontFamily: "Vivellar Cards, Montserrat, sans-serif" }}>
+                <p style={{ textAlign: "center", fontSize: "clamp(13px, 4vw, 15px)", lineHeight: "20px", fontFamily: "var(--vivellar-copy, Vivellar Cards, Montserrat, sans-serif)" }}>
                   Parabéns, você ganhou <strong>Frete Grátis</strong>
                 </p>
                 <div aria-hidden="true" style={{ position: "relative", height: 32, display: "flex", alignItems: "center" }}>

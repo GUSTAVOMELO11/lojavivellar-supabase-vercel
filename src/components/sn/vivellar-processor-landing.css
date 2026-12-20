@@ -63,18 +63,13 @@
   background:#211610;
 }
 
-/* Keep each approved phrase intact at product-column and phone widths. */
+/* Scale to the column and allow wrapping when the reader enlarges the text. */
 .vivellar-processor-landing #vivellar-processador-titulo {
   font-size:clamp(.95rem, 6cqi, 2.6rem);
-  white-space:nowrap;
+  white-space:normal;
 }
 .vivellar-processor-landing #vivellar-processor-ideias,
 .vivellar-processor-landing #vivellar-processor-detalhes {
-  font-size:clamp(.82rem, 4.55cqi, 2.15rem);
-  white-space:nowrap;
-}
-@container vivellar-processor (max-width: 16rem) {
-  .vivellar-processor-landing :is(#vivellar-processador-titulo,#vivellar-processor-ideias,#vivellar-processor-detalhes) {
-    white-space:normal;
-  }
+  font-size:clamp(.78rem, 4.45cqi, 1.95rem);
+  white-space:normal;
 }

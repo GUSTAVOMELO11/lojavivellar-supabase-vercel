@@ -1,4 +1,4 @@
-import { resolveNewCheckout, type NewCheckoutConfig, type NcSharedStyle } from './new-checkout';
+import { NC_TYPE_ROLES, resolveNewCheckout, type NewCheckoutConfig, type NcSharedStyle } from './new-checkout';
 
 // The approved redesign belongs to this store, not every tenant using checkout-v1.
 const REFERENCE_STORE = '55c8c869-b2dd-4320-b9c7-89640f5ff8e1';
@@ -27,7 +27,27 @@ export const CHECKOUT_REFERENCE_STYLE: NcSharedStyle = {
 /** Upgrade old visual settings once. Editor writes retain this version so later
  * manual changes work normally. No row write, publication or payment mutation. */
 export function prepareReferenceCheckout(raw: NewCheckoutConfig | undefined, storeId: string): NewCheckoutConfig {
-  if (storeId !== REFERENCE_STORE || raw?.reference_version === 1) return raw ?? {};
+  if (storeId !== REFERENCE_STORE) return raw ?? {};
+  const reference = raw?.reference_version === 1 ? raw : prepareGeometry(raw);
+  if (reference.font_version === 1) return reference;
+
+  const shared = reference.style?.shared;
+  const typography = { ...shared?.typography };
+  for (const role of NC_TYPE_ROLES) {
+    const copy = ['content', 'secondary', 'auxiliary', 'field_input', 'field_label'].includes(role);
+    typography[role] = { ...typography[role], font: copy ? 'lexend-deca' : 'poppins' };
+  }
+  typography.title = { ...typography.title, weight: 700, line_height: 1.2 };
+  typography.field_input = { ...typography.field_input, size: 16 };
+  return {
+    ...reference, font_version: 1,
+    style: { ...reference.style, shared: {
+      ...shared, font_heading: 'poppins', font_body: 'lexend-deca', font_button: 'poppins', typography,
+    } },
+  };
+}
+
+function prepareGeometry(raw: NewCheckoutConfig | undefined): NewCheckoutConfig {
   const current = resolveNewCheckout(raw);
   // Method cards may currently inherit general colors; retain those effective
   // colors when giving their geometry its independent reference shape.

@@ -416,3 +416,14 @@
 .nc-checkout .nc-pay-option--clean .nc-finish .nc-button { min-height:48px; text-transform:none; }
 .nc-checkout .nc-pay-option--clean .nc-finish > p { font-size:11px; }
 @media(max-width:359px) { .nc-checkout .nc-card-notice { gap:8px; margin:12px 12px 0; font-size:11px; padding:12px 10px; } }
+
+.nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-summary-heading-copy h2 { font-family: var(--nc-type-title-font); line-height: 1.25; }
+.nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-summary-product-title { font-family: var(--nc-type-product-font); }
+.nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-summary-item-price { font-family: var(--nc-type-value-font); }
+.nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-summary-total strong { font-family: var(--nc-type-total-font); }
+.nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-postal > p { overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-coupon-input input::placeholder { font-size: 12px; }
+  .nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-field input::placeholder { font-size: 14px; }
+  .nc-checkout[data-store-palette="florita-wine-cream-v1"] .nc-postal > p { font-size: 12px; }
+}

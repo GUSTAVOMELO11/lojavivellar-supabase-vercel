@@ -43,3 +43,18 @@ export function prepareStoreTypeScale<T extends Pick<StoreSettings, 'id' | 'home
   }
   return { ...store, home };
 }
+
+/** Upgrade typefaces separately from the saved responsive scale and colors. */
+export function prepareVivellarFonts<T extends Pick<StoreSettings, 'id' | 'home'>>(store: T): T {
+  const t = store.home?.typography;
+  if (store.id !== FLORITA_STORE_ID || !store.home || t?.font_version === 1) return store;
+  return { ...store, home: { ...store.home, typography: {
+    ...t, source: 'custom', font_version: 1,
+    heading: { ...t?.heading, font: 'poppins', weight: 800, letter_spacing: -0.02, line_height: 1.25 },
+    product_title: { ...t?.product_title, font: 'poppins', weight: 700 },
+    subheading: { ...t?.subheading, font: 'poppins', weight: 700 },
+    body: { ...t?.body, font: 'lexend-deca', weight: 400, line_height: 1.6 },
+    price: { ...t?.price, font: 'poppins' },
+    button: { ...t?.button, font: 'poppins', weight: 700 },
+  } } };
+}
