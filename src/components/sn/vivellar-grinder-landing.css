@@ -3,8 +3,8 @@
   color-scheme: light;
   --ink: #291f1b;
   --soft: #534b48;
-  --accent: #ce4c06;
-  --cream: #fff7ef;
+  --accent: #bd4906;
+  --cream: #ffecd9;
   --edge: #f0ded1;
   color: var(--ink);
   font-size: 15px;
@@ -20,44 +20,44 @@
   & .feature, & .duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px,4cqi,36px); }
   & h2 {
     color: var(--ink);
-    font-weight: 800;
-    font-size: clamp(22px, 6.5cqi, 33px);
-    line-height: 1.16;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(19px, 5.65cqi, 31px);
+    line-height: 1.2;
     letter-spacing: -.032em;
     text-wrap: balance;
   }
-  & em { color: var(--accent); font-style: normal; }
   & p { margin-top: 12px; color: var(--soft); font-size: clamp(15px, 2.65cqi, 17px); line-height: 1.6; text-wrap: pretty; }
   & strong { font-weight: 650; color: var(--ink); }
-  & .hero { padding-top: 20px; }
-  & .hero .feature { row-gap: 14px; text-align: center; }
-  & .hero-title { font-size: clamp(23px,7.3cqi,40px); color: var(--accent); grid-column: 1/-1; max-width: 18em; margin-inline: auto; }
-  & .hero-title::first-line { color: var(--ink); }
+  & .hero { padding-top: 12px; background: linear-gradient(165deg, #ffe0bc, var(--cream) 54%, #fff5e9); }
+  & .hero .feature { row-gap: 12px; text-align: center; }
+  & .hero-title { font-size: clamp(18px,4.85cqi,32px); grid-column: 1/-1; margin-inline: auto; }
   & .kitchen-mark { grid-row: 1; grid-column: 1/-1; display: flex; align-items: center; gap: 12px; color: var(--accent); }
-  & .kitchen-mark::before, & .kitchen-mark::after { content: ""; background: #efbc96; height: 1px; flex: 1; }
+  & .kitchen-mark::before, & .kitchen-mark::after { content: ""; background: #eb904b; height: 1px; flex: 1; }
+  & .hero-art { border: 3px solid white; box-shadow: 0 6px 14px #99380014; }
   & .lead { margin-top: 0; text-wrap: balance; }
   & .intro { text-align: center; max-width: 60ch; margin: 0 auto 20px; }
   & .art { overflow: hidden; border-radius: 14px; align-self: start; }
   & .art :is(video,img) { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   & .demo-frame { background: #37281e; }
-  & .tile { border: 1px solid var(--edge); background: var(--cream); align-self: stretch; }
-  & .tile figcaption { display: grid; grid-template-columns: 38px 1fr; gap: 3px 12px; padding: 14px; }
+  & .tile { border: 1px solid #f5cda9; background: #fff5e9; align-self: stretch; }
+  & .tile figcaption { display: grid; grid-template-columns: 38px 1fr; gap: 3px 12px; padding: 14px; border-top: 1px solid var(--edge); }
   & .tile svg { grid-row: 1/3; color: var(--accent); align-self: center; }
   & .tile strong { font-size: 16px; font-weight: 750; }
   & :is(.tile span, dd) { font-size: clamp(14px, 2.35cqi, 16px); line-height: 1.5; color: var(--soft); }
   & .mini { margin-top: 17px; display: grid; gap: 14px; }
   & dt { font-size: clamp(15px, 2.6cqi, 18px); line-height: 1.4; font-weight: 700; }
   & dd { margin-top: 5px; text-wrap: pretty; }
-  & .mini div { position: relative; padding-left: 50px; }
-  & .mini svg { position: absolute; left: 0; top: 1px; color: var(--accent); background: white; width: 39px; height: 39px; border-radius: 11px; padding: 9px; }
-  & .note { display: flex; align-items: start; gap: 8px; border-top: 1px solid var(--edge); padding-top: 14px; font-size: 13px; color: #705e53; line-height: 1.5; }
+  & .mini div { position: relative; padding: 14px 12px 14px 68px; background: white; border-radius: 14px; }
+  & .mini svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); }
+  & .note { display: flex; align-items: start; gap: 8px; background: #fffaf4; border-radius: 12px; padding: 12px; font-size: 13px; color: #705e53; line-height: 1.5; }
   & .note svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
   & .faq { margin-top: 20px; }
   & .faq div { border-top: 1px solid var(--edge); padding-block: 17px; }
   & .faq div:last-child { padding-bottom: 0; }
-  & .faq dt { display: flex; gap: 10px; text-wrap: pretty; }
-  & .faq svg { flex: none; color: var(--accent); margin-top: 2px; }
-  & .faq dd { margin-left: 29px; }
+  & .faq dt { display: flex; gap: 10px; align-items: center; text-wrap: pretty; }
+  & .faq svg { flex: none; color: var(--accent); background: var(--cream); padding: 7px; width: 34px; height: 34px; border-radius: 11px; }
+  & .faq dd { margin-left: 44px; }
 }
 @container vivellar-grinder (min-width: 34rem) {
   [data-store-typography] .vivellar-grinder-landing .duo { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }

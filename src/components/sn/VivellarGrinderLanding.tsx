@@ -1,4 +1,5 @@
-import { ChefHat, Funnel, ArrowDownToLine, Info, Beef, Snowflake, CookingPot, PackageOpen, Plug, House, Droplets } from "lucide-react";
+import { Info, Beef, Snowflake, CookingPot, PackageOpen, Plug, House, Droplets } from "lucide-react";
+import { GrinderArt } from "./GrinderArt";
 import { VivellarGrinderDemo } from "./VivellarGrinderDemo";
 import "./vivellar-grinder-landing.css";
 
@@ -6,8 +7,8 @@ function GrindingDisc({ fine = false }: { fine?: boolean }) {
   const holes = fine ? 12 : 7;
   return (
     <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="currentColor">
-      <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="20" cy="20" r="2.5" />
+      <circle cx="20" cy="20" r="18" fill="#ffe5bc" stroke="#a64309" strokeWidth="1.6" />
+      <circle cx="20" cy="20" r="3" fill="#67351e" />
       {Array.from({ length: holes }, (_, i) => (
         <g key={i} transform={`rotate(${i * 360 / holes} 20 20)`}>
           <circle cx="20" cy="7.5" r={fine ? 1.65 : 2.9} />
@@ -30,7 +31,7 @@ export function VivellarGrinderLanding() {
           <h2 id="vivellar-moedor-titulo" className="hero-title">
             Da carne fresquinha à linguiça caseira!
           </h2>
-          <div className="kitchen-mark" aria-hidden="true"><ChefHat size={25} strokeWidth={1.7} /></div>
+          <div className="kitchen-mark" aria-hidden="true"><GrinderArt kind="recipe" /></div>
           <div className="copy">
             <p className="lead">
               Prepare <strong>carne moída do seu jeito</strong> e faça suas <strong>próprias linguiças</strong> em casa. Mais
@@ -44,7 +45,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section" aria-labelledby="vivellar-moedor-discos">
         <div className="intro">
-          <h2 id="vivellar-moedor-discos">Moagem <em>no ponto certo</em></h2>
+          <h2 id="vivellar-moedor-discos">Moagem no ponto certo</h2>
           <p>
             Alterne os discos conforme a textura que você quer. <strong>O grosso</strong> deixa a carne com pedaços
             mais perceptíveis; <strong>o fino</strong> ajuda quando a receita pede uma mistura mais delicada.
@@ -90,18 +91,18 @@ export function VivellarGrinderLanding() {
       <section className="tone" aria-labelledby="vivellar-moedor-linguica">
         <div className="wrap section feature flipped">
           <div className="copy">
-            <h2 id="vivellar-moedor-linguica">Linguiça <em>do seu jeito</em></h2>
+            <h2 id="vivellar-moedor-linguica">Linguiça do seu jeito</h2>
             <p>
               Você decide a mistura de carnes e temperos. Depois da moagem, o <strong>funil incluso</strong> ajuda a
               preencher a tripa sem ter de rechear à mão.
             </p>
             <dl className="mini">
               <div>
-                <dt><Funnel aria-hidden size={19} strokeWidth={1.75} />Funil para linguiça</dt>
+                <dt><GrinderArt kind="funnel" />Funil para linguiça</dt>
                 <dd>Ajuda a conduzir o recheio para dentro da tripa.</dd>
               </div>
               <div>
-                <dt><ArrowDownToLine aria-hidden size={19} strokeWidth={1.75} />Empurrador</dt>
+                <dt><GrinderArt kind="pusher" />Empurrador</dt>
                 <dd>
                   Auxilia na passagem dos ingredientes pela bandeja, sem usar as mãos no bocal.
                 </dd>
@@ -124,7 +125,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section" aria-labelledby="vivellar-moedor-limpeza">
         <div className="intro">
-          <h2 id="vivellar-moedor-limpeza">Limpeza <em>mais fácil</em></h2>
+          <h2 id="vivellar-moedor-limpeza">Limpeza mais fácil</h2>
           <p>
             Ao terminar, <strong>desligue da tomada</strong> e desmonte apenas as peças que o manual indica. Limpe o
             conjunto de moagem separadamente e mantenha a <strong>base elétrica longe da água</strong>.
@@ -160,7 +161,7 @@ export function VivellarGrinderLanding() {
       <section className="tone" aria-labelledby="vivellar-moedor-montagem">
         <div className="wrap section feature">
           <div className="copy">
-            <h2 id="vivellar-moedor-montagem">Monte <em>antes de ligar</em></h2>
+            <h2 id="vivellar-moedor-montagem">Monte antes de ligar</h2>
             <p>
               Com o <strong>moedor fora da tomada</strong>, consulte o manual para confirmar a posição da lâmina e do
               disco. Use o empurrador que acompanha o produto e <strong>nunca coloque a mão no bocal</strong>.
@@ -186,7 +187,7 @@ export function VivellarGrinderLanding() {
       </section>
       <section className="wrap section feature flipped" aria-labelledby="vivellar-moedor-duvidas">
         <div className="copy">
-          <h2 id="vivellar-moedor-duvidas">Dúvidas <em>frequentes</em></h2>
+          <h2 id="vivellar-moedor-duvidas">Dúvidas frequentes</h2>
           <dl className="faq">
             <div>
               <dt><Beef aria-hidden size={19} strokeWidth={1.75} />Dá para moer frango ou só carne bovina?</dt>
