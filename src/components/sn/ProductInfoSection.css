@@ -87,5 +87,8 @@
 
 /* Only tighten the transition from Vivellar payment logos to the benefit cards. */
 .product-purchase-wrap:has([data-vivellar-brands]):has(+ [data-editor-section="product-info"] > [data-vivellar-benefits]) {
-  --benefit-gap-reduction: 10px;
+  --benefit-gap-reduction: 17px;
+}
+.product-purchase-wrap:has(+ [data-editor-section="product-info"] > [data-vivellar-benefits]) [data-purchase-model="vision"]:has([data-vivellar-brands]:last-child) {
+  padding-bottom: 0 !important;
 }
