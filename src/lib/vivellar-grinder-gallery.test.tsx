@@ -13,7 +13,7 @@ describe("Vivellar grinder gallery", () => {
       const copy = vivellarGrinderGalleryImage(url)!;
       expect(copy.thumb.src).toContain("-160.webp");
       expect(copy.image.src).toContain("-720.webp");
-      expect(copy.image.srcSet).toMatch(/360w, .*480w, .*720w, .*1254w$/);
+      expect(copy.image.srcSet).toMatch(/360w, .*480w, .*720w, .*1080w, .*1254w$/);
       expect(copy.image.srcSet).not.toContain("/api/public/media/");
       expect(copy.image.sizes).toBe(GRINDER_GALLERY_SIZES);
     }

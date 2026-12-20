@@ -16,30 +16,38 @@ import { stableMediaUrl } from "./media-url";
 
 const MAIN_URL = "/api/public/media/5c3f93f5-45e5-4936-bac0-19f7daa4a65f.webp";
 const DETAIL_URL = "/api/public/media/70bbb737-4d14-4f6a-9466-c76e8a6e66d9.webp";
-const mainFull = "/product-landings/moedor/00-capa-moedor.webp?v=3";
-const detailFull = "/product-landings/moedor/01-moedor-carne-e-linguica.webp?v=3";
+const COVER = "00-capa-moedor";
+const DETAIL = "01-moedor-carne-e-linguica";
+const asset = (slug: string, width: number) =>
+  `/product-landings/moedor/${slug}${width === 1254 ? "" : `-${width}`}.webp?v=4`;
+const sourceList = (slug: string, widths: readonly number[]) =>
+  widths.map((width) => `${asset(slug, width)} ${width}w`).join(", ");
+const EDITORIAL_SIZES = "auto, (min-width: 1024px) 550px, calc(100vw - 64px)";
+const EDITORIAL_WIDTHS = [480, 640, 1080, 1254] as const;
+
+export function vivellarGrinderEditorialImage(slug: string) {
+  return { src: asset(slug, 640), srcSet: sourceList(slug, EDITORIAL_WIDTHS), sizes: EDITORIAL_SIZES };
+}
 
 // Match the product grid and the gallery padding. The hero preload uses the same sizes.
 export const GRINDER_GALLERY_SIZES =
   "(min-width: 1200px) 587px, (min-width: 1024px) calc(54.55vw - 68px), calc(100vw - 40px)";
 const GRINDER_THUMB_SIZES = "(min-width: 1024px) 74px, (min-width: 640px) 66px, 56px";
 
-function variants(thumb: string, small: string, medium: string, large: string, full: string) {
+function variants(thumb: string, small: string, medium: string, large: string, slug: string) {
   return {
-    image: { src: large, srcSet: `${small} 360w, ${medium} 480w, ${large} 720w, ${full} 1254w`, sizes: GRINDER_GALLERY_SIZES },
+    image: { src: large, srcSet: `${small} 360w, ${medium} 480w, ${large} 720w, ${sourceList(slug, [1080, 1254])}`, sizes: GRINDER_GALLERY_SIZES },
     thumb: { src: thumb, srcSet: `${thumb} 160w, ${small} 360w`, sizes: GRINDER_THUMB_SIZES },
   };
 }
 
-const main = variants(main160, main360, main480, main720, mainFull);
-const detail = variants(detail160, detail360, detail480, detail720, detailFull);
+const main = variants(main160, main360, main480, main720, COVER);
+const detail = variants(detail160, detail360, detail480, detail720, DETAIL);
 
 // Share the edited images between the gallery and their sections in the description.
 function editorialSlide(thumb: string, slug: string) {
-  const small = `/product-landings/moedor/${slug}-640.webp?v=3`;
-  const full = `/product-landings/moedor/${slug}.webp?v=3`;
   return {
-    image: { src: small, srcSet: `${small} 640w, ${full} 1254w`, sizes: GRINDER_GALLERY_SIZES },
+    image: { ...vivellarGrinderEditorialImage(slug), sizes: GRINDER_GALLERY_SIZES },
     thumb: { src: thumb, srcSet: `${thumb} 160w`, sizes: GRINDER_THUMB_SIZES },
   };
 }

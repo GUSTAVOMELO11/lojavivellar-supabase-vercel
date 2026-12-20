@@ -49,7 +49,7 @@ describe("Vivellar's electric grinder description", () => {
     expect(existsSync("public/product-landings/moedor/demo-quadrado.mp4")).toBe(false);
     const images = [...doc.images];
     expect(images).toHaveLength(7);
-    expect(images.every((img) => img.getAttribute("src")?.endsWith("-640.webp?v=3"))).toBe(true);
+    expect(images.every((img) => img.getAttribute("src")?.endsWith("-640.webp?v=4"))).toBe(true);
     const paths = images.map((img) => img.getAttribute("src")!.split("?")[0]!);
     expect(paths.map(path => path.split("/").pop())).toEqual([
       "02-disco-grosso-640.webp",
@@ -65,6 +65,11 @@ describe("Vivellar's electric grinder description", () => {
     for (const img of images) {
       const full = img.getAttribute("src")!.replace("-640.webp", ".webp");
       expect(img.getAttribute("srcset")).toContain(full + " 1254w");
+      for (const [width, budget] of [[480, 30_000], [1080, 85_000], [1254, 105_000]]) {
+        const candidate = width === 1254 ? full : full!.replace(".webp", `-${width}.webp`);
+        expect(img.getAttribute("srcset")).toContain(`${candidate} ${width}w`);
+        expect(statSync("public" + candidate!.split("?")[0]).size).toBeLessThan(budget!);
+      }
       expect(existsSync("public" + full.split("?")[0])).toBe(true);
       expect(img.getAttribute("sizes")).toMatch(/^auto,/);
     }
