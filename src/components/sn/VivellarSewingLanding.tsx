@@ -1,4 +1,4 @@
-import { Scissors, Lightbulb, Gauge, Spool, PackageOpen, ListChecks, Info } from "lucide-react";
+import { Scissors, Lightbulb, Gauge, Spool, PackageOpen, ListChecks } from "lucide-react";
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
 import "./vivellar-sewing-landing.css";
@@ -75,7 +75,6 @@ export function VivellarSewingLanding() {
             <div className="copy">
               <h3 id="vivellar-costura-ficha">Conheça a máquina <em>de perto</em></h3>
               <p>Veja onde ficam o controle de velocidade, o botão de retrocesso, a gaveta e o enchedor de bobina antes de começar.</p>
-              <p className="note"><Info aria-hidden size={16} />As artes são ilustrativas. Para a montagem e o ajuste dos pontos, siga o manual do modelo.</p>
             </div>
             <figure className="art"><img src="/product-landings/costura/guia.webp" width="1000" height="1000" alt="Ilustração da máquina com detalhes do enchedor de bobina, seletor de pontos, retrocesso, lâmpada, gaveta e controles de velocidade." loading="lazy" decoding="async" /></figure>
           </div>

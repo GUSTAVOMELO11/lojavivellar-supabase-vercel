@@ -44,7 +44,7 @@
   }
   & .tags li { display: flex; align-items: center; flex-direction: column; gap: 6px; text-align: center; font-size: clamp(12px, 2.6cqi, 14px); line-height: 1.3; font-weight: 600; padding: 0 4px; text-wrap: balance; }
   & .tags li + li { border-left: 1px solid var(--seam); }
-  & .tags svg, & h4 svg, & .note svg { color: var(--thread); flex-shrink: 0; }
+  & .tags svg, & h4 svg { color: var(--thread); flex-shrink: 0; }
   & .art { border-radius: 14px; overflow: hidden; background: #faece2; }
   & .art :is(img,video) { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   & .art video { object-fit: cover; }
@@ -55,8 +55,6 @@
   & .bullets svg { position: absolute; top: 2px; left: 0; width: 44px; height: 40px; padding: 5px; background: var(--linen); color: var(--thread); border-radius: 10px; }
   & .bullets dd { font-size: 14px; line-height: 1.5; color: #534b48; }
   & .visual-duo, & .sheet { display: grid; gap: 16px; }
-  & .note { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; color: #705e53; line-height: 1.5; }
-  & .note svg { margin-top: 2px; }
   & .sheet { margin-top: 24px; font-size: 14px; line-height: 1.45; }
   & .sheet > div { background: white; border-radius: 14px; padding: clamp(12px, 4cqi, 24px); }
   & h4 { display: flex; align-items: center; gap: 9px; font-size: clamp(17px, 4cqi, 22px); margin-bottom: 14px; }
