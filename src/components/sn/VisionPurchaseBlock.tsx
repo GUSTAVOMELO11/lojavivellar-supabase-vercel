@@ -14,6 +14,7 @@ import {
   benefitColumns, visibleBenefits, visionCardStyle, type ProductPurchaseConfig,
 } from "@/lib/product-purchase";
 import { optionSelectable, variantPricing, type Product, type StoreSettings } from "@/lib/product-types";
+import { SewingKitCards, sewingKitGroup } from "./SewingKitCards";
 import { ProductVariants } from "./ProductVariants";
 import { BenefitIcon } from "./BenefitIcon";
 import { useBenefitTextFit } from "./useBenefitTextFit";
@@ -37,10 +38,11 @@ type Props = {
 };
 
 /** Primeira opção vendável de cada grupo, como na referência (variante já marcada). */
-function firstSelection(product: Product): Record<string, string> {
+function firstSelection(product: Product, kits: ReturnType<typeof sewingKitGroup>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const group of product.variants ?? []) {
-    const opt = group.options.find((o) => optionSelectable(product, out, group.name, o.value));
+    const options = kits?.name === group.name ? kits.options : group.options;
+    const opt = options.find((o) => optionSelectable(product, out, group.name, o.value));
     if (opt) out[group.name] = opt.value;
   }
   return out;
@@ -53,7 +55,8 @@ function firstSelection(product: Product): Record<string, string> {
 export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy, onCart, ctaRef, onSelectionChange, onVariantChoose, variantDevice, revealVariants = false }: Props) {
   const c = resolveVision(config);
   const vivellar = store.id === ROOT_STOREFRONT_ID;
-  const [selection, setSelection] = useState<Record<string, string>>(() => firstSelection(product));
+  const kits = sewingKitGroup(store.id, product);
+  const [selection, setSelection] = useState<Record<string, string>>(() => firstSelection(product, kits));
   useEffect(() => { onSelectionChange?.(selection); }, [selection, onSelectionChange]);
   const groups = (product.variants ?? []).filter((g) => g.options.length > 0);
   const complete = groups.every((g) => selection[g.name]);
@@ -241,7 +244,31 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
         );
       })()}
 
-      {config.variants || revealVariants ? <ProductVariants product={product} selection={selection} onChoose={choose} config={revealVariants ? { ...config.variants, show: true } : config.variants} legacy={c} device={variantDevice} /> : (c.variants_show && groups.map((group) => {
+      {config.variants || revealVariants || kits ? (
+        <ProductVariants
+          product={product}
+          selection={selection}
+          onChoose={choose}
+          config={revealVariants ? { ...config.variants, show: true } : config.variants}
+          legacy={c}
+          device={variantDevice}
+          groupOverride={kits && {
+            name: kits.name,
+            content: (
+              <SewingKitCards
+                key={kits.name}
+                product={product}
+                group={kits}
+                selection={selection}
+                onChoose={choose}
+                payment={pay}
+                showInstallments={c.installments_show}
+                showCompare={c.compare_show}
+              />
+            ),
+          }}
+        />
+      ) : (c.variants_show && groups.map((group) => {
         const chosen = group.options.find((o) => o.value === selection[group.name]);
         return (
           <div key={group.name} data-vision-variants data-editor-section="variants" className="w-full">

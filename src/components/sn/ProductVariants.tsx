@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Check, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { optionSelectable, type Product, type VariantOption } from '@/lib/product-types';
@@ -10,7 +10,15 @@ import { responsiveImage } from '@/lib/media-url';
 function OptionImage({ option, size, look, onError }: { option: VariantOption; size: number; look: VariantGroupLook; onError: () => void }) {
   return <img {...(option.image ? responsiveImage(option.image, `auto, ${size}px`) : {})} alt="" loading="lazy" onError={onError} style={{ width: size, maxWidth: '100%', height: look.image_ratio === 'portrait' ? size * 1.25 : look.image_ratio === 'landscape' ? size * .75 : size, objectFit: look.image_fit ?? 'cover', borderRadius: look.image_radius ?? 4, flexShrink: 0 }} />;
 }
-export function ProductVariants({ product, selection, onChoose, config, legacy, device }: { product: Product; selection: Record<string, string>; onChoose: (group: string, value: string) => void; config?: ProductVariantsLook | undefined; legacy?: ResolvedVision; device?: 'mobile' | 'desktop' | undefined }) {
+export function ProductVariants({ product, selection, onChoose, config, legacy, device, groupOverride }: {
+  product: Product;
+  selection: Record<string, string>;
+  onChoose: (group: string, value: string) => void;
+  config?: ProductVariantsLook | undefined;
+  legacy?: ResolvedVision;
+  device?: 'mobile' | 'desktop' | undefined;
+  groupOverride?: { name: string; content: ReactNode } | undefined;
+}) {
   const [desktop, setDesktop] = useState(false);
   const [failed, setFailed] = useState<Record<string, string>>({});
   useEffect(() => { const m = window.matchMedia('(min-width: 1024px)'); const update = () => setDesktop(m.matches); update(); m.addEventListener('change', update); return () => m.removeEventListener('change', update); }, []);
@@ -23,6 +31,7 @@ export function ProductVariants({ product, selection, onChoose, config, legacy, 
   return <div data-editor-section="variants" data-product-variants className="flex min-w-0 flex-col" style={{ width: `${box.area_width ?? 100}%`, maxWidth: '100%', marginTop: box.top, marginBottom: box.bottom, gap: box.group_gap ?? legacy?.gap ?? 16, background: config?.bg, border: config?.border_width ? `${config.border_width}px solid ${config.border ?? 'var(--color-sn-line)'}` : undefined, borderRadius: config?.radius, padding: config?.padding }}>
     {fontsHref && <link rel="stylesheet" href={fontsHref} />}
     {groups.map(group => {
+      if (groupOverride?.name === group.name) return groupOverride.content;
       const l = config?.groups?.[group.name] ?? {};
       const d = variantDevice(config, l, device ? device === 'desktop' : desktop);
       const chosen = group.options.find(o => o.value === selection[group.name]);
