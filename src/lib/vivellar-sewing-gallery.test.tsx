@@ -24,6 +24,25 @@ describe("mini sewing public gallery", () => {
     expect(total).toBeLessThan(30_000);
   });
 
+  it("uses a shared thumbnail until the second kit is opened", () => {
+    const kitUrls = [
+      "/api/public/media/68457c80-3350-46b0-9974-c7419d287a8e.webp",
+      "/api/public/media/ca497d27-dc1a-4714-9410-222b9d4fff09.webp",
+    ];
+    const html = new DOMParser().parseFromString(renderToStaticMarkup(
+      <SnGallery title="Mini máquina" media={kitUrls.map(url => ({ type: "image", url }))}
+        resolveImage={vivellarSewingGalleryImage} deferInactiveImages />,
+    ), "text/html");
+    const slides = html.querySelectorAll("[data-gallery-card] img");
+    const thumbs = html.querySelectorAll("[data-gallery-thumbs] img");
+    const hero = vivellarSewingGalleryImage(kitUrls[0])!;
+    expect(slides[0]?.getAttribute("srcset")).toBe(hero.image.srcSet);
+    expect(hero.image.srcSet).toContain("kit-128-960.webp 960w");
+    expect(slides[1]?.getAttribute("src")).toBe(thumbs[1]?.getAttribute("src"));
+    expect(slides[1]?.getAttribute("src")).toContain("kit-42-160.webp");
+    expect(statSync("public" + hero.thumb.src).size).toBeLessThan(10_000);
+  });
+
   it("loads only the first slide at gallery resolution, keeping the six photos and buttons", () => {
     const data = urls.map(url => ({ type: "image" as const, url }));
     const doc = new DOMParser().parseFromString(

@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SnGallery } from "@/components/sn/SnGallery";
@@ -16,6 +17,18 @@ describe("Vivellar grinder gallery", () => {
       expect(copy.image.srcSet).toMatch(/360w, .*480w, .*720w, .*1080w, .*1254w$/);
       expect(copy.image.srcSet).not.toContain("/api/public/media/");
       expect(copy.image.sizes).toBe(GRINDER_GALLERY_SIZES);
+    }
+  });
+
+  it("uses the exact current Christmas cover and thumbnail without redirect", () => {
+    const url = "/api/public/media/1c2bfa72-7540-4944-ad78-61adbfae3def.png";
+    const asset = vivellarGrinderGalleryImage(url)!;
+    expect(asset.image.sizes).toBe(GRINDER_GALLERY_SIZES);
+    expect(asset.image.srcSet.split(", ").map((item) => item.split(" ")[1])).toEqual(["360w", "480w", "720w", "1080w"]);
+    expect(asset.thumb.src).toBe("/product-gallery/moedor/brinde-de-natal-160.webp");
+    for (const src of [asset.thumb.src, ...asset.image.srcSet.split(", ").map((candidate) => candidate.split(" ")[0]!)]) {
+      expect(src).toMatch(/^\/product-gallery\/moedor\/brinde-de-natal-\d+\.webp$/);
+      expect(statSync("public" + src).size).toBeLessThan(130_000);
     }
   });
 
