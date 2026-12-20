@@ -2,7 +2,6 @@ import { useUtmifyProducts } from "@/lib/utmify-products";
 import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
 import { ProductDetails, ProductAccordion as Accordion } from './ProductDetails';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
-import { premiumHeaderConfig } from '@/lib/header-premium';
 import './sewing-product-story.css';
 import './petit-product-story.css';
 import './product-cart-pulse.css';
@@ -323,7 +322,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           </div>
           {infoAt("description")}{locatorAt("description")}
           {customAt("after_description")}
-          <ProductPurchaseInformationSection storeId={store.id} logoUrl={store.logo_url} storeName={store.name} confidenceAccent={premiumHeaderConfig(store.header, store.id).background} />
+          <ProductPurchaseInformationSection storeId={store.id} logoUrl={store.logo_url} storeName={store.name} />
         </section>
       </main>
 

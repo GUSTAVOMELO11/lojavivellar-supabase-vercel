@@ -1,7 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import { responsiveImage } from '@/lib/media-url';
-import { ProductConfidenceSeal } from './ProductConfidenceSeal';
 import './product-purchase-information.css';
 
 type IllustrationKind = 'tracking' | 'calendar' | 'returns';
@@ -104,7 +103,7 @@ function GuaranteeCard({ kind, title, children }: { kind: IllustrationKind; titl
 }
 
 /** A single code-drawn guarantee for all Vivellar products, outside descriptions and before reviews. */
-export function ProductPurchaseInformationSection({ storeId, logoUrl, storeName = 'Vivellar', confidenceAccent }: { storeId: string; logoUrl?: string | null; storeName?: string; confidenceAccent?: string }) {
+export function ProductPurchaseInformationSection({ storeId, logoUrl, storeName = 'Vivellar' }: { storeId: string; logoUrl?: string | null; storeName?: string }) {
   if (storeId !== ROOT_STOREFRONT_ID) return null;
   return <>
     <section data-product-purchase-information data-purchase-information-version="gold-cards" aria-label="Nossa garantia | Risco zero" className="purchase-info">
@@ -121,7 +120,6 @@ export function ProductPurchaseInformationSection({ storeId, logoUrl, storeName 
         <GuaranteeCard kind="returns" title="Trocas, devoluções e garantia">Se o produto chegar danificado, fale com nosso suporte. Você pode acionar a garantia e solicitar a devolução.</GuaranteeCard>
       </div>
     </section>
-    <ProductConfidenceSeal accentColor={confidenceAccent} />
     <hr data-product-purchase-information-divider className="mx-auto mt-6 max-w-[640px]" style={{ border: 0, borderTop: '1px solid #f5e8d2' }} />
   </>;
 }
