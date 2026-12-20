@@ -49,13 +49,23 @@ describe("Vivellar's electric grinder description", () => {
     expect(existsSync("public/product-landings/moedor/demo-quadrado.mp4")).toBe(false);
     const images = [...doc.images];
     expect(images).toHaveLength(7);
-    expect(images.every((img) => img.getAttribute("src")?.endsWith("-640.webp?v=2"))).toBe(true);
+    expect(images.every((img) => img.getAttribute("src")?.endsWith("-640.webp?v=3"))).toBe(true);
     const paths = images.map((img) => img.getAttribute("src")!.split("?")[0]!);
-    expect(new Set(paths).size).toBe(7);
+    expect(paths.map(path => path.split("/").pop())).toEqual([
+      "02-disco-grosso-640.webp",
+      "03-disco-fino-640.webp",
+      "01-moedor-carne-e-linguica-640.webp",
+      "04-pecas-removiveis-640.webp",
+      "06-lamina-de-inox-640.webp",
+      "07-encaixe-da-lamina-640.webp",
+      "00-capa-moedor-640.webp",
+    ]);
     expect(paths.filter(path => path.endsWith("-640.webp"))).toHaveLength(7);
     expect(paths.reduce((bytes, path) => bytes + statSync("public" + path).size, 0)).toBeLessThan(240_000);
     for (const img of images) {
-      expect(img.getAttribute("srcset")).toContain("1000w");
+      const full = img.getAttribute("src")!.replace("-640.webp", ".webp");
+      expect(img.getAttribute("srcset")).toContain(full + " 1254w");
+      expect(existsSync("public" + full.split("?")[0])).toBe(true);
       expect(img.getAttribute("sizes")).toMatch(/^auto,/);
     }
     for (const [i, path] of paths.entries()) {

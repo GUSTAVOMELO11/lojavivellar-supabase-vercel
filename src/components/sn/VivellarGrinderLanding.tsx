@@ -54,14 +54,14 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/02-disco-grosso-640.webp?v=2"
-              srcSet="/product-landings/moedor/02-disco-grosso-640.webp?v=2 640w, /product-landings/moedor/02-disco-grosso.webp 1000w"
+              src="/product-landings/moedor/02-disco-grosso-640.webp?v=3"
+              srcSet="/product-landings/moedor/02-disco-grosso-640.webp?v=3 640w, /product-landings/moedor/02-disco-grosso.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
-              alt="Disco grosso de moagem, com orifícios maiores e exemplos de carne e linguiça."
+              alt="Disco grosso com furos maiores e carne saindo do moedor em fios grossos."
             />
             <figcaption>
               <GrindingDisc />
@@ -71,14 +71,14 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/03-disco-fino-640.webp?v=2"
-              srcSet="/product-landings/moedor/03-disco-fino-640.webp?v=2 640w, /product-landings/moedor/03-disco-fino.webp 1000w"
+              src="/product-landings/moedor/03-disco-fino-640.webp?v=3"
+              srcSet="/product-landings/moedor/03-disco-fino-640.webp?v=3 640w, /product-landings/moedor/03-disco-fino.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
-              alt="Disco fino, com orifícios menores e exemplos de peixe e alho."
+              alt="Disco fino com furos menores e detalhe da moagem mais fina."
             />
             <figcaption>
               <GrindingDisc fine />
@@ -111,14 +111,14 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/08-moedor-e-acessorios-640.webp?v=2"
-              srcSet="/product-landings/moedor/08-moedor-e-acessorios-640.webp?v=2 640w, /product-landings/moedor/08-moedor-e-acessorios.webp 1000w"
+              src="/product-landings/moedor/01-moedor-carne-e-linguica-640.webp?v=3"
+              srcSet="/product-landings/moedor/01-moedor-carne-e-linguica-640.webp?v=3 640w, /product-landings/moedor/01-moedor-carne-e-linguica.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
-              alt="Moedor, discos perfurados, funil, empurrador e demais acessórios organizados ao redor do aparelho."
+              alt="Carne moída e linguiça em casa. Escolha o corte e os temperos. Detalhe da carne saindo do moedor."
             />
           </figure>
         </div>
@@ -134,11 +134,11 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art">
             <img
-              src="/product-landings/moedor/04-pecas-removiveis-640.webp?v=2"
-              srcSet="/product-landings/moedor/04-pecas-removiveis-640.webp?v=2 640w, /product-landings/moedor/04-pecas-removiveis.webp 1000w"
+              src="/product-landings/moedor/04-pecas-removiveis-640.webp?v=3"
+              srcSet="/product-landings/moedor/04-pecas-removiveis-640.webp?v=3 640w, /product-landings/moedor/04-pecas-removiveis.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
               alt="Ilustração do conjunto removível de moagem, com as peças separadas da base elétrica."
@@ -146,11 +146,11 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art">
             <img
-              src="/product-landings/moedor/06-lamina-de-inox-640.webp?v=2"
-              srcSet="/product-landings/moedor/06-lamina-de-inox-640.webp?v=2 640w, /product-landings/moedor/06-lamina-de-inox.webp 1000w"
+              src="/product-landings/moedor/06-lamina-de-inox-640.webp?v=3"
+              srcSet="/product-landings/moedor/06-lamina-de-inox-640.webp?v=3 640w, /product-landings/moedor/06-lamina-de-inox.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
               alt="Ilustração de perto da lâmina de corte de aço inoxidável."
@@ -173,11 +173,11 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=2"
-              srcSet="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=2 640w, /product-landings/moedor/07-encaixe-da-lamina.webp 1000w"
+              src="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=3"
+              srcSet="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=3 640w, /product-landings/moedor/07-encaixe-da-lamina.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
               alt="Comparação ilustrativa da posição da lâmina; confira o encaixe no manual do modelo."
@@ -221,14 +221,14 @@ export function VivellarGrinderLanding() {
         </div>
         <figure className="art">
           <img
-            src="/product-landings/moedor/05-uso-domestico-640.webp?v=2"
-              srcSet="/product-landings/moedor/05-uso-domestico-640.webp?v=2 640w, /product-landings/moedor/05-uso-domestico.webp 1000w"
+            src="/product-landings/moedor/00-capa-moedor-640.webp?v=3"
+              srcSet="/product-landings/moedor/00-capa-moedor-640.webp?v=3 640w, /product-landings/moedor/00-capa-moedor.webp?v=3 1254w"
               sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
-            width="1000"
-            height="1000"
+            width="1254"
+            height="1254"
             loading="lazy"
             decoding="async"
-            alt="Moedor de uso doméstico e acessórios para diferentes preparos em casa."
+            alt="Moedor elétrico sobre a bancada da cozinha, ao lado de uma porção de carne moída."
           />
         </figure>
       </section>

@@ -13,7 +13,7 @@ describe("Vivellar grinder gallery", () => {
       const copy = vivellarGrinderGalleryImage(url)!;
       expect(copy.thumb.src).toContain("-160.webp");
       expect(copy.image.src).toContain("-720.webp");
-      expect(copy.image.srcSet).toMatch(/360w, .*480w, .*720w, .*1000w$/);
+      expect(copy.image.srcSet).toMatch(/360w, .*480w, .*720w, .*1254w$/);
       expect(copy.image.srcSet).not.toContain("/api/public/media/");
       expect(copy.image.sizes).toBe(GRINDER_GALLERY_SIZES);
     }
@@ -41,7 +41,7 @@ describe("Vivellar grinder gallery", () => {
     expect(thumbs).toHaveLength(7);
     uploaded.forEach(({ url }, i) => {
       const resolved = vivellarGrinderGalleryImage(url)!;
-      expect(resolved.image.srcSet).toContain("1000w");
+      expect(resolved.image.srcSet).toContain("1254w");
       expect(slides[i + 1]?.getAttribute("src")).toBe(resolved.thumb.src);
       expect(slides[i + 1]?.getAttribute("srcset")).toBe(thumbs[i + 1]?.getAttribute("srcset"));
       expect(thumbs[i + 1]?.getAttribute("src")).toBe(resolved.thumb.src);
