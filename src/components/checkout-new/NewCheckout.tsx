@@ -42,6 +42,8 @@ import { rememberPixOrder, rememberedPixTokens } from "@/lib/pix-orders";
 import { getPixOrders, renewExpiredPixOrder } from "@/lib/pix-recovery.functions";
 import { trackAddPaymentInfo, trackPaymentPending } from "@/lib/meta-pixel";
 import { NcButton, NcCard, NcEdit, NcField, NcSection, NcStep, PayOption, ncHeading, ncVars } from "./NcParts";
+import { GrinderGiftLine } from "@/components/GrinderGiftLine";
+import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { NcSummary, brlMinus, type NcSummaryItem, type NcSummaryLine } from "./NcSummary";
 import { NcFooter } from "./NcFooter";
 import { NcPixPage } from "./NcPixPage";
@@ -541,9 +543,11 @@ export function NewCheckout({ store: inputStore, product, mode, config, catalog 
     ...(summaryPix ? [{ label: "Desconto Pix:", value: brlMinus(pixOffCents), green: true }] : []),
   ];
 
+  const gift = cartReady && basketItems.some(item => isVivellarGrinderLanding(store.id, item.slug))
+    ? <GrinderGiftLine /> : null;
   const summary = cfg.summary.visible && product && <NcSection cfg={cfg} k="summary">
     {!cartReady && !preview && <p role="alert" className="mb-3 rounded-lg border p-3 text-sm" style={{ borderColor: 'var(--nc-border)' }}>{basket.loading ? 'Atualizando os itens do carrinho…' : 'Revise os itens: um produto ou a quantidade está indisponível.'}{basket.error && <button type="button" className="ml-2 underline" onClick={() => void basket.refetch()}>Tentar novamente</button>}</p>}
-    <NcSummary cfg={cfg} open={summaryOpen} onToggle={() => setSummaryOpen(o => !o)}
+    <NcSummary cfg={cfg} giftSlot={gift} open={summaryOpen} onToggle={() => setSummaryOpen(o => !o)}
       itemCount={basketItems.reduce((s, i) => s + i.quantity, 0) + (addon ? 1 : 0)} items={summaryItems} lines={summaryLines}
       totalCents={summaryTotalCents} totalOnPix={summaryPix} pixBeforeSelection={summaryPix && method === null}
       installmentText={showCard && bestInst && freeN > 1 && !summaryPix ? `${freeN}x de ${brl(bestInst.installmentCents / 100)}` : null}
@@ -682,7 +686,7 @@ export function NewCheckout({ store: inputStore, product, mode, config, catalog 
         {banner && <div className="min-w-0 lg:col-span-2 lg:row-start-1">{banner}</div>}
         <div className={`nc-aside grid min-w-0 gap-[var(--nc-gap)] lg:col-start-2 ${asideRow}`}>
           <div className={cfg.summary.visible ? "lg:hidden" : ""}>{couponBox}</div>
-          {summary}
+          {cfg.summary.visible ? summary : gift}
         </div>
         <div className={`min-w-0 lg:col-start-1 ${asideRow}`}>{steps}</div>
       </div>}

@@ -1,3 +1,4 @@
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -37,14 +38,14 @@ const makeProduct = (slug: string, name: string, price: number) =>
   }) as unknown as Product;
 const mini = makeProduct("mini", "Mini Lavadora Petit", 137.9);
 const loucas = makeProduct("loucas", "Lava-louças Portátil", 157);
-function show(preview = false) {
+function show(preview = false, selectedStore = store) {
   return render(
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
       <SideCart
-        store={store}
-        config={prepareCleanCart(undefined, store.id)}
+        store={selectedStore}
+        config={prepareCleanCart(undefined, selectedStore.id)}
         open
         onClose={() => undefined}
         {...(preview ? { preview: { product: mini, variant: {}, quantity: 1 } } : {})}
@@ -204,4 +205,23 @@ describe("Carrinho Clean com vários produtos", () => {
     expect(api.catalog).not.toHaveBeenCalled();
     expect(api.navigate).not.toHaveBeenCalled();
   });
+});
+
+it("exibe uma faca grátis até remover o moedor e não soma o brinde ao carrinho", async () => {
+  const vivellar = { ...store, id: ROOT_STOREFRONT_ID };
+  const grinder = makeProduct("maquina-de-moer-carne-eletrica-500w-multifuncional", "Moedor", 123);
+  api.catalog.mockResolvedValue([mini, grinder]);
+  addToCartDirect(mini, vivellar, 1, {});
+  addToCartDirect(grinder, vivellar, 1, {});
+  const { container } = show(false, vivellar);
+  expect(await screen.findByText("Faca Churrasco Inox")).toBeInTheDocument();
+  expect(container.querySelector("[data-grinder-gift]")).toHaveTextContent("R$ 0,00");
+  expect(container.querySelector("[data-cart-total]")).toHaveTextContent("260,90");
+  fireEvent.click(screen.getByRole("button", { name: "Aumentar quantidade de Moedor" }));
+  expect(screen.getAllByText("Brinde de Natal")).toHaveLength(1);
+  expect(readDraft()?.items).toHaveLength(2);
+  expect(container.querySelector("[data-cart-total]")).toHaveTextContent("383,90");
+  fireEvent.click(screen.getByRole("button", { name: "Remover Moedor" }));
+  await waitFor(() => expect(container.querySelector("[data-cart-total]")).toHaveTextContent("137,90"));
+  expect(screen.queryByText("Brinde de Natal")).toBeNull();
 });

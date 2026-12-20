@@ -1,3 +1,4 @@
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { emptyDraft, readDraft, writeDraft } from '@/lib/checkout-store';
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -596,5 +597,27 @@ describe('aviso de cartão e escolha explícita do Pix', () => {
     expect(api.toPix).toHaveBeenCalledExactlyOnceWith({ data: { order_number: 'CARTAO-TESTE' } });
     expect(api.order).toHaveBeenCalledTimes(2);
     expect(api.order.mock.lastCall?.[0].data).toMatchObject({ quantity: 2, customer: readDraft()?.customer });
+  });
+});
+
+describe("Brinde do moedor no resumo do checkout", () => {
+  const grinder = { ...product, slug: "maquina-de-moer-carne-eletrica-500w-multifuncional", title: "Moedor", price: 123 };
+  it.each([true, false])("exibe um único brinde no resumo aberto ou fechado (carrinho múltiplo: %s)", async (multiple) => {
+    const shop = { ...store, id: ROOT_STOREFRONT_ID };
+    const first = multiple ? product : grinder;
+    const items = [product, grinder].map(p => ({ slug: p.slug, quantity: 1, variant: {} }));
+    api.catalog.mockResolvedValue([product, grinder]);
+    writeDraft({ ...emptyDraft, store_id: shop.id, slug: first.slug, quantity: 1, ...(multiple ? { items } : {}) });
+    const { container } = render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <NewCheckout store={shop} product={first} mode="live" config={{ summary: { expanded: true } }} />
+    </QueryClientProvider>);
+    await screen.findByText("Faca Churrasco Inox");
+    expect(container.querySelector(".nc-summary [data-grinder-gift]")).toHaveTextContent("R$ 0,00");
+    expect(container.querySelector(".nc-summary-totals")).toHaveTextContent(multiple ? "223,00" : "123,00");
+    fireEvent.click(screen.getByRole("button", {name: "Recolher resumo do pedido"}));
+    expect(screen.getAllByText("Brinde de Natal")).toHaveLength(1);
+    expect(readDraft()?.items).toEqual(multiple ? items : undefined);
+    expect(api.order).not.toHaveBeenCalled();
+    expect(api.charge).not.toHaveBeenCalled();
   });
 });

@@ -1,3 +1,5 @@
+import { GrinderGiftLine } from "@/components/GrinderGiftLine";
+import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { useUtmifyProducts } from "@/lib/utmify-products";
 import { useEffect, useRef } from "react";
 import { CHECKOUT_PATH } from "@/lib/checkout-route";
@@ -378,6 +380,9 @@ export function SideCart({
                   </div>
                 </article>
               ))}
+              {valid && lines.some(({ item }) => isVivellarGrinderLanding(store.id, item.slug)) && (
+                <GrinderGiftLine />
+              )}
             </div>
           ) : (
             <div className="grid place-items-center px-4 py-14 text-center">
