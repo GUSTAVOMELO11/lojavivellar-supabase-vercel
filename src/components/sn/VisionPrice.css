@@ -1,0 +1,34 @@
+[data-vivellar-price] > div:first-child { column-gap: 7px; }
+[data-vivellar-price] > div:first-child > [data-price] {
+  letter-spacing: -.035em;
+  font-variant-numeric: proportional-nums;
+  white-space: nowrap;
+}
+[data-vivellar-price] > div:first-child > .line-through {
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  transform: translateY(3px);
+  letter-spacing: -.025em;
+}
+[data-vivellar-price] [data-vision-badge] {
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 12px;
+}
+[data-vivellar-price] p:is([data-vision-installments], [data-vision-pix]) {
+  line-height: 21px;
+  font-weight: 300;
+  letter-spacing: .005em;
+  column-gap: 6px;
+}
+[data-vivellar-price] p[data-vision-installments] > svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+[data-vivellar-price] p[data-vision-pix] > svg { opacity: .65; }
+[data-vivellar-price] p:is([data-vision-installments], [data-vision-pix]) strong {
+  font-weight: 400;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}

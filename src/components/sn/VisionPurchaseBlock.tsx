@@ -1,3 +1,5 @@
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
+import './VisionPrice.css';
 import { responsiveImage } from '@/lib/media-url';
 import { CreditCard, Minus, Plus, ShoppingCart } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
@@ -48,6 +50,7 @@ function firstSelection(product: Product): Record<string, string> {
  */
 export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy, onCart, ctaRef, onSelectionChange, onVariantChoose, variantDevice, revealVariants = false }: Props) {
   const c = resolveVision(config);
+  const vivellar = store.id === ROOT_STOREFRONT_ID;
   const [selection, setSelection] = useState<Record<string, string>>(() => firstSelection(product));
   useEffect(() => { onSelectionChange?.(selection); }, [selection, onSelectionChange]);
   const groups = (product.variants ?? []).filter((g) => g.options.length > 0);
@@ -84,7 +87,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
     <span
       data-vision-badge
       className="inline-flex items-center whitespace-nowrap font-bold uppercase leading-none"
-      style={{ background: c.badge_bg, color: c.badge_color, borderRadius: shapeRadius(c.badge_shape), fontSize: c.badge_size, padding: `${Math.round(c.badge_size * 0.45)}px ${Math.round(c.badge_size * 0.6)}px` }}
+      style={{ background: c.badge_bg, color: c.badge_color, borderRadius: shapeRadius(c.badge_shape), fontSize: vivellar ? c.badge_size + 1 : c.badge_size, padding: `${Math.round(c.badge_size * 0.45)}px ${Math.round(c.badge_size * 0.6)}px` }}
     >
       {badgeLabel(c.badge_text, pct)}
     </span>
@@ -99,24 +102,29 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
 
   const text = stockText(c.stock_text);
   const priceInfo = (
-      <div className={`flex w-full flex-col ${center ? "items-center" : "items-start"}`}>
+      <div data-vivellar-price={vivellar || undefined} className={`flex w-full flex-col ${center ? "items-center" : "items-start"}`}>
         <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${center ? "justify-center" : ""}`}>
-          <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: c.price_weight, lineHeight: 1.1 }}>{brl(price)}</span>
+          <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: vivellar ? 450 : c.price_weight, lineHeight: 1.1 }}>{brl(price)}</span>
           {c.compare_show && previous > price && (
-            <span data-price className="line-through" style={{ color: c.compare_color, fontSize: c.compare_size, lineHeight: 1.1 }}>{brl(previous)}</span>
+            <span data-price className="line-through" style={{ color: c.compare_color, fontSize: vivellar ? c.compare_size - 1 : c.compare_size, lineHeight: 1.1 }}>{brl(previous)}</span>
           )}
           {beside && badge}
         </div>
         {store.home?.product_payment_options?.position === 'after_price' && paymentOptions}
         {c.installments_show && inst && (
-          <p data-vision-installments className="mt-2 flex items-center gap-2 leading-tight" style={{ color: c.installments_color, fontSize: c.installments_size }}>
+          <p data-vision-installments className="mt-2 flex items-center gap-2 leading-tight" style={{ color: c.installments_color, fontSize: vivellar ? c.installments_size + 2 : c.installments_size }}>
             {c.installments_icon_show && <CreditCard size={Math.round(c.installments_size * 1.15)} strokeWidth={1.6} className="shrink-0" />}
             <span>até {inst.n}x de <strong style={{ color: c.installments_value_color }}>{brl(inst.installmentCents / 100)}</strong>{inst.free ? " sem juros" : ""}</span>
           </p>
         )}
         {c.pix_show && pix && (
-          <p data-vision-pix className="mt-1.5 flex flex-wrap items-center gap-2 leading-tight" style={{ color: c.pix_text, fontSize: c.pix_title_size }}>
-            <PixIcon size={c.pix_icon_size} color={c.pix_icon} />
+          <p data-vision-pix className="mt-1.5 flex flex-wrap items-center gap-2 leading-tight" style={{ color: c.pix_text, fontSize: vivellar ? c.pix_title_size + 2 : c.pix_title_size }}>
+            {vivellar ? (
+              <svg width={c.pix_icon_size} height={c.pix_icon_size} viewBox="0 0 24 24" fill="none" stroke={c.pix_icon} strokeWidth="1" strokeLinejoin="round" aria-hidden className="shrink-0">
+                <path d="M9.5 2a3.54 3.54 0 0 1 5 0L22 9.5a3.54 3.54 0 0 1 0 5L14.5 22a3.54 3.54 0 0 1-5 0L2 14.5a3.54 3.54 0 0 1 0-5Z" />
+                <path d="M5 6.5h1q1 0 2 1l8 9q1 1 2 1h1M5 17.5h1q1 0 2-1l8-9q1-1 2-1h1" />
+              </svg>
+            ) : <PixIcon size={c.pix_icon_size} color={c.pix_icon} />}
             <span>ou <strong data-price style={{ color: c.pix_price_color }}>{brl(pix.pixCents / 100)}</strong> no Pix</span>
             {c.pix_badge_show && pix.label && (
               <span
