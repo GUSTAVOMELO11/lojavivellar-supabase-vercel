@@ -84,3 +84,8 @@
   font: 400 12px/15px "Vivellar Cards", sans-serif;
   color: #818898;
 }
+
+/* Only tighten the transition from Vivellar payment logos to the benefit cards. */
+.product-purchase-wrap:has([data-vivellar-brands]):has(+ [data-editor-section="product-info"] > [data-vivellar-benefits]) {
+  --benefit-gap-reduction: 10px;
+}

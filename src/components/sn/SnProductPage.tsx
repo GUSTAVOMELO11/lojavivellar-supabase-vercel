@@ -218,7 +218,10 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           {!vision && product.variants.length > 0 && <ProductVariants product={product} selection={pageSelection} onChoose={(group, value) => { const next = { ...pageSelection, [group]: value }; setPageSelection(next); showVariantImage(next); }} config={inlineVariantConfig} device={variantDevice} />}
           {purchaseOn && infoAt("quantity")}{purchaseOn && locatorAt("quantity")}
           {purchaseOn ? (
-            <div style={{ marginTop: purchaseOuter?.marginTop, marginBottom: purchaseOuter?.marginBottom }}>
+            <div className="product-purchase-wrap" style={{
+              marginTop: purchaseOuter?.marginTop,
+              marginBottom: `max(0px, calc(${purchaseOuter?.marginBottom ?? 0}px - var(--benefit-gap-reduction, 0px)))`,
+            }}>
               {vision ? (
                 <VisionPurchaseBlock
                   product={product}
