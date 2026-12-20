@@ -1,4 +1,4 @@
-import { BookOpen, ChefHat, Droplets, ShieldAlert } from "lucide-react";
+import { ChefHat, Droplets, ShieldAlert } from "lucide-react";
 import { PROCESSOR_ART } from "@/lib/vivellar-processor";
 import "./vivellar-processor-landing.css";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
@@ -42,7 +42,7 @@ export function VivellarProcessorLanding() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <div className="recipe-mark" aria-hidden="true"><ChefHat size={27} /></div>
-              <h2 id="vivellar-processador-titulo">A receita pede tudo picado.<br/><em>Não precisa ser tudo na mão.</em></h2>
+              <h2 id="vivellar-processador-titulo">A receita pede tudo picado.<br/>Não precisa ser tudo na mão.</h2>
               <p className="intro">A cenoura do refogado, o alho do tempero, a carne do recheio. Com o processador Vivellar, você pode <strong>picar legumes, preparar temperos e triturar carne sem osso</strong>, sem ficar na tábua a cada ingrediente.</p>
             </div>
             <figure className="art hero-art">
@@ -56,7 +56,7 @@ export function VivellarProcessorLanding() {
 
       <section className="ideas section wrap" aria-labelledby="vivellar-processor-ideias">
           <div className="section-head">
-            <h2 id="vivellar-processor-ideias">Vários ingredientes, <em>um só processador</em></h2>
+            <h2 id="vivellar-processor-ideias">Vários ingredientes, um só processador</h2>
             <p>Use a lâmina para picar ou triturar, conforme o ingrediente e a textura que a receita pede.</p>
           </div>
           <div className="uses">
@@ -72,7 +72,7 @@ export function VivellarProcessorLanding() {
       <section className="band" aria-labelledby="vivellar-processor-detalhes">
           <div className="wrap section">
             <div className="section-head">
-              <h2 id="vivellar-processor-detalhes">Recipiente de inox e <em>motor com alça</em></h2>
+              <h2 id="vivellar-processor-detalhes">Recipiente de inox e motor com alça</h2>
               <p>O recipiente de inox acomoda os ingredientes, e a alça oferece um ponto firme para segurar a unidade do motor na hora de retirar a parte de cima.</p>
             </div>
             </div>
@@ -89,7 +89,6 @@ export function VivellarProcessorLanding() {
             <li>Feche o recipiente e encaixe o motor.</li>
             <li>Com tudo montado, conecte à tomada e acione o motor.</li>
           </ol>
-          <p className="caption"><BookOpen size={17} aria-hidden="true" />Ilustrações de montagem. Siga o manual da sua versão.</p>
           <div className="media-grid">
             <figure className="art"><img {...PROCESSOR_ART.assembly} width={1000} height={1000} loading="lazy" decoding="async" alt="Montagem em quatro etapas: encaixar a lâmina, adicionar os ingredientes, fechar e ligar."/></figure>
             <figure className="art"><img {...PROCESSOR_ART.fit} width={1000} height={1000} loading="lazy" decoding="async" alt="Ilustração que compara o encaixe correto e o incorreto da lâmina."/></figure>
@@ -100,7 +99,7 @@ export function VivellarProcessorLanding() {
           <div className="wrap section split">
             <div className="section-head">
               <Droplets className="wash" size={27} aria-hidden="true" />
-              <h2 id="vivellar-processor-limpeza">Desmonte <em>para limpar</em></h2>
+              <h2 id="vivellar-processor-limpeza">Desmonte para limpar</h2>
               <p>Depois de desligar e tirar o plugue da tomada, espere a lâmina parar por completo. Lave a tigela separadamente e limpe as demais peças conforme o manual.</p>
               <p className="safety"><ShieldAlert size={21} aria-hidden="true" />Segure a lâmina pelo eixo, longe dos gumes. <strong>A unidade do motor não deve ser mergulhada em água.</strong></p>
             </div>
@@ -110,7 +109,7 @@ export function VivellarProcessorLanding() {
 
       <section className="wrap section questions" aria-labelledby="vivellar-processor-duvidas">
           <div className="section-head">
-            <h2 id="vivellar-processor-duvidas">Dúvidas <em>frequentes</em></h2>
+            <h2 id="vivellar-processor-duvidas">Dúvidas frequentes</h2>
           </div>
           <dl>
             <div>
