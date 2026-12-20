@@ -41,8 +41,27 @@ import petitDetail360 from '@/assets/storefront-images/026ff42a-82d4-1982-9696-0
 
 import petitDetail480 from '@/assets/storefront-images/026ff42a-82d4-1982-9696-0fa71cc6f80d-480.webp?url&no-inline';
 
+import { catalogPhotos } from "./catalog-photos";
+import main160 from "@/assets/storefront-images/moedor-principal-160.webp?url&no-inline";
+import main360 from "@/assets/storefront-images/moedor-principal-360.webp?url&no-inline";
+import main480 from "@/assets/storefront-images/moedor-principal-480.webp?url&no-inline";
+import main720 from "@/assets/storefront-images/moedor-principal-720.webp?url&no-inline";
+
 type ImageVariants = { width: number; variants: ReadonlyArray<{ width: number; url: string }> };
 export const STOREFRONT_IMAGE_VARIANTS: Readonly<Record<string, ImageVariants>> = {
+  ...catalogPhotos,
+  '/api/public/media/8bb09a8c-584e-42dd-b6fa-1c5e8569e00d.png': {
+    width: 1254,
+    variants: [160, 480, 720, 1080].map(width => ({ width, url: `/product-gallery/gaveteiro/slide-1-${width}.webp` })),
+  },
+  '/api/public/media/23b31560-a15b-4a64-ac89-e1062be3d94b.webp': {
+    width: 900,
+    variants: [160, 360, 480, 720].map(width => ({ width, url: `/product-landings/processador/v1/principal-${width}.webp` })),
+  },
+  '/api/public/media/5c3f93f5-45e5-4936-bac0-19f7daa4a65f.webp': {
+    width: 1000,
+    variants: [{ width: 160, url: main160 }, { width: 360, url: main360 }, { width: 480, url: main480 }, { width: 720, url: main720 }],
+  },
   '/api/public/media/01b7814a-6162-3442-3c88-bb9e0cef0a20.webp': { width: 1254, variants: [{ width: 240, url: image0 }, { width: 360, url: image1 }, { width: 480, url: image2 }] },
   '/api/public/media/3ed0a867-25ef-4e36-b15c-2899c1a16ed8.webp': { width: 950, variants: [{ width: 240, url: image3 }, { width: 360, url: image4 }, { width: 480, url: image5 }] },
   '/api/public/media/93da1665-5ad4-9255-7ac5-decf4f3b1f64.webp': { width: 1254, variants: [{ width: 240, url: image6 }, { width: 360, url: image7 }, { width: 480, url: image8 }, { width: 720, url: image9 }] },

@@ -1,11 +1,5 @@
-import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
-import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
-import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
-import { hasVivellarPetitImageAssets, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
-import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
-import { vivellarJutaGalleryImage } from "@/lib/vivellar-juta-gallery";
-import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
-import { imageSrcSet, sizedImage } from "@/lib/media-url";
+import { resolveProductDetailsStarter } from "@/lib/product-details-starters";
+import { normalizeProductDetailsPage } from "@/lib/product-custom-page";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { preloadVivellarProductDescription } from "@/components/sn/VivellarProductDescription";
@@ -21,9 +15,11 @@ export const Route = createFileRoute("/produto/$slug")({
       retryOnNetworkError(() => getStoreSettings({ data: { productSlug: params.slug } })),
     ]);
     if (!product) throw notFound();
-    if (store?.id) {
-      // Await code only; on failure leave React's existing lazy/error path intact.
-      await preloadVivellarProductDescription(store.id, product)?.catch(() => undefined);
+    if (import.meta.env.SSR && store?.id) {
+      // Embed the published landing, including editor sections, in this HTML.
+      // React can hydrate its Suspense boundaries independently of the buy controls.
+      const page = normalizeProductDetailsPage(resolveProductDetailsStarter(store.home?.product_pages, store.id, product));
+      await preloadVivellarProductDescription(store.id, product, page?.mode === "custom" && page.sections.length > 0)?.catch(() => undefined);
     }
     return { product, store: store! };
   },
@@ -31,22 +27,6 @@ export const Route = createFileRoute("/produto/$slug")({
   headers: ({ loaderData }) => loaderData?.product?.id && loaderData.store?.id ? { 'X-Storefront-Document': 'product' } : {},
   head: ({ loaderData }) => {
     const first = loaderData?.product?.media?.find((m: { type?: string }) => m.type !== "video") as { url?: string } | undefined;
-    const store = loaderData?.store;
-    const product = loaderData?.product;
-    let localHero;
-    if (first?.url && store?.id && product?.media?.[0]?.type === "image") {
-      if (isVivellarProcessor(store.id, product.slug)) {
-        localHero = vivellarProcessorGalleryImage(first.url)?.image;
-      } else if (isVivellarGrinderLanding(store.id, product.slug)) {
-        localHero = vivellarGrinderGalleryImage(first.url)?.image;
-      } else if (isVivellarSewingLanding(store.id, product.id, product.slug, false)) {
-        localHero = vivellarSewingGalleryImage(first.url)?.image;
-      } else if (isVivellarJutaLanding(store.id, product.id, product.slug, false)) {
-        localHero = vivellarJutaGalleryImage(first.url)?.image;
-      } else if (hasVivellarPetitImageAssets(store.id, product)) {
-        localHero = vivellarPetitGalleryImage(first.url)?.image;
-      }
-    }
     const title = loaderData?.product?.title ?? "Produto";
     const description =
       loaderData?.product?.subtitle ??
@@ -61,9 +41,6 @@ export const Route = createFileRoute("/produto/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(first?.url?.startsWith('https://') ? [{ property: 'og:image', content: first.url }, { name: 'twitter:image', content: first.url }] : []),
       ],
-      links: first?.url
-        ? [{ rel: "preload", as: "image", href: localHero?.src ?? sizedImage(first.url, 720), imageSrcSet: localHero?.srcSet ?? imageSrcSet(first.url), imageSizes: localHero?.sizes ?? "(min-width: 520px) 520px, 100vw", fetchPriority: "high" }]
-        : [],
     };
   },
   notFoundComponent: () => (

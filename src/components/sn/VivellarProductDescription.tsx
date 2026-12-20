@@ -1,4 +1,5 @@
 import { lazy, type ComponentProps, type ComponentType } from "react";
+import { ProductDetailsContent } from "./ProductDetailsContent";
 import type { Product } from "@/lib/product-types";
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
@@ -37,14 +38,24 @@ export const VivellarGrinderLanding = grinder.Description;
 export const VivellarProcessorLanding = processor.Description;
 export const VivellarSewingLanding = sewing.Description;
 export const VivellarJutaLanding = juta.Description;
-export const ProductDetails = standard.Description;
+export function ProductDetails(props: StandardProps & { renderPrepared?: boolean }) {
+  return props.sections?.length ? <standard.Description {...props} /> : <ProductDetailsContent product={props.product} />;
+}
+
+type SectionProps = ComponentProps<typeof import("./ProductCustomSections").ProductCustomSections>;
+const custom = preloadableDescription<SectionProps>(() => import("./ProductCustomSections").then(m => ({ default: m.ProductCustomSections })));
+export const ProductCustomSections = custom.Description;
 
 /** Prepare only the applicable description on a public Vivellar document. */
-export function preloadVivellarProductDescription(storeId: string, product: Pick<Product, "id" | "slug">) {
+export function preloadVivellarProductDescription(storeId: string, product: Pick<Product, "id" | "slug">, hasSections = false) {
   if (storeId !== ROOT_STOREFRONT_ID) return;
+  return Promise.all([descriptionModule(storeId, product, hasSections), hasSections && custom.preload()]);
+}
+
+function descriptionModule(storeId: string, product: Pick<Product, "id" | "slug">, hasSections: boolean) {
   if (isVivellarGrinderLanding(storeId, product.slug)) return grinder.preload();
   if (isVivellarProcessor(storeId, product.slug)) return processor.preload();
   if (isVivellarSewingLanding(storeId, product.id, product.slug, false)) return sewing.preload();
   if (isVivellarJutaLanding(storeId, product.id, product.slug, false)) return juta.preload();
-  return standard.preload();
+  return hasSections ? standard.preload() : undefined;
 }

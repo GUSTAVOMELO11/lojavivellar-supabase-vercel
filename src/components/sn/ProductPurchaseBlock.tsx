@@ -131,7 +131,7 @@ export function ProductPurchaseBlock({ product, store, config, qty, setQty, onBu
             type="button"
             onClick={onBuy}
             className={`px-8 transition-opacity hover:opacity-90 active:scale-[0.99] ${c.buy_width === "full" ? "w-full" : center ? "self-center" : "self-start"}`}
-            data-store-button="" style={{ background: c.buy_bg, color: c.buy_color, borderRadius: radius, height: c.button_height, fontWeight: c.buy_weight, fontSize: c.buy_font_size }}
+            data-product-buy-action="" data-store-button="" style={{ background: c.buy_bg, color: c.buy_color, borderRadius: radius, height: c.button_height, fontWeight: c.buy_weight, fontSize: c.buy_font_size }}
           >
             {c.buy_text}
           </button>

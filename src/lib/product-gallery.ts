@@ -1,3 +1,6 @@
+// The HTML preload and the visible image must choose the same candidate.
+export const GALLERY_IMAGE_SIZES = "(min-width: 1200px) 587px, (min-width: 1024px) calc(54.55vw - 68px), calc(100vw - 40px)";
+
 /**
  * Página de produto > Galeria de imagens: card visual opcional em `home.product_gallery`.
  * A galeria com miniaturas é o único modelo. Arquivo seguro para navegador e servidor.

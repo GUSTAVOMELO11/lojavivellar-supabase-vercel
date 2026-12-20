@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { SnGallery } from './SnGallery';
@@ -42,4 +43,26 @@ describe('product gallery image requests',()=>{
     rerender(<SnGallery media={media} title="Produto" thumbs={thumbs} imageSelection={{url:'/white.jpg'}}/>);
     expect(screen.getByRole('button',{name:'Ver imagem 2'})).toHaveAttribute('aria-current','true');
   });
+});
+
+it("reuses the thumbnail until a regular gallery slide is requested", () => {
+  const url = "/api/public/media/201a3ed7-fcdf-400d-ac6f-0609d1b5f989.webp";
+  const {container} = render(<SnGallery media={[media[0]!, {type:"image", url}]} title="Kit" deferInactiveImages />);
+  const slide = screen.getByAltText("Kit — imagem 2");
+  expect(slide).not.toHaveAttribute("srcset");
+  expect(slide.getAttribute("src")).toBe(container.querySelector('[aria-label="Ver imagem 2"] img')?.getAttribute("src"));
+  expect(slide.getAttribute("src")).toContain("-160.webp");
+  fireEvent.click(screen.getByRole("button", {name: "Ver imagem 2"}));
+  expect(slide.getAttribute("srcset")).toContain("-720.webp");
+});
+
+it("preloads only the exact visible hero candidate in the server markup", () => {
+  const cover = {type: "image" as const, url: "/api/public/media/201a3ed7-fcdf-400d-ac6f-0609d1b5f989.webp"};
+  const markup = renderToStaticMarkup(<SnGallery media={[cover, media[1]!]} title="Kit" deferInactiveImages />);
+  const page = new DOMParser().parseFromString(markup, "text/html");
+  const hints = page.querySelectorAll('link[rel="preload"][as="image"]');
+  const hero = page.querySelector('img[fetchpriority="high"]');
+  expect(hints).toHaveLength(1);
+  expect(hints[0]?.getAttribute("imagesrcset")).toBe(hero?.getAttribute("srcset"));
+  expect(hints[0]?.getAttribute("imagesizes")).toBe(hero?.getAttribute("sizes"));
 });

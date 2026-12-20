@@ -14,13 +14,14 @@ import { CHECKOUT_PATH } from "@/lib/checkout-route";
 import { useProductCheckoutPreload } from "./useProductCheckoutPreload";
 import { StoreTypography } from "@/components/sn/StoreTypography";
 import { Crown, Flag, Gift, Heart, Minus, Plus, ShieldCheck, Sparkles, Star, Tag, Truck, Zap } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { brl } from "@/lib/format";
 import { trackViewContent, useMetaPageView } from "@/lib/meta-pixel";
 import { ProductBadges } from "./ProductBadges";
 import type { Product, StoreSettings } from "@/lib/product-types";
+import { earlyProductTaps, resumeProductTaps, type ProductMain } from "./early-product-taps";
 import { SnGallery } from "./SnGallery";
 import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
@@ -54,11 +55,10 @@ import { findCombo, variantImage, variantPricing } from '@/lib/product-types';
 import { initiateProductCheckout } from '@/lib/product-checkout';
 
 import {
-  ProductDetails, VivellarGrinderLanding, VivellarJutaLanding,
+  ProductDetails, ProductCustomSections, VivellarGrinderLanding, VivellarJutaLanding,
   VivellarProcessorLanding, VivellarSewingLanding,
 } from "./VivellarProductDescription";
 
-const ProductCustomSections = lazy(() => import("./ProductCustomSections").then((module) => ({ default: module.ProductCustomSections })));
 const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
 
 type Props = { product: Product; store: StoreSettings; editorPreview?: boolean | undefined; variantDevice?: 'mobile' | 'desktop' | undefined };
@@ -68,7 +68,9 @@ export function SnProductPage(props: Props) {
 }
 
 function ProductPageContent({ product, store: inputStore, editorPreview = false, variantDevice }: Props) {
-  const store = applyStorePalette(inputStore);
+  const store = useMemo(() => applyStorePalette(inputStore), [inputStore]);
+  const main = useRef<ProductMain>(null);
+  useEffect(() => { resumeProductTaps(main.current); }, []);
   useUtmifyProducts(editorPreview ? undefined : store.id, "product", [product.id]);
   const [qty, setQty] = useState(1);
   const [expanded, setExpanded] = useState(false);
@@ -108,17 +110,35 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const infoCfg = store.home?.product_info;
   const infoOn = productInfoActive(infoCfg);
   // Página Personalizada: só acrescenta conteúdo exclusivo deste produto (modelo padrão intacto).
-  const resolvedPage = normalizeProductDetailsPage(resolveProductDetailsStarter(store.home?.product_pages, store.id, product));
-  const customPage = resolvedPage?.mode === "custom" ? resolvedPage : null;
-  const assistance = { storeId: store.id, productId: product.id };
-  const customAt = (anchor: CustomAnchor) => {
-    const sections = sectionsAt(customPage, anchor);
-    return sections.length ? (
-      <Suspense fallback={null}>
-        <ProductCustomSections sections={sections} preview={editorPreview} area={customPage} assistance={assistance} />
-      </Suspense>
-    ) : null;
-  };
+  // Keep the server-rendered boundaries stable while cart/variant state
+  // changes. A new boundary would discard the HTML until its chunk arrives.
+  const { customPage, customAt, description } = useMemo(() => {
+    const resolvedPage = normalizeProductDetailsPage(resolveProductDetailsStarter(store.home?.product_pages, store.id, product));
+    const customPage = resolvedPage?.mode === "custom" ? resolvedPage : null;
+    const assistance = { storeId: store.id, productId: product.id };
+    const blocks = new Map<CustomAnchor, React.ReactElement>();
+    for (const anchor of new Set(customPage?.sections.map(section => section.anchor))) {
+      if (anchor === "description_start") continue;
+      const sections = sectionsAt(customPage, anchor);
+      if (sections.length) blocks.set(anchor, (
+        <Suspense fallback={null}>
+          <ProductCustomSections sections={sections} preview={editorPreview} area={customPage} assistance={assistance} />
+        </Suspense>
+      ));
+    }
+    const sections = sectionsAt(customPage, "description_start");
+    const description = (
+      <Suspense fallback={null}>{isGrinder
+        ? <VivellarGrinderLanding />
+        : isProcessor ? <VivellarProcessorLanding />
+        : isSewing ? <VivellarSewingLanding />
+        : isJuta ? <VivellarJutaLanding />
+        : <ProductDetails renderPrepared={!editorPreview && store.id === ROOT_STOREFRONT_ID} product={product}
+            sections={petitImages ? optimizeVivellarPetitDescriptionImages(sections) : sections}
+            area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
+    );
+    return { customPage, customAt: (anchor: CustomAnchor) => blocks.get(anchor) ?? null, description };
+  }, [store, product, editorPreview, isGrinder, isProcessor, isSewing, isJuta, petitImages]);
   const infoAt = (anchor: InfoAnchor) => (
     infoOn && infoCfg && infoPosition(infoCfg) === anchor ? (
       <>
@@ -203,9 +223,10 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
       <StoreTypography typography={store.home?.typography} checkout={store.home?.new_checkout} />
       <SnHeader store={store} onCart={openCart} />
 
-      <main className="store-product-main mx-auto max-w-[1200px] pt-2 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-6 lg:pt-6">
+      <main ref={main} className="store-product-main mx-auto max-w-[1200px] pt-2 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-6 lg:pt-6">
+        {store.id === ROOT_STOREFRONT_ID && !editorPreview && <script dangerouslySetInnerHTML={{ __html: earlyProductTaps }} />}
         <div>
-          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing || isJuta || petitImages) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : isJuta ? vivellarJutaGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
+          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={store.id === ROOT_STOREFRONT_ID && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : isJuta ? vivellarJutaGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
         <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>
@@ -321,12 +342,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         <section className="px-4 lg:col-start-1 lg:px-0">
           {customAt("before_description")}
           <div data-editor-section="description" className="store-product-description mt-6" data-product-story={petitImages ? "petit" : !isSewing && store.id === ROOT_STOREFRONT_ID && product.id === '6bd51b60-cc82-4b61-a91a-81afc97ab835' ? 'sewing' : undefined}>
-            <Suspense fallback={null}>{isGrinder
-              ? <VivellarGrinderLanding />
-              : isProcessor ? <VivellarProcessorLanding />
-              : isSewing ? <VivellarSewingLanding />
-              : isJuta ? <VivellarJutaLanding />
-              : <ProductDetails renderPrepared={!editorPreview && store.id === ROOT_STOREFRONT_ID} product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
+            {description}
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
               return chart?.content ? (
@@ -353,7 +369,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       {customPage && sectionsAt(customPage, "before_reviews").length > 0 && <div className="mx-auto mt-10 max-w-[1200px] px-4 lg:px-6">{customAt("before_reviews")}</div>}
 
-      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing || isGrinder || isJuta} />}
+      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={store.id === ROOT_STOREFRONT_ID && !editorPreview} />}
 
       {infoOn && infoCfg && infoPosition(infoCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{infoAt("reviews")}</div>}
       {locatorOn && locatorCfg && locatorPosition(locatorCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{locatorAt("reviews")}</div>}

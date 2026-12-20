@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { GalleryVideo } from "@/components/product/GalleryVideo";
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import type { Media } from "@/lib/product-types";
-import { GALLERY_CARD_DEFAULTS, GALLERY_THUMB_ACCENT, galleryCardStyle } from "@/lib/product-gallery";
+import { GALLERY_IMAGE_SIZES, GALLERY_CARD_DEFAULTS, GALLERY_THUMB_ACCENT, galleryCardStyle } from "@/lib/product-gallery";
 
 type ImageSources = { src: string; srcSet: string; sizes: string };
 type ImageResolver = (url: string) => { image: ImageSources; thumb: ImageSources } | undefined;
@@ -30,7 +30,7 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
     setIndex(next);
   }, [activeImage, imageSelection, media, failedImage]);
   useEffect(() => {
-    if (activeImage !== failedImage) return;
+    if (!failedImage || activeImage !== failedImage) return;
     rail.current?.scrollTo({ left: 0, behavior: 'instant' });
     setIndex(0);
   }, [activeImage, failedImage]);
@@ -39,6 +39,7 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
     const el = rail.current;
     if (!el) return;
     const onScroll = () => setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+    onScroll();
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
@@ -68,10 +69,12 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
       <div ref={rail} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
         {media.map((m, i) => {
           const resolved = m.type === "image" ? resolveImage?.(m.url) : undefined;
-          const deferred = deferInactiveImages && i !== 0 && !!resolved;
+          const deferred = deferInactiveImages && i !== 0;
           const requested = i === index || i === requestedIndex;
           // Reuse exactly the thumbnail URL for slides the visitor has not opened yet.
-          const sources = deferred && !requested ? resolved?.thumb : resolved?.image;
+          const sources = deferred && !requested
+            ? resolved?.thumb ?? { src: sizedImage(m.url, 160) }
+            : resolved?.image;
           return (
           <div key={`${m.url}-${i}`} className="w-full shrink-0 snap-center">
             {m.type === "video" ? (
@@ -81,9 +84,10 @@ export function SnGallery({ media: sourceMedia, imageSelection, title, resolveIm
                 {...(sources ?? {
                   src: sizedImage(m.url, 720),
                   srcSet: imageSrcSet(m.url),
-                  sizes: "(min-width: 1024px) 600px, 100vw",
+                  sizes: GALLERY_IMAGE_SIZES,
                 })}
                 alt={m.alt ?? `${title} — imagem ${i + 1}`}
+                fetchPriority={i === 0 ? "high" : "auto"}
                 loading={i === 0 || (deferred && requested) ? "eager" : "lazy"}
                 onError={() => { if (m.url === activeImage) setFailedImage(m.url); }}
                 className="aspect-square w-full object-contain"

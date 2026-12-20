@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import {
-  preloadVivellarProductDescription, VivellarGrinderLanding, VivellarJutaLanding,
+  preloadVivellarProductDescription, ProductCustomSections, ProductDetails, VivellarGrinderLanding, VivellarJutaLanding,
   VivellarProcessorLanding, VivellarSewingLanding,
 } from "./VivellarProductDescription";
 
@@ -26,4 +26,16 @@ it.each([
 
 it("does not preload descriptions for a different store", () => {
   expect(preloadVivellarProductDescription("other-store", { id: "", slug: GRINDER_SLUG })).toBeUndefined();
+});
+
+it("includes a new product's description and custom sections in the HTML without a client request", async () => {
+  vi.stubEnv("SSR", true);
+  await preloadVivellarProductDescription(ROOT_STOREFRONT_ID, { id: "new", slug: "new-product" }, true);
+  const html = renderToString(<Suspense fallback={<em>placeholder</em>}>
+    <ProductCustomSections sections={[{ id: "new", type: "highlight", anchor: "description_start", title: "Nova seção" }]} />
+    <ProductDetails product={{description: [], catalog: { description_html: "<p>Texto da loja</p>" }}} />
+  </Suspense>);
+  expect(html).toContain("Nova seção");
+  expect(html).toContain("Texto da loja");
+  expect(html).not.toContain("placeholder");
 });

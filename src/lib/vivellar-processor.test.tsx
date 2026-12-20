@@ -29,7 +29,9 @@ describe("Vivellar processor product page", () => {
     const gallery = renderToStaticMarkup(<SnGallery title="Processador" media={media} resolveImage={vivellarProcessorGalleryImage} />);
     expect(gallery).toContain("principal-160.webp");
     expect(gallery).toContain("Próxima imagem");
-    expect(renderToStaticMarkup(<SnGallery title="Processador" media={media} />)).toContain(primary + "?w=240");
+    const catalog = renderToStaticMarkup(<SnGallery title="Processador" media={media} />);
+    expect(catalog).toContain("principal-160.webp");
+    expect(catalog).toContain(prep + "?w=240");
   });
 
   it("keeps full-size offscreen photos out of the initial product gallery", () => {

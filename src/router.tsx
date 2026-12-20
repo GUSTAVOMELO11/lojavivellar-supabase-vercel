@@ -1,38 +1,27 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { routeTree } from "./routeTree.gen";
-
-type ProductDescriptionHydration = { vivellarDescription?: { id: string; slug: string } };
 
 export const getRouter = () => {
   const queryClient = new QueryClient();
+  let initialPath = typeof window === "undefined" ? undefined : window.location.pathname;
 
-  const router = createRouter({
+  return createRouter({
     routeTree,
     context: { queryClient },
-    scrollRestoration: true,
+    scrollRestoration: ({ location }) => {
+      // The SSR document is already scrollable before the router mounts. Don't
+      // overwrite a real gesture on first paint. Later navigations restore normally.
+      const first = initialPath;
+      initialPath = undefined;
+      return !(
+        first?.startsWith("/produto/") &&
+        first === location.pathname &&
+        !location.hash &&
+        window.scrollY > 0
+      );
+    },
     defaultPreloadStaleTime: 0,
     defaultPreload: "intent",
-    dehydrate: (): ProductDescriptionHydration => {
-      const match = router.state.matches.find((item) => item.routeId === "/produto/$slug");
-      const data = match?.loaderData;
-      if (data?.store?.id !== ROOT_STOREFRONT_ID || !data.product) return {};
-      return { vivellarDescription: { id: data.product.id, slug: data.product.slug } };
-    },
-    async hydrate(data) {
-      const product = (data as ProductDescriptionHydration | undefined)?.vivellarDescription;
-      if (!product) return;
-      // Only the displayed description's small module is needed; keep the
-      // already-visible SSR content in place while preparing hydration.
-      try {
-        const { preloadVivellarProductDescription } = await import("@/components/sn/VivellarProductDescription");
-        await preloadVivellarProductDescription(ROOT_STOREFRONT_ID, product);
-      } catch {
-        // If an asset fails, keep the application's normal lazy/error recovery.
-      }
-    },
   });
-
-  return router;
 };

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from 'vitest';
 import { IMG_WIDTHS, imageSrcSet, responsiveImage, sizedImage } from './media-url';
 import { STOREFRONT_IMAGE_VARIANTS } from './storefront-image-variants';
@@ -36,7 +37,12 @@ describe('responsive public images', () => {
   });
   it('uses small cached product photos while keeping the original available for large screens and zoom', () => {
     for (const [url, variants] of Object.entries(STOREFRONT_IMAGE_VARIANTS)) {
-      expect(sizedImage(url, 480)).not.toContain('/api/public/media/');
+      expect(sizedImage(url, 160)).not.toContain('/api/public/media/');
+      const medium = variants.variants.find(image => image.width >= 480);
+      expect(sizedImage(url, 480)).toBe(medium?.url ?? url);
+      for (const image of variants.variants) {
+        if (image.url.startsWith("/product-")) expect(existsSync("public" + image.url), image.url).toBe(true);
+      }
       expect(sizedImage(url, 9999)).toBe(url);
       expect(imageSrcSet(url)).toContain(`${url} ${variants.width}w`);
       const widths = imageSrcSet(url, 480)!.split(', ').map(s => Number(s.match(/ (\d+)w$/)![1]));

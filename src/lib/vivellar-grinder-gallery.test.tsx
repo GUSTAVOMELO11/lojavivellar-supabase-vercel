@@ -48,7 +48,7 @@ describe("Vivellar grinder gallery", () => {
     });
   });
 
-  it("applies the files only when opted into the grinder gallery and retains navigation", () => {
+  it("reuses the main thumbnail across the catalog and scopes the editorial gallery to the grinder", () => {
     const html = renderToStaticMarkup(<SnGallery title="Moedor" media={media} resolveImage={vivellarGrinderGalleryImage} />);
     expect(html).toContain(vivellarGrinderGalleryImage(mainUrl)?.thumb.src);
     expect(html).toContain(vivellarGrinderGalleryImage(detailUrl)?.thumb.src);
@@ -57,7 +57,8 @@ describe("Vivellar grinder gallery", () => {
     expect(html).toContain("Ver imagem 2");
 
     const normal = renderToStaticMarkup(<SnGallery title="Outro produto" media={media} />);
-    expect(normal).toContain(`${mainUrl}?w=240`);
-    expect(normal).not.toContain("moedor-principal-160.webp");
+    expect(normal).toContain("moedor-principal-160.webp");
+    expect(normal).toContain(`${detailUrl}?w=240`);
+    expect(normal).not.toContain("moedor-detalhe-160.webp");
   });
 });
