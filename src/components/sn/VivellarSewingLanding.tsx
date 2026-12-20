@@ -1,15 +1,9 @@
 import { Scissors, PackageOpen, ListChecks } from "lucide-react";
 import { SewingArt, StitchSample } from "./SewingArt";
-import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
 import "./vivellar-sewing-landing.css";
 
-const SEWING_PRODUCT_ID = "6bd51b60-cc82-4b61-a91a-81afc97ab835";
-const SEWING_SLUG = "mini-maquina-de-costura";
-
-export function isVivellarSewingLanding(storeId: string, productId: string, slug: string, editorPreview: boolean) {
-  return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === SEWING_PRODUCT_ID && slug === SEWING_SLUG;
-}
+export { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 
 export function VivellarSewingLanding() {
   return (
