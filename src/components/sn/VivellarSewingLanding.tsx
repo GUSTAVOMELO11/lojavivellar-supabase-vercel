@@ -1,7 +1,8 @@
 import { Scissors, PackageOpen, ListChecks } from "lucide-react";
 import { SewingArt, StitchSample } from "./SewingArt";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
-import "./vivellar-sewing-landing.css";
+import { preinit } from "react-dom";
+import sectionStyles from "./vivellar-sewing-landing.css?url&no-inline";
 
 export { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 
@@ -17,6 +18,7 @@ function sewingArtSources(name: string, width: number) {
 }
 
 export function VivellarSewingLanding() {
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
     <section className="vivellar-sewing-landing" aria-labelledby="vivellar-costura-inicio" data-editorial-section="">
       <section className="hero" aria-labelledby="vivellar-costura-inicio">

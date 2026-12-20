@@ -2,10 +2,12 @@ import type { CSSProperties } from 'react';
 import { INFO_ICON_STROKE, infoIcon } from '@/lib/product-info';
 import { responsiveImage } from '@/lib/media-url';
 import { ratioCss, type CustomItem, type CustomSection, type CustomStyle } from '@/lib/product-custom-page';
-import './product-editorial.css';
+import { preinit } from "react-dom";
+import sectionStyles from "./product-editorial.css?url&no-inline";
 
 /** Uma composição reutilizável, alimentada pelos mesmos campos do editor de detalhes. */
 export function ProductEditorialSection({ section: s, style: st }: { section: CustomSection; style: CustomStyle }) {
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   const e = s.editorial!;
   // Lista vazia/oculta é uma escolha do lojista: nunca restaura a foto principal.
   const media = e.media !== undefined

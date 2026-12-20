@@ -13,7 +13,8 @@ import { customFontFamilies } from '@/lib/store-fonts';
 import { responsiveImage } from '@/lib/media-url';
 import { ProductEditorialSection } from './ProductEditorialSection';
 import { isEditorialSection } from '@/lib/product-custom-page';
-import './product-custom-finish.css';
+import { preinit } from "react-dom";
+import sectionStyles from "./product-custom-finish.css?url&no-inline";
 
 const POPPINS_HREF = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap';
 const POPPINS_STACK = '"Poppins", ui-sans-serif, system-ui, sans-serif';
@@ -35,6 +36,7 @@ export function ProductCustomSections({ sections, preview = false, area, assista
     document.head.appendChild(link);
   }, [usesOutfit]);
   if (!sections.length) return null;
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   const list = <><style>{`[data-custom-section] :is(h1,h2,h3,[data-custom-title]){font-family:var(--custom-heading)}
 [data-custom-section] [data-custom-subtitle]{font-family:var(--custom-subheading)}
 [data-store-typography] [data-custom-section] :is(button,[role="button"]){font-family:var(--custom-button)}`}</style>{sections.map(s => <CustomSectionView key={s.id} section={s} preview={preview} assistance={assistance} />)}</>;

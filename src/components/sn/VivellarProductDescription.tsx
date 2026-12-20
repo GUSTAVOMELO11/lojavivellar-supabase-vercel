@@ -1,0 +1,50 @@
+import { lazy, type ComponentProps, type ComponentType } from "react";
+import type { Product } from "@/lib/product-types";
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
+import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
+import { isVivellarProcessor } from "@/lib/vivellar-processor";
+
+// Cache only code, never product data. Hydration keeps the same Suspense
+// boundary, while the document render can use the component already resolved
+// by the route loader instead of streaming an empty description.
+function preloadableDescription<Props extends object>(load: () => Promise<{ default: ComponentType<Props> }>) {
+  let loaded: ComponentType<Props> | undefined;
+  let pending: ReturnType<typeof load> | undefined;
+  const preload = () => (pending ??= load().then((module) => {
+    loaded = module.default;
+    return module;
+  }).catch((error: unknown) => {
+    pending = undefined;
+    throw error;
+  }));
+  const Lazy = lazy(preload);
+  function Description({ renderPrepared = true, ...props }: Props & { renderPrepared?: boolean }) {
+    const Component = renderPrepared && loaded ? loaded : Lazy;
+    return <Component {...(props as Props)} />;
+  }
+  return { preload, Description };
+}
+
+const grinder = preloadableDescription<object>(() => import("./VivellarGrinderLanding").then((m) => ({ default: m.VivellarGrinderLanding })));
+const processor = preloadableDescription<object>(() => import("./VivellarProcessorLanding").then((m) => ({ default: m.VivellarProcessorLanding })));
+const sewing = preloadableDescription<object>(() => import("./VivellarSewingLanding").then((m) => ({ default: m.VivellarSewingLanding })));
+const juta = preloadableDescription<object>(() => import("./VivellarJutaLanding").then((m) => ({ default: m.VivellarJutaLanding })));
+type StandardProps = ComponentProps<typeof import("./ProductDetails").ProductDetails>;
+const standard = preloadableDescription<StandardProps>(() => import("./ProductDetails").then((m) => ({ default: m.ProductDetails })));
+
+export const VivellarGrinderLanding = grinder.Description;
+export const VivellarProcessorLanding = processor.Description;
+export const VivellarSewingLanding = sewing.Description;
+export const VivellarJutaLanding = juta.Description;
+export const ProductDetails = standard.Description;
+
+/** Prepare only the applicable description on a public Vivellar document. */
+export function preloadVivellarProductDescription(storeId: string, product: Pick<Product, "id" | "slug">) {
+  if (storeId !== ROOT_STOREFRONT_ID) return;
+  if (isVivellarGrinderLanding(storeId, product.slug)) return grinder.preload();
+  if (isVivellarProcessor(storeId, product.slug)) return processor.preload();
+  if (isVivellarSewingLanding(storeId, product.id, product.slug, false)) return sewing.preload();
+  if (isVivellarJutaLanding(storeId, product.id, product.slug, false)) return juta.preload();
+  return standard.preload();
+}

@@ -1,4 +1,5 @@
-import "./vivellar-juta-landing.css";
+import { preinit } from "react-dom";
+import sectionStyles from "./vivellar-juta-landing.css?url&no-inline";
 
 export { isVivellarJutaLanding } from "@/lib/vivellar-editorial-matches";
 
@@ -22,6 +23,7 @@ function JutaArt({ name, alt }: { name: JutaArtName; alt: string }) {
 }
 
 export function VivellarJutaLanding() {
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
     <article
       className="vivellar-juta-landing"
