@@ -1,22 +1,6 @@
-import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 import "./vivellar-juta-landing.css";
 
-const JUTA_PRODUCT_ID = "1d6eba60-6374-4d8e-b150-5f45800c0286";
-const JUTA_SLUG = "gaveteiro-organizador-multiuso-3-gavetas";
-
-export function isVivellarJutaLanding(
-  storeId: string,
-  productId: string,
-  slug: string,
-  editorPreview: boolean,
-) {
-  return (
-    !editorPreview &&
-    storeId === ROOT_STOREFRONT_ID &&
-    productId === JUTA_PRODUCT_ID &&
-    slug === JUTA_SLUG
-  );
-}
+export { isVivellarJutaLanding } from "@/lib/vivellar-editorial-matches";
 
 export function VivellarJutaLanding() {
   return (

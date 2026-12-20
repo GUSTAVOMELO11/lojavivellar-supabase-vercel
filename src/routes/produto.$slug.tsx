@@ -3,7 +3,7 @@ import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { hasVivellarPetitImageAssets, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
 import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
-import { isVivellarSewingLanding } from "@/components/sn/VivellarSewingLanding";
+import { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 

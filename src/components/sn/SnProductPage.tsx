@@ -1,6 +1,6 @@
 import { useUtmifyProducts } from "@/lib/utmify-products";
 import { applyStorePalette, storePaletteVars } from '@/lib/store-palette';
-import { ProductDetails, ProductAccordion as Accordion } from './ProductDetails';
+import { ProductAccordion as Accordion } from './ProductAccordion';
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import './sewing-product-story.css';
 import './petit-product-story.css';
@@ -12,7 +12,7 @@ import { CHECKOUT_PATH } from "@/lib/checkout-route";
 import { useProductCheckoutPreload } from "./useProductCheckoutPreload";
 import { StoreTypography } from "@/components/sn/StoreTypography";
 import { Crown, Flag, Gift, Heart, Minus, Plus, ShieldCheck, Sparkles, Star, Tag, Truck, Zap } from "lucide-react";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState, type CSSProperties } from "react";
 
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { brl } from "@/lib/format";
@@ -24,10 +24,8 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
-import { isVivellarJutaLanding, VivellarJutaLanding } from "./VivellarJutaLanding";
 import { VivellarGrinderLanding } from "./VivellarGrinderLanding";
-import { VivellarProcessorLanding } from "./VivellarProcessorLanding";
-import { isVivellarSewingLanding, VivellarSewingLanding } from "./VivellarSewingLanding";
+import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
 import { hasVivellarPetitImageAssets, optimizeVivellarPetitDescriptionImages, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
@@ -40,12 +38,9 @@ import { VisionPurchaseBlock } from "./VisionPurchaseBlock";
 import { purchaseModel, purchaseModelActive, purchaseOuterSpacing, resolveActivePurchase, resolveVision } from "@/lib/product-purchase";
 import { resolveTitleDivider, resolveTitleOffset, splitTitleOffset } from "@/lib/product-title";
 import { GALLERY_THUMB_ACCENT, resolveGalleryCard, galleryCardStyle } from "@/lib/product-gallery";
-import { ProductInfoSection } from "./ProductInfoSection";
 import { infoPosition, productInfoActive, purchaseIconStyle, type InfoAnchor } from "@/lib/product-info";
-import { ProductCustomSections } from "./ProductCustomSections";
 import { normalizeProductDetailsPage, sectionsAt, showStandardLocator, type CustomAnchor } from "@/lib/product-custom-page";
 import { locatorPosition, locatorSpacing } from "@/lib/product-locator";
-import { ServiceLocatorSection } from "./ServiceLocatorSection";
 import { NearTitleRating, ProductReviewsShowcase } from "./ProductReviewsShowcase";
 import { hideForCustomReviews, nearTitleVisible, resolveNearTitleReviewLook } from "@/lib/product-reviews";
 import { openSideCart } from "@/lib/cart-drawer";
@@ -55,6 +50,15 @@ import { StickyPurchaseBar } from './StickyPurchaseBar';
 import { resolveStickyPurchase } from '@/lib/sticky-purchase';
 import { findCombo, variantImage, variantPricing } from '@/lib/product-types';
 import { initiateProductCheckout } from '@/lib/product-checkout';
+
+// Keep unused product layouts out of the first request without dropping active SSR content.
+const VivellarJutaLanding = lazy(() => import("./VivellarJutaLanding").then((module) => ({ default: module.VivellarJutaLanding })));
+const VivellarSewingLanding = lazy(() => import("./VivellarSewingLanding").then((module) => ({ default: module.VivellarSewingLanding })));
+const VivellarProcessorLanding = lazy(() => import("./VivellarProcessorLanding").then((module) => ({ default: module.VivellarProcessorLanding })));
+const ProductDetails = lazy(() => import("./ProductDetails").then((module) => ({ default: module.ProductDetails })));
+const ProductCustomSections = lazy(() => import("./ProductCustomSections").then((module) => ({ default: module.ProductCustomSections })));
+const ProductInfoSection = lazy(() => import("./ProductInfoSection").then((module) => ({ default: module.ProductInfoSection })));
+const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
 
 type Props = { product: Product; store: StoreSettings; editorPreview?: boolean | undefined; variantDevice?: 'mobile' | 'desktop' | undefined };
 
@@ -106,15 +110,22 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const resolvedPage = normalizeProductDetailsPage(resolveProductDetailsStarter(store.home?.product_pages, store.id, product));
   const customPage = resolvedPage?.mode === "custom" ? resolvedPage : null;
   const assistance = { storeId: store.id, productId: product.id };
-  const customAt = (anchor: CustomAnchor) => (customPage ? <ProductCustomSections sections={sectionsAt(customPage, anchor)} preview={editorPreview} area={customPage} assistance={assistance} /> : null);
-  const infoAt = (anchor: InfoAnchor) => (infoOn && infoCfg && infoPosition(infoCfg) === anchor ? <><ProductInfoSection config={infoCfg} product={product} store={store} preview={editorPreview} iconStyle={purchaseIconStyle(purchaseCfg)} />{customAt("after_info")}</> : null);
+  const customAt = (anchor: CustomAnchor) => {
+    const sections = sectionsAt(customPage, anchor);
+    return sections.length ? (
+      <Suspense fallback={null}>
+        <ProductCustomSections sections={sections} preview={editorPreview} area={customPage} assistance={assistance} />
+      </Suspense>
+    ) : null;
+  };
+  const infoAt = (anchor: InfoAnchor) => (infoOn && infoCfg && infoPosition(infoCfg) === anchor ? <><Suspense fallback={null}><ProductInfoSection config={infoCfg} product={product} store={store} preview={editorPreview} iconStyle={purchaseIconStyle(purchaseCfg)} /></Suspense>{customAt("after_info")}</> : null);
   // Localizar Assistência Técnica (modelo padrão): some quando a página personalizada do produto já tem a própria busca.
   const locatorCfg = store.home?.product_locator;
   const locatorOn = showStandardLocator(locatorCfg, customPage);
   const locatorAt = (anchor: InfoAnchor) => {
     if (!locatorOn || !locatorCfg || locatorPosition(locatorCfg) !== anchor) return null;
     const sp = locatorSpacing(locatorCfg);
-    return <ServiceLocatorSection section={locatorCfg.section} storeId={store.id} productId={product.id} preview={editorPreview} placement={{ fullBleed: locatorCfg.full_bleed, spacingTop: sp.top, spacingBottom: sp.bottom, editorId: "product-locator" }} />;
+    return <Suspense fallback={null}><ServiceLocatorSection section={locatorCfg.section} storeId={store.id} productId={product.id} preview={editorPreview} placement={{ fullBleed: locatorCfg.full_bleed, spacingTop: sp.top, spacingBottom: sp.bottom, editorId: "product-locator" }} /></Suspense>;
   };
   // Avaliações (modelo global): mesma aparência em todos os produtos; dados sempre do próprio produto.
   const reviewsCfg = store.home?.product_reviews;
@@ -296,12 +307,12 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         <section className="px-4 lg:col-start-1 lg:px-0">
           {customAt("before_description")}
           <div data-editor-section="description" className="store-product-description mt-6" data-product-story={petitImages ? "petit" : !isSewing && store.id === ROOT_STOREFRONT_ID && product.id === '6bd51b60-cc82-4b61-a91a-81afc97ab835' ? 'sewing' : undefined}>
-            {isGrinder
+            <Suspense fallback={null}>{isGrinder
               ? <VivellarGrinderLanding />
               : isProcessor ? <VivellarProcessorLanding />
               : isSewing ? <VivellarSewingLanding />
               : isJuta ? <VivellarJutaLanding />
-              : <ProductDetails product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
+              : <ProductDetails product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
               return chart?.content ? (
@@ -328,7 +339,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
 
       {customPage && sectionsAt(customPage, "before_reviews").length > 0 && <div className="mx-auto mt-10 max-w-[1200px] px-4 lg:px-6">{customAt("before_reviews")}</div>}
 
-      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing} />}
+      {!hideReviews && <ProductReviewsShowcase store={store} product={product} config={reviewsCfg} preview={editorPreview} deferMediaViewer={isSewing || isGrinder} />}
 
       {infoOn && infoCfg && infoPosition(infoCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{infoAt("reviews")}</div>}
       {locatorOn && locatorCfg && locatorPosition(locatorCfg) === "reviews" && <div className="mx-auto max-w-[1200px] px-4 lg:px-6">{locatorAt("reviews")}</div>}
