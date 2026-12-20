@@ -966,7 +966,7 @@ h3[data-rich-heading="true"] { --rich-heading-size: 1.25rem; }
 /* Página de produto: distância galeria → nome ajustável (bloco de compra sobe junto) */
 .product-title-offset { padding-top: var(--pt-m, 24px); }
 .product-title-offset .product-title-mt { margin-top: var(--mt-m, 16px); }
-.store-product-main [data-product-sold-count] + h1[data-product-title] { margin-top: 3px; }
+.store-product-main [data-product-highlights] + h1[data-product-title] { margin-top: 6px; }
 @media (min-width: 1024px) {
   .product-title-offset { padding-top: var(--pt-d, 56px); }
   .product-title-offset .product-title-mt { margin-top: var(--mt-d, 16px); }

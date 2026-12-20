@@ -50,3 +50,16 @@ describe('product sales line', () => {
     }
   });
 });
+
+it('places sales beside the first visible badge, with later badges after the count', () => {
+  const catalog = { show_sold_count: true, badges: [
+    { ...badge, text: 'Oculto', visible: false }, { ...badge, text: 'Oferta' }, { ...badge, text: 'Envio' },
+  ] };
+  const { container, rerender } = render(<ProductBadges catalog={catalog} soldCount={5900} />);
+  const row = container.querySelector('[data-product-highlights]')!;
+  expect(Array.from(row.children, el => el.textContent)).toEqual(['Oferta', 'Novo | 5.900 vendidos', 'Envio']);
+  rerender(<ProductBadges catalog={{ show_sold_count: true }} soldCount={1} />);
+  expect(container.textContent).toBe('Novo | 1 vendido');
+  rerender(<ProductBadges catalog={{ ...catalog, show_sold_count: false }} soldCount={1} />);
+  expect(container.textContent).toBe('OfertaEnvio');
+});

@@ -17,7 +17,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { brl } from "@/lib/format";
 import { trackViewContent, useMetaPageView } from "@/lib/meta-pixel";
-import { ProductBadges, ProductSoldCount } from "./ProductBadges";
+import { ProductBadges } from "./ProductBadges";
 import type { Product, StoreSettings } from "@/lib/product-types";
 import { SnGallery } from "./SnGallery";
 import { SnHeader } from "./SnHeader";
@@ -181,12 +181,11 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={(isProcessor || isGrinder || isSewing || petitImages) && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
-        <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : "pt-6 lg:pt-14"}`} style={offsetVars}>
+        <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>
           {infoAt("gallery")}{locatorAt("gallery")}
-          <ProductBadges catalog={product.catalog} />
+          <ProductBadges catalog={product.catalog} soldCount={product.sold_count} />
 
           {ratingVisible && ratingAbove && <div className="mt-4"><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} storeId={store.id} /></div>}
-          {product.catalog?.show_sold_count === true && <ProductSoldCount count={product.sold_count} />}
           <h1
             data-product-title
             data-vivellar-title={store.id === ROOT_STOREFRONT_ID || undefined}

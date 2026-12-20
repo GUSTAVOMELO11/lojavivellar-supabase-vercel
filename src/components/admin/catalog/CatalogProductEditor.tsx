@@ -1,4 +1,4 @@
-import { ProductBadgeChip, ProductBadges, ProductSoldCount, PRODUCT_BADGE_ICON_LABELS } from "@/components/sn/ProductBadges";
+import { ProductBadgeChip, ProductBadges, PRODUCT_BADGE_ICON_LABELS } from "@/components/sn/ProductBadges";
 import { HexColorInput } from '@/components/admin/HexColorInput';
 import * as React from "react";
 import { useEffect, useState } from "react";
@@ -511,8 +511,7 @@ export function CatalogProductEditor({
               <div className="mt-3">
                 <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">Pré-visualização na loja</p>
                 <div className="rounded-lg bg-surface p-2.5">
-                  <ProductBadges catalog={catalog} />
-                  {catalog.show_sold_count && <ProductSoldCount count={d.sold_count} />}
+                  <ProductBadges catalog={catalog} soldCount={d.sold_count} />
                 </div>
               </div>
             )}
