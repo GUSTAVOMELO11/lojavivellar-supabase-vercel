@@ -8,6 +8,7 @@ import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-e
 import { imageSrcSet, sizedImage } from "@/lib/media-url";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
+import { preloadVivellarProductDescription } from "@/components/sn/VivellarProductDescription";
 import { SnProductPage as ProductPage } from "@/components/sn/SnProductPage";
 import { getProductBySlug, getStoreSettings } from "@/lib/store.functions";
 import { retryOnNetworkError } from "@/lib/retry-fetch";
@@ -20,6 +21,10 @@ export const Route = createFileRoute("/produto/$slug")({
       retryOnNetworkError(() => getStoreSettings({ data: { productSlug: params.slug } })),
     ]);
     if (!product) throw notFound();
+    if (store?.id) {
+      // Await code only; on failure leave React's existing lazy/error path intact.
+      await preloadVivellarProductDescription(store.id, product)?.catch(() => undefined);
+    }
     return { product, store: store! };
   },
   staleTime: 30_000,

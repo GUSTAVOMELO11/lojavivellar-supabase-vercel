@@ -2,7 +2,8 @@ import { Info, Beef, Snowflake, CookingPot, PackageOpen, Plug, House, Droplets }
 import { vivellarGrinderEditorialImage } from "@/lib/vivellar-grinder-gallery";
 import { GrinderArt } from "./GrinderArt";
 import { VivellarGrinderDemo } from "./VivellarGrinderDemo";
-import "./vivellar-grinder-landing.css";
+import { preinit } from "react-dom";
+import sectionStyles from "./vivellar-grinder-landing.css?url&no-inline";
 
 function GrindingDisc({ fine = false }: { fine?: boolean }) {
   const holes = fine ? 12 : 7;
@@ -21,6 +22,7 @@ function GrindingDisc({ fine = false }: { fine?: boolean }) {
 }
 
 export function VivellarGrinderLanding() {
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
     <section
       className="vivellar-grinder-landing"

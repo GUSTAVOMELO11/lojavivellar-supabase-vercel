@@ -51,12 +51,11 @@ import { resolveStickyPurchase } from '@/lib/sticky-purchase';
 import { findCombo, variantImage, variantPricing } from '@/lib/product-types';
 import { initiateProductCheckout } from '@/lib/product-checkout';
 
-// Keep unused product layouts out of the first request without dropping active SSR content.
-const VivellarGrinderLanding = lazy(() => import("./VivellarGrinderLanding").then((module) => ({ default: module.VivellarGrinderLanding })));
-const VivellarJutaLanding = lazy(() => import("./VivellarJutaLanding").then((module) => ({ default: module.VivellarJutaLanding })));
-const VivellarSewingLanding = lazy(() => import("./VivellarSewingLanding").then((module) => ({ default: module.VivellarSewingLanding })));
-const VivellarProcessorLanding = lazy(() => import("./VivellarProcessorLanding").then((module) => ({ default: module.VivellarProcessorLanding })));
-const ProductDetails = lazy(() => import("./ProductDetails").then((module) => ({ default: module.ProductDetails })));
+import {
+  ProductDetails, VivellarGrinderLanding, VivellarJutaLanding,
+  VivellarProcessorLanding, VivellarSewingLanding,
+} from "./VivellarProductDescription";
+
 const ProductCustomSections = lazy(() => import("./ProductCustomSections").then((module) => ({ default: module.ProductCustomSections })));
 const ProductInfoSection = lazy(() => import("./ProductInfoSection").then((module) => ({ default: module.ProductInfoSection })));
 const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
@@ -313,7 +312,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
               : isProcessor ? <VivellarProcessorLanding />
               : isSewing ? <VivellarSewingLanding />
               : isJuta ? <VivellarJutaLanding />
-              : <ProductDetails product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
+              : <ProductDetails renderPrepared={!editorPreview && store.id === ROOT_STOREFRONT_ID} product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
               return chart?.content ? (

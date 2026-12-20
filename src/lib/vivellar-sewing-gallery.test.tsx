@@ -28,7 +28,7 @@ describe("mini sewing public gallery", () => {
     const kitUrls = [
       "/api/public/media/68457c80-3350-46b0-9974-c7419d287a8e.webp",
       "/api/public/media/ca497d27-dc1a-4714-9410-222b9d4fff09.webp",
-    ];
+    ] as const;
     const html = new DOMParser().parseFromString(renderToStaticMarkup(
       <SnGallery title="Mini máquina" media={kitUrls.map(url => ({ type: "image", url }))}
         resolveImage={vivellarSewingGalleryImage} deferInactiveImages />,

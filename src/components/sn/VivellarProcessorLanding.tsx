@@ -1,6 +1,7 @@
 import { ChefHat, Droplets, ShieldAlert } from "lucide-react";
 import { PROCESSOR_ART } from "@/lib/vivellar-processor";
-import "./vivellar-processor-landing.css";
+import { preinit } from "react-dom";
+import sectionStyles from "./vivellar-processor-landing.css?url&no-inline";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
 
 function IngredientArt({ kind }: { kind: "vegetables" | "herbs" | "meat" }) {
@@ -36,6 +37,7 @@ function IngredientArt({ kind }: { kind: "vegetables" | "herbs" | "meat" }) {
 }
 
 export function VivellarProcessorLanding() {
+  preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
     <section className="vivellar-processor-landing" data-editorial-section="processador" aria-labelledby="vivellar-processador-titulo">
       <section className="hero">
