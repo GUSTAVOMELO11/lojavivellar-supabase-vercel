@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { headerGradientSchema } from './header-gradient';
 import { checkoutFooterSchema, CHECKOUT_FOOTER_DEFAULTS } from './checkout-footer';
-import { findFontOption, findFontFamily, typographyFontsHref } from './store-fonts';
+import { findFontOption, findFontFamily, FONT_FAMILIES } from './store-fonts';
 import { resolveProviderError, type PaymentMethodsConfig } from './payment-methods';
 import { ncTypography, NC_FONT_DEFAULTS } from './checkout-typography';
 export { NC_TYPE_ROLES, ncTypography, ncFontWeight } from './checkout-typography';
@@ -75,7 +75,6 @@ export const ncAdvancedSchema = z.object({ hide_mobile: z.boolean(), hide_deskto
 
 export const newCheckoutSchema = z.object({
   reference_version: z.literal(1).optional(),
-  font_version: z.literal(1).optional(),
   header_notice_version:z.literal(1).optional(),
   pix_presentation_version: z.literal(1).optional(),
   pix_status_version: z.literal(1).optional(),
@@ -222,10 +221,11 @@ export function ncFontStack(id: string): string | undefined {
   return fam?.stack;
 }
 
-/** Usa o mesmo carregador de fontes da vitrine, com os papéis do checkout. */
+/** Um link do Google Fonts só com as famílias web escolhidas no checkout. */
 export function ncFontsHref(style: NcResolved['style']): string | null {
   const ids = new Set([...Object.values(ncTypography(style)).map(r => r.font), style.font_heading, style.font_body, style.font_button].map(id => findFontOption(id).family).filter(Boolean) as string[]);
-  return typographyFontsHref(undefined, [...ids]);
+  const fams = FONT_FAMILIES.filter(f => ids.has(f.id) && f.google);
+  return fams.length ? `https://fonts.googleapis.com/css2?${fams.map(f => `family=${f.google}`).join('&')}&display=swap` : null;
 }
 
 /** Seções do editor (ordem do documento). `step` diz em qual etapa a prévia precisa estar para mostrar a seção. */

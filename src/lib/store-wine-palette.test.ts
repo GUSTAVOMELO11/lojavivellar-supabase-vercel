@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('../assets/fonts/vivellar.css?url', () => ({ default: '/assets/vivellar-test.css' }));
+vi.mock('../assets/fonts/manrope-inter.css?url', () => ({ default: '/assets/vivellar-test.css' }));
 import { applyStorePalette, storePaletteVars } from './store-palette';
 import { checkoutTheme } from './checkout-theme';
 import { applyWineStorePalette, FLORITA_STORE_ID, WINE_PALETTE, WINE_PALETTE_VERSION } from './store-wine-palette';
@@ -120,7 +120,7 @@ describe('Florita wine and cream appearance', () => {
   it('validates published font sizes and checkout appearance with the local Vivellar typefaces', () => {
     const next = applyStorePalette(fixture());
     const typography = storeTypographySchema.parse(next.home?.typography);
-    expect(typography.body).toMatchObject({ font: 'lexend-deca', line_height: 1.6 });
+    expect(typography.body).toMatchObject({ font: 'inter', line_height: 1.6 });
     expect(typography.body?.size).toBeUndefined(); // Responsive 14/15px comes from each surface.
     expect(typographyFontsHref(next.home?.typography)).toBe('/assets/vivellar-test.css');
     const checkout = resolveNewCheckout(newCheckoutSchema.parse(next.home?.new_checkout));
@@ -130,14 +130,14 @@ describe('Florita wine and cream appearance', () => {
 
   it('updates a previously published scale without reapplying palette or sizes', () => {
     const store = applyStorePalette(fixture());
-    delete store.home!.typography!.font_version;
-    store.home!.typography!.body = { font: 'poppins', size: 15 };
+    store.home!.typography!.font_version = 1;
+    store.home!.typography!.body = { font: 'lexend-deca', size: 15 };
     store.header!.premium!.background = '#aabbcc';
     const before = structuredClone(store);
     const next = applyStorePalette(store);
     expect(next.home!.typography).toMatchObject({
-      heading: { font: 'poppins', weight: 800 }, product_title: { font: 'poppins', weight: 700 },
-      body: { font: 'lexend-deca', size: 15 }, button: { font: 'poppins', weight: 700 },
+      font_version: 2, heading: { font: 'manrope', weight: 800 }, product_title: { font: 'manrope', weight: 700 },
+      body: { font: 'inter', size: 15 }, button: { font: 'manrope', weight: 700 },
     });
     expect({ ...next, home: { ...next.home, typography: before.home!.typography } }).toEqual(before);
     expect(store).toEqual(before);

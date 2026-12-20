@@ -1,0 +1,16 @@
+/* @fontsource-variable/manrope 5.3.2, OFL */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./manrope/manrope.woff2') format('woff2');
+}
+/* @fontsource-variable/inter 5.3.2, OFL */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./inter/inter.woff2') format('woff2');
+}

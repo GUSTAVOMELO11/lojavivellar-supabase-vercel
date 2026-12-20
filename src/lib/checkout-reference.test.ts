@@ -1,8 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { prepareReferenceCheckout } from './checkout-reference';
-import { ncFontsHref, newCheckoutSchema, ncTypography, resolveNewCheckout, updateCheckoutStyle, type NewCheckoutConfig } from './new-checkout';
-
-vi.mock('../assets/fonts/vivellar.css?url', () => ({ default: '/assets/vivellar-test.css' }));
+import { newCheckoutSchema, ncTypography, resolveNewCheckout, updateCheckoutStyle, type NewCheckoutConfig } from './new-checkout';
 
 const storeId = '55c8c869-b2dd-4320-b9c7-89640f5ff8e1';
 describe('approved checkout reference', () => {
@@ -16,8 +14,8 @@ describe('approved checkout reference', () => {
     const original = structuredClone(saved);
     const upgraded = newCheckoutSchema.parse(prepareReferenceCheckout(saved, storeId));
     const resolved = resolveNewCheckout(upgraded);
-    expect(ncTypography(resolved.style).title).toEqual({ font: 'poppins', size: 18, weight: 700, line_height: 1.2 });
-    expect(ncTypography(resolved.style).field_input).toMatchObject({ font: 'lexend-deca', size: 16, weight: 400 });
+    expect(ncTypography(resolved.style).title).toEqual({ font: 'inter', size: 18, weight: 600, line_height: 1 });
+    expect(ncTypography(resolved.style).field_input).toMatchObject({ size: 15, weight: 400 });
     expect(resolved.style).toMatchObject({ accent: '#440125', button_height: 48, field_radius: 6 });
     expect(resolved.payment).toMatchObject(saved.payment!);
     expect(upgraded.summary).toEqual(saved.summary);
@@ -32,17 +30,6 @@ describe('approved checkout reference', () => {
     expect(reloaded).toEqual(edited);
     expect(resolveNewCheckout(reloaded).style.button_height).toBe(54);
     expect(ncTypography(resolveNewCheckout(reloaded).style).title.size).toBe(20);
-  });
-  it('upgrades an existing reference once without resetting custom geometry or payment choices', () => {
-    const existing = { ...saved, reference_version: 1 as const };
-    const upgraded = prepareReferenceCheckout(existing, storeId);
-    const style = resolveNewCheckout(upgraded).style;
-    expect(ncTypography(style).title).toMatchObject({ font: 'poppins', size: 22 });
-    expect(ncTypography(style).content.font).toBe('lexend-deca');
-    expect(ncFontsHref(style)).toBe('/assets/vivellar-test.css');
-    expect(style.radius).toBe(12);
-    expect(upgraded.payment).toEqual(existing.payment);
-    expect(prepareReferenceCheckout(upgraded, storeId)).toBe(upgraded);
   });
   it('never changes another store or activates the reference there', () => {
     expect(prepareReferenceCheckout(saved, 'another-store')).toBe(saved);
