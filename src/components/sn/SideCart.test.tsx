@@ -207,21 +207,20 @@ describe("Carrinho Clean com vários produtos", () => {
   });
 });
 
-it("exibe uma faca grátis até remover o moedor e não soma o brinde ao carrinho", async () => {
+it("mantém apenas os itens comprados ao adicionar e alterar a quantidade do moedor", async () => {
   const vivellar = { ...store, id: ROOT_STOREFRONT_ID };
   const grinder = makeProduct("maquina-de-moer-carne-eletrica-500w-multifuncional", "Moedor", 123);
   api.catalog.mockResolvedValue([mini, grinder]);
   addToCartDirect(mini, vivellar, 1, {});
   addToCartDirect(grinder, vivellar, 1, {});
   const { container } = show(false, vivellar);
-  expect(await screen.findByText("Faca Churrasco Inox")).toBeInTheDocument();
-  expect(container.querySelector("[data-grinder-gift]")).toHaveTextContent("R$ 0,00");
+  await screen.findByRole("button", { name: "Remover Moedor" });
+  expect(container).not.toHaveTextContent(/brinde|faca churrasco/i);
   expect(container.querySelector("[data-cart-total]")).toHaveTextContent("260,90");
   fireEvent.click(screen.getByRole("button", { name: "Aumentar quantidade de Moedor" }));
-  expect(screen.getAllByText("Brinde de Natal")).toHaveLength(1);
+  expect(container).not.toHaveTextContent(/brinde|faca churrasco/i);
   expect(readDraft()?.items).toHaveLength(2);
   expect(container.querySelector("[data-cart-total]")).toHaveTextContent("383,90");
   fireEvent.click(screen.getByRole("button", { name: "Remover Moedor" }));
   await waitFor(() => expect(container.querySelector("[data-cart-total]")).toHaveTextContent("137,90"));
-  expect(screen.queryByText("Brinde de Natal")).toBeNull();
 });

@@ -14,7 +14,6 @@ import slide7Thumb from "@/assets/storefront-images/moedor-galeria-07-encaixe-da
 
 import { stableMediaUrl } from "./media-url";
 
-const CHRISTMAS_URL = "/api/public/media/1c2bfa72-7540-4944-ad78-61adbfae3def.png";
 const MAIN_URL = "/api/public/media/5c3f93f5-45e5-4936-bac0-19f7daa4a65f.webp";
 const DETAIL_URL = "/api/public/media/70bbb737-4d14-4f6a-9466-c76e8a6e66d9.webp";
 const COVER = "00-capa-moedor";
@@ -42,16 +41,6 @@ function variants(thumb: string, small: string, medium: string, large: string, s
   };
 }
 
-const christmasCover = (width: number) => `/product-gallery/moedor/brinde-de-natal-${width}.webp`;
-const christmas = {
-  image: {
-    src: christmasCover(720),
-    srcSet: [360, 480, 720, 1080].map((w) => `${christmasCover(w)} ${w}w`).join(", "),
-    sizes: GRINDER_GALLERY_SIZES,
-  },
-  thumb: { src: christmasCover(160), srcSet: `${christmasCover(160)} 160w`, sizes: GRINDER_THUMB_SIZES },
-};
-
 const main = variants(main160, main360, main480, main720, COVER);
 const detail = variants(detail160, detail360, detail480, detail720, DETAIL);
 
@@ -75,7 +64,6 @@ const uploadedSlides = new Map([
 export function vivellarGrinderGalleryImage(url: string) {
   const path = stableMediaUrl(url);
   switch (path) {
-    case CHRISTMAS_URL: return christmas;
     case MAIN_URL: return main;
     case DETAIL_URL: return detail;
     default: return uploadedSlides.get(path);

@@ -42,7 +42,6 @@ export type NcSummaryProps = {
   installmentText?: string | null | undefined;
   /** Economia real da compra em centavos; o selo só aparece quando maior que zero. */
   savingsCents: number;
-  giftSlot?: React.ReactNode;
   couponSlot?: React.ReactNode;
   /** Condição real do Pix, fornecida pelo checkout (percentual ou valor fixo). */
   pixDiscountText?: string | null;
@@ -69,7 +68,7 @@ function SummaryWallet() {
   </svg>;
 }
 
-export function NcSummary({ cfg, open, onToggle, itemCount, items, lines, totalCents, totalOnPix, installmentText, savingsCents, giftSlot, couponSlot, pixDiscountText, pixBeforeSelection }: NcSummaryProps) {
+export function NcSummary({ cfg, open, onToggle, itemCount, items, lines, totalCents, totalOnPix, installmentText, savingsCents, couponSlot, pixDiscountText, pixBeforeSelection }: NcSummaryProps) {
   const showInstallments = !!installmentText && cfg.summary.show_installments;
   return <NcCard className="nc-summary" style={{ padding: 0, overflow: "hidden" }}>
     <div className="nc-summary-heading">
@@ -83,7 +82,8 @@ export function NcSummary({ cfg, open, onToggle, itemCount, items, lines, totalC
       {!open && <span className="nc-summary-price" data-price>{pixBeforeSelection && <small className="block">Total no Pix</small>}{brl(totalCents / 100)}</span>}
       {open && <Button variant="ghost" size="icon" type="button" onClick={onToggle} aria-label="Fechar resumo do pedido" className="nc-summary-close"><X /></Button>}
     </div>
-    {open && items.map(it => {
+    {open && <>
+      {items.map(it => {
         const previous = it.previousCents ?? 0;
         return <div key={it.id} className="nc-summary-item">
           {it.image ? <img src={it.image} alt={it.title} className="nc-summary-image" /> : <span aria-hidden="true" className="nc-summary-image" />}
@@ -104,8 +104,6 @@ export function NcSummary({ cfg, open, onToggle, itemCount, items, lines, totalC
           </div>
         </div>;
       })}
-    {giftSlot && <div className="mx-3 mb-3">{giftSlot}</div>}
-    {open && <>
       {couponSlot && <div className="nc-summary-coupon hidden lg:block">{couponSlot}</div>}
       <div className="nc-summary-totals">
         <div className="nc-summary-lines">

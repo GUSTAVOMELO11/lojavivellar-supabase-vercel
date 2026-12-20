@@ -600,9 +600,9 @@ describe('aviso de cartão e escolha explícita do Pix', () => {
   });
 });
 
-describe("Brinde do moedor no resumo do checkout", () => {
+describe("Moedor no resumo do checkout", () => {
   const grinder = { ...product, slug: "maquina-de-moer-carne-eletrica-500w-multifuncional", title: "Moedor", price: 123 };
-  it.each([true, false])("exibe um único brinde no resumo aberto ou fechado (carrinho múltiplo: %s)", async (multiple) => {
+  it.each([true, false])("mantém o resumo aberto e fechado sem brinde (carrinho múltiplo: %s)", async (multiple) => {
     const shop = { ...store, id: ROOT_STOREFRONT_ID };
     const first = multiple ? product : grinder;
     const items = [product, grinder].map(p => ({ slug: p.slug, quantity: 1, variant: {} }));
@@ -611,11 +611,11 @@ describe("Brinde do moedor no resumo do checkout", () => {
     const { container } = render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <NewCheckout store={shop} product={first} mode="live" config={{ summary: { expanded: true } }} />
     </QueryClientProvider>);
-    await screen.findByText("Faca Churrasco Inox");
-    expect(container.querySelector(".nc-summary [data-grinder-gift]")).toHaveTextContent("R$ 0,00");
+    await waitFor(() => expect(container.querySelector(".nc-summary")).toHaveTextContent("Moedor"));
+    expect(container).not.toHaveTextContent(/brinde|faca churrasco/i);
     expect(container.querySelector(".nc-summary-totals")).toHaveTextContent(multiple ? "223,00" : "123,00");
     fireEvent.click(screen.getByRole("button", {name: "Recolher resumo do pedido"}));
-    expect(screen.getAllByText("Brinde de Natal")).toHaveLength(1);
+    expect(container).not.toHaveTextContent(/brinde|faca churrasco/i);
     expect(readDraft()?.items).toEqual(multiple ? items : undefined);
     expect(api.order).not.toHaveBeenCalled();
     expect(api.charge).not.toHaveBeenCalled();

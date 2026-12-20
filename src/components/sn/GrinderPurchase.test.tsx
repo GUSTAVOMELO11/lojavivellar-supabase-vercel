@@ -27,26 +27,14 @@ function purchase(storeId: string, slug: string) {
   return { container, onCart };
 }
 
-it("destaca um único brinde entre a voltagem e a compra sem mudar a variante", () => {
+it("adiciona apenas o moedor na voltagem escolhida, sem oferta de brinde", () => {
   const { container, onCart } = purchase(ROOT_STOREFRONT_ID, grinder);
-  const offer = screen.getByRole("radio", { name: /Brinde de Natal.*Na compra do moedor, ganhe 1 faca de churrasco GRÁTIS/ });
-  expect(offer).toBeChecked();
-  expect(container.querySelector('[data-editor-section="variants"]')!.compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const add = screen.getByRole("button", { name: "Adicionar ao carrinho" });
-  expect(offer.compareDocumentPosition(add) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  fireEvent.click(screen.getByAltText("Brinde de Natal"));
-  expect(onCart).not.toHaveBeenCalled();
   for (const voltagem of ["110v", "220v"]) {
     fireEvent.click(screen.getByRole("button", { name: "Voltagem: " + voltagem }));
-    expect(offer).toBeChecked();
+    expect(container).not.toHaveTextContent(/brinde|faca de churrasco/i);
+    expect(screen.queryByAltText(/brinde/i)).toBeNull();
     fireEvent.click(add);
     expect(onCart).toHaveBeenLastCalledWith({ voltagem });
   }
 });
-
-it.each([[ROOT_STOREFRONT_ID, "outro-produto"], ["outra-loja", grinder]])(
-  "não mostra o brinde fora do moedor da Vivellar (%s, %s)", (storeId, slug) => {
-    purchase(storeId, slug);
-    expect(screen.queryByAltText("Brinde de Natal")).toBeNull();
-  },
-);

@@ -1,5 +1,3 @@
-import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
-import { GrinderGiftOffer } from "./GrinderGiftOffer";
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import './VisionPrice.css';
 import { responsiveImage } from '@/lib/media-url';
@@ -301,8 +299,6 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
           </div>
         );
       }))}
-
-      {isVivellarGrinderLanding(store.id, product.slug) && <GrinderGiftOffer />}
 
       <div className="w-full">
       <div ref={ctaRef} className="flex w-full flex-col" style={{ gap: Math.max(8, Math.round(c.gap * 0.6)) }}>
