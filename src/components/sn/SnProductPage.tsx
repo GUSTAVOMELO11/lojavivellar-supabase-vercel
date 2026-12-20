@@ -24,7 +24,6 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
-import { VivellarGrinderLanding } from "./VivellarGrinderLanding";
 import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
 import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
@@ -53,6 +52,7 @@ import { findCombo, variantImage, variantPricing } from '@/lib/product-types';
 import { initiateProductCheckout } from '@/lib/product-checkout';
 
 // Keep unused product layouts out of the first request without dropping active SSR content.
+const VivellarGrinderLanding = lazy(() => import("./VivellarGrinderLanding").then((module) => ({ default: module.VivellarGrinderLanding })));
 const VivellarJutaLanding = lazy(() => import("./VivellarJutaLanding").then((module) => ({ default: module.VivellarJutaLanding })));
 const VivellarSewingLanding = lazy(() => import("./VivellarSewingLanding").then((module) => ({ default: module.VivellarSewingLanding })));
 const VivellarProcessorLanding = lazy(() => import("./VivellarProcessorLanding").then((module) => ({ default: module.VivellarProcessorLanding })));
