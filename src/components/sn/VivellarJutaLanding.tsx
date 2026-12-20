@@ -2,6 +2,25 @@ import "./vivellar-juta-landing.css";
 
 export { isVivellarJutaLanding } from "@/lib/vivellar-editorial-matches";
 
+type JutaArtName = "oferta" | "organizacao" | "gavetas" | "ambientes" | "montagem" | "medidas";
+
+function JutaArt({ name, alt }: { name: JutaArtName; alt: string }) {
+  const image = `/product-landings/gaveteiro/${name}`;
+  return (
+    <img
+      className="j-pic"
+      alt={alt}
+      width={1080}
+      height={1080}
+      src={`${image}-720.webp`}
+      srcSet={`${image}-480.webp 480w, ${image}-720.webp 720w, ${image}.webp?v=2 1080w`}
+      sizes="auto, (min-width: 1024px) 580px, 100vw"
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 export function VivellarJutaLanding() {
   return (
     <article
@@ -40,15 +59,7 @@ export function VivellarJutaLanding() {
             </span>
           </h2>
         </div>
-        <img
-          className="j-pic"
-          alt="Compre 1 e leve 2. Linha Juta. Gaveteiros de chão cinza e preto com três gavetas."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/oferta.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="oferta" alt="Compre 1 e leve 2. Linha Juta. Gaveteiros de chão cinza e preto com três gavetas." />
         <div className="j-intro">
           <p>Roupas espalhadas, objetos acumulados e gavetas sempre cheias?</p>
           <p>
@@ -70,15 +81,7 @@ export function VivellarJutaLanding() {
             de higiene e aqueles pequenos objetos que nunca têm um lugar definido.
           </p>
         </div>
-        <img
-          className="j-pic"
-          alt="Mulher guardando roupas no gaveteiro compacto com gavetas removíveis."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/organizacao.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="organizacao" alt="Mulher guardando roupas no gaveteiro compacto com gavetas removíveis." />
         <ul className="j-perks">
           <li>
             <svg
@@ -200,30 +203,14 @@ export function VivellarJutaLanding() {
             bagunça aparente.
           </p>
         </div>
-        <img
-          className="j-pic"
-          alt="Gaveta inferior aberta com toalha e produtos de higiene no banheiro."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/gavetas.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="gavetas" alt="Gaveta inferior aberta com toalha e produtos de higiene no banheiro." />
       </section>
       <section className="j-wide j-rooms">
         <div className="j-copy">
           <h2>Um gaveteiro, várias possibilidades.</h2>
           <p>Do quarto à lavanderia, ele se adapta às necessidades da sua casa.</p>
         </div>
-        <img
-          className="j-pic"
-          alt="Gaveteiro no escritório, no quarto, no banheiro e na lavanderia."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/ambientes.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="ambientes" alt="Gaveteiro no escritório, no quarto, no banheiro e na lavanderia." />
         <ul className="j-uses">
           <li>
             <svg
@@ -350,15 +337,7 @@ export function VivellarJutaLanding() {
             prática. Depois, é só escolher o melhor cantinho e começar a organizar.
           </p>
         </div>
-        <img
-          className="j-pic"
-          alt="Gaveteiro ao lado da máquina de lavar. Montagem por encaixe sem furar a parede."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/montagem.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="montagem" alt="Gaveteiro ao lado da máquina de lavar. Montagem por encaixe sem furar a parede." />
       </section>
       <section className="j-split j-finish">
         <div className="j-copy">
@@ -375,15 +354,7 @@ export function VivellarJutaLanding() {
             <i></i>
           </div>
         </div>
-        <img
-          className="j-pic"
-          alt="Textura inspirada em juta e medidas do gaveteiro e das gavetas."
-          width="1254"
-          height="1254"
-          src="/product-landings/gaveteiro/medidas.webp"
-          loading="lazy"
-          decoding="async"
-        />
+        <JutaArt name="medidas" alt="Textura inspirada em juta e medidas do gaveteiro e das gavetas." />
       </section>
       <section className="j-spec">
         <h2>Conheça as medidas</h2>
