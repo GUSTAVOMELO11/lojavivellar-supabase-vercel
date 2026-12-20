@@ -20,11 +20,11 @@ export function vivellarSewingGalleryImage(url: string) {
 
   const thumbnail = `${BASE}/slide-${index + 1}-160.webp`;
   const thumb = { src: thumbnail, srcSet: `${thumbnail} 160w`, sizes: "160px" };
-  // Only the eager first slide needs new larger variants. Other slides keep
-  // their existing full-size source when selected and share the thumbnail until then.
+  // Serve this known cover locally at every size, including high-density phones.
+  // Other catalog photos retain the original source when actively selected.
   const image = index === 0 ? {
-    src: `${BASE}/slide-1-720.webp`,
-    srcSet: `${BASE}/slide-1-360.webp 360w, ${BASE}/slide-1-480.webp 480w, ${BASE}/slide-1-720.webp 720w, ${original} 1080w`,
+    src: `${BASE}/slide-1-720.webp?v=2`,
+    srcSet: `${BASE}/slide-1-360.webp?v=2 360w, ${BASE}/slide-1-480.webp?v=2 480w, ${BASE}/slide-1-720.webp?v=2 720w, ${BASE}/slide-1-1080.webp?v=2 1080w`,
     sizes,
   } : {
     src: sizedImage(original, 720),

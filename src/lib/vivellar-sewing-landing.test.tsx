@@ -39,8 +39,21 @@ describe("Vivellar sewing landing", () => {
     expect(statSync("public" + videoSrc).size).toBeLessThan(400_000);
     for (const image of doc.images) {
       const src = image.getAttribute("src")!;
-      expect(src).toMatch(/^\/product-landings\/costura\/[a-z]+\.webp$/);
-      expect(statSync("public" + src).size).toBeLessThan(100_000);
+      expect(src).toMatch(/^\/product-landings\/costura\/[a-z]+-720\.webp\?v=2$/);
+      expect(image.getAttribute("sizes")).toMatch(/^auto,/);
+      const candidates = image.getAttribute("srcset")!.split(", ");
+      expect(candidates).toHaveLength(3);
+      let prior = 0;
+      for (const candidate of candidates) {
+        const [file, descriptor] = candidate.split(" ") as [string, string];
+        const width = Number(descriptor.replace(/w$/, ""));
+        expect(width).toBeGreaterThan(prior);
+        expect(statSync("public" + file.split("?")[0]).size).toBeLessThan(
+          width === 480 ? 48_000 : width === 720 ? 78_000 : 100_000,
+        );
+        prior = width;
+      }
+      expect(String(prior)).toBe(image.getAttribute("width"));
       expect(image.getAttribute("loading")).toBe("lazy");
       expect(image.alt).toBeTruthy();
     }

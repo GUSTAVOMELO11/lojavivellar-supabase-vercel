@@ -5,6 +5,17 @@ import "./vivellar-sewing-landing.css";
 
 export { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 
+const ART_SIZES = "auto, (min-width: 1280px) 590px, (min-width: 1024px) calc(54vw - 86px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 32px)";
+
+function sewingArtSources(name: string, width: number) {
+  const path = `/product-landings/costura/${name}`;
+  return {
+    src: `${path}-720.webp?v=2`,
+    srcSet: `${path}-480.webp?v=2 480w, ${path}-720.webp?v=2 720w, ${path}.webp?v=2 ${width}w`,
+    sizes: ART_SIZES,
+  };
+}
+
 export function VivellarSewingLanding() {
   return (
     <section className="vivellar-sewing-landing" aria-labelledby="vivellar-costura-inicio" data-editorial-section="">
@@ -37,7 +48,7 @@ export function VivellarSewingLanding() {
               <div><dt><StitchSample kind="loop" />Pontos decorativos</dt><dd>Para personalizar uma peça com detalhes visíveis.</dd></div>
             </dl>
           </div>
-          <figure className="art"><img src="/product-landings/costura/pontos.webp" width="940" height="940" alt="Seletor de pontos da máquina e exemplos ilustrados de costura reta, zigue-zague e pontos decorativos em tecido lilás." loading="lazy" decoding="async" /></figure>
+          <figure className="art"><img {...sewingArtSources("pontos", 940)} width="940" height="940" alt="Seletor de pontos da máquina e exemplos ilustrados de costura reta, zigue-zague e pontos decorativos em tecido lilás." loading="lazy" decoding="async" /></figure>
         </div>
       </section>
     
@@ -48,8 +59,8 @@ export function VivellarSewingLanding() {
             <p>A <strong>luz LED</strong> ilumina a área da agulha. O <strong>braço livre</strong> facilita o manuseio de barras e mangas, e a <strong>gaveta</strong> deixa as peças pequenas à mão.</p>
           </div>
           <div className="visual-duo">
-            <figure className="art"><img src="/product-landings/costura/recursos.webp" width="1000" height="1000" alt="Quatro detalhes da máquina: gaveta para acessórios, iluminação LED, pontos decorativos e braço livre." loading="lazy" decoding="async" /></figure>
-            <figure className="art"><img src="/product-landings/costura/detalhes.webp" width="1000" height="1000" alt="Área da bobina em detalhe e exemplo ilustrativo de costura em tecido." loading="lazy" decoding="async" /></figure>
+            <figure className="art"><img {...sewingArtSources("recursos", 1000)} width="1000" height="1000" alt="Quatro detalhes da máquina: gaveta para acessórios, iluminação LED, pontos decorativos e braço livre." loading="lazy" decoding="async" /></figure>
+            <figure className="art"><img {...sewingArtSources("detalhes", 1000)} width="1000" height="1000" alt="Área da bobina em detalhe e exemplo ilustrativo de costura em tecido." loading="lazy" decoding="async" /></figure>
           </div>
         </div>
       </section>
@@ -60,7 +71,7 @@ export function VivellarSewingLanding() {
             <h3 id="vivellar-costura-ideias">Do ajuste ao projeto</h3>
             <p>Encurte a barra de uma calça, ajuste uma roupa ou faça uma capa de almofada. Dá pra começar com um conserto simples e experimentar outros acabamentos <strong>no seu tempo</strong>.</p>
           </div>
-          <figure className="art"><img src="/product-landings/costura/ideias.webp" width="1000" height="1000" alt="Máquina branca e lilás e exemplos de uso: ajustes em roupas, barras, capas de almofada e cortinas leves." loading="lazy" decoding="async" /></figure>
+          <figure className="art"><img {...sewingArtSources("ideias", 1000)} width="1000" height="1000" alt="Máquina branca e lilás e exemplos de uso: ajustes em roupas, barras, capas de almofada e cortinas leves." loading="lazy" decoding="async" /></figure>
         </div>
       </section>
     
@@ -71,7 +82,7 @@ export function VivellarSewingLanding() {
               <h3 id="vivellar-costura-ficha">Conheça a máquina de perto</h3>
               <p>Veja onde ficam o controle de velocidade, o botão de retrocesso, a gaveta e o enchedor de bobina antes de começar.</p>
             </div>
-            <figure className="art"><img src="/product-landings/costura/guia.webp" width="1000" height="1000" alt="Ilustração da máquina com detalhes do enchedor de bobina, seletor de pontos, retrocesso, lâmpada, gaveta e controles de velocidade." loading="lazy" decoding="async" /></figure>
+            <figure className="art"><img {...sewingArtSources("guia", 1000)} width="1000" height="1000" alt="Ilustração da máquina com detalhes do enchedor de bobina, seletor de pontos, retrocesso, lâmpada, gaveta e controles de velocidade." loading="lazy" decoding="async" /></figure>
           </div>
           <div className="sheet">
             <div>
