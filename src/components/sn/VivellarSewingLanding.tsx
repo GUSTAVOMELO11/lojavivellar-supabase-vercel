@@ -18,7 +18,7 @@ export function VivellarSewingLanding() {
         <div className="wrap split">
           <div className="copy">
             <div className="seam" aria-hidden="true"><Scissors size={22} strokeWidth={1.7} /></div>
-            <h2 id="vivellar-costura-inicio"><span className="hero-title-full">Faça pequenas costuras e reparos em casa</span><span className="hero-title-short">Pequenos reparos em casa</span></h2>
+            <h2 id="vivellar-costura-inicio">Faça pequenas costuras e reparos em casa</h2>
             <p className="lede">A barra da calça ficou comprida? A costura da camisa abriu? Com a <strong>mini máquina de costura da Vivellar</strong>, você faz esses pequenos ajustes em calças, camisas e blusas sem precisar levar cada peça pra consertar fora.</p>
             <p>São <strong>duas velocidades</strong> pra costurar no seu ritmo.</p>
             <ul className="tags" aria-label="Destaques"><li><SewingArt kind="spool" />12 tipos de ponto</li><li><SewingArt kind="speed" />Duas velocidades</li><li><SewingArt kind="light" />Luz LED</li></ul>
