@@ -17,12 +17,10 @@ export function ProductBadgeChip({ badge, standalone = false }: { badge: Product
 export function ProductBadges({ catalog, soldCount }: { catalog?: ProductCatalog | null | undefined; soldCount?: number }) {
   const badges = visibleBadges(catalog);
   if (catalog?.show_sold_count === true && soldCount !== undefined && Number.isSafeInteger(soldCount) && soldCount >= 0) {
-    const [first, ...others] = badges;
     return (
       <div data-product-highlights className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
-        {first && <ProductBadgeChip badge={first} standalone />}
         <ProductSoldCount count={soldCount} />
-        {others.map((badge, i) => <ProductBadgeChip key={i} badge={badge} standalone />)}
+        {badges.map((badge, i) => <ProductBadgeChip key={i} badge={badge} standalone />)}
       </div>
     );
   }
