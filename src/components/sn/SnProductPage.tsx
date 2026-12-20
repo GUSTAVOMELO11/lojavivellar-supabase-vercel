@@ -188,6 +188,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           {ratingVisible && ratingAbove && <div className="mt-4"><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} storeId={store.id} /></div>}
           <h1
             data-product-title
+            data-vivellar-title={store.id === ROOT_STOREFRONT_ID || undefined}
             className="mt-4 font-sn-display product-title-mt text-[26px] font-bold leading-[1.2] tracking-[-0.01em]"
             style={purchase ? { color: purchase.title_color, fontSize: purchase.title_size, fontWeight: purchase.title_weight, textAlign: purchase.title_align, marginBottom: purchase.title_spacing } : undefined}
           >{product.title || product.name}</h1>

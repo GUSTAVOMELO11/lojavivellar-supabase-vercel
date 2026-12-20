@@ -11,6 +11,12 @@
   line-height: 1.35 !important;
   text-wrap: balance;
 }
+@media (max-width: 1023px) {
+  [data-store-typography] main h1[data-product-title][data-vivellar-title] {
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+}
 [data-store-palette="florita-wine-cream-v1"] .store-product-prose :is(h3,h4,h5,h6) {
   font-size: 16px;
   line-height: 1.4;
