@@ -1,0 +1,93 @@
+/* Only override the Petit storefront's inline editor styles inside its description. */
+[data-product-story="petit"] [data-product-details] {
+  container: petit / inline-size;
+  --ink: #291f1b;
+  --cream: #ffecd9;
+  --accent: #bd4906;
+  --line: #f0ded1;
+
+  & [data-custom-surface] {
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+  & [data-custom-block] {
+    background: var(--cream) !important;
+    padding: clamp(20px, 5cqi, 32px) clamp(14px, 4.4cqi, 30px) !important;
+    border-radius: 20px !important;
+  }
+  & [data-custom-section] :is(h2, h2 span, [data-custom-title], button) {
+    color: var(--ink) !important;
+  }
+  & [data-custom-section] h2 {
+    font-size: clamp(18px, 5.55cqi, 30px) !important;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.032em;
+    text-wrap: balance;
+  }
+  & [data-custom-section] p.whitespace-pre-line, & [data-custom-subtitle] {
+    font-size: clamp(15px, 2.6cqi, 17px) !important;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  & [data-custom-section] .uppercase {
+    color: var(--accent) !important;
+    letter-spacing: .085em;
+    font-weight: 650;
+  }
+  & [data-custom-section] img { border-radius: 14px !important; }
+  & [data-benefit-card] {
+    padding: clamp(12px, 3.5cqi, 20px) !important;
+    align-items: flex-start !important;
+    border-color: var(--line) !important;
+  }
+  & [data-benefit-icon] {
+    box-shadow: none;
+    &::after { display: none; }
+    & svg { color: var(--accent); width: 26px; height: 26px; filter: none; }
+    background: var(--cream) !important;
+    border-radius: 13px !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin-bottom: 12px !important;
+  }
+  & [data-benefit-card] p { text-align: left !important; }
+  & [data-benefit-card] [data-custom-title] { font-weight: 700 !important; font-size: clamp(15px, 3cqi, 18px) !important; }
+  & [data-benefit-card] p.whitespace-pre-line { font-size: clamp(13px, 2.4cqi, 15px) !important; }
+  /* Keep the five numbered examples in reading order even in narrow desktop columns. */
+  & [data-custom-block] .grid:has(> div > span.rounded-full) {
+    grid-template-columns: 1fr;
+    gap: 10px !important;
+  }
+  & [data-custom-block] .grid > div:has(> span.rounded-full) {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 14px;
+    border-radius: 14px !important;
+    & > span { width: 30px; height: 30px; font-size: 14px; background: var(--accent) !important; }
+    & > div { margin: 0; }
+    & p.whitespace-pre-line { font-size: clamp(14px, 2.4cqi, 16px) !important; }
+  }
+  & [data-custom-surface] .grid > div:has(> p + [data-custom-title]) {
+    padding: 16px;
+    background: #fff8f1 !important;
+    & [data-custom-title] {
+      font-size: clamp(17px, 4.8cqi, 22px) !important;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+  }
+  & [data-custom-section] div:has(> button[aria-expanded]) {
+    border: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+    & button { padding: 13px 2px; font-size: clamp(15px, 2.6cqi, 17px) !important; }
+  }
+}
+@container petit (max-width: 41rem) {
+  [data-product-story="petit"] [data-custom-surface] .flex.flex-col.md\:grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
