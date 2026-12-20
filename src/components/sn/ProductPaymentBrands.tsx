@@ -37,10 +37,12 @@ export function ProductPaymentBrands({
   pay,
   visible = true,
   storeId,
+  checkoutFooter,
 }: {
   pay: PaymentMethodsConfig;
   visible?: boolean;
   storeId?: string;
+  checkoutFooter?: { note: string };
 }) {
   const cards =
     pay.card.enabled && pay.card.show_brands
@@ -84,15 +86,19 @@ export function ProductPaymentBrands({
 
   return (
     <section
-      className="product-payment-brands"
+      className={checkoutFooter ? "nc-footer-payments" : "product-payment-brands"}
       aria-label="Formas de pagamento"
       data-vivellar-brands={vivellar || undefined}
-      data-product-payment-brands
+      data-product-payment-brands={!checkoutFooter || undefined}
     >
-      <div className="product-payment-brands-heading">
-        {vivellar && <CreditCard size={16} strokeWidth={1.7} aria-hidden />}
-        Formas de Pagamento
-      </div>
+      {checkoutFooter ? (
+        <h2 data-nc-type="title">Formas de pagamento</h2>
+      ) : (
+        <div className="product-payment-brands-heading">
+          {vivellar && <CreditCard size={16} strokeWidth={1.7} aria-hidden />}
+          Formas de Pagamento
+        </div>
+      )}
       <div
         className="product-payment-brands-list"
         data-many={cards.length + Number(pay.pix.enabled) > 7}
@@ -130,6 +136,7 @@ export function ProductPaymentBrands({
         ))}
         {vivellar && pix}
       </div>
+      {checkoutFooter?.note && <p data-nc-type="secondary">{checkoutFooter.note}</p>}
     </section>
   );
 }

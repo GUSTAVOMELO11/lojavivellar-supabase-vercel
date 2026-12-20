@@ -1,5 +1,5 @@
 import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
-import { ChevronRight, CreditCard, LockKeyhole, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Store, X } from 'lucide-react';
+import { ChevronRight, LockKeyhole, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Store, X } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogTitle, DialogClose } from '@/components/ui/dialog';
@@ -8,6 +8,7 @@ import type { StoreSettings } from '@/lib/product-types';
 import type { NewCheckoutConfig } from '@/lib/new-checkout';
 import type { PaymentMethodsConfig } from '@/lib/payment-methods';
 import { CHECKOUT_FOOTER_DEFAULTS, checkoutCopyright, checkoutFooterPolicies, checkoutFooterPayments, resolveCheckoutFooter } from '@/lib/checkout-footer';
+import { ProductPaymentBrands } from '@/components/sn/ProductPaymentBrands';
 import { PixIcon } from '@/components/store/VerifiedBadge';
 
 function Brand({ name }: { name: string }) {
@@ -38,7 +39,7 @@ export function NcFooter({ store, config, payments, preview = false }: { store: 
         {(f.security_title.trim() || f.security_subtitle.trim()) && <div className="nc-footer-secure"><ShieldCheck aria-hidden /><div>{f.security_title.trim() && <h2 data-nc-type="title">{f.security_title}</h2>}{f.security_subtitle.trim() && <p data-nc-type="content">{f.security_subtitle}</p>}</div></div>}
         {seals.length > 0 && <div className="nc-footer-seals">{seals.map(({ label, Icon }, i) => <div key={i} className="nc-footer-seal"><Icon aria-hidden /><span data-nc-type="product">{label}</span></div>)}</div>}
       </>}
-      {f.payments_visible && brands.length > 0 && <section className="nc-footer-payments"><h2 data-nc-type="title">{vivellar && <CreditCard size={19} strokeWidth={1.8} aria-hidden />}Formas de pagamento</h2><div className="nc-footer-brands">{brands.map((name, i) => <div key={`${name}-${i}`} className="nc-footer-brand" title={name}><Brand name={name} /></div>)}</div>{paymentNote && (!vivellar || paymentNote !== CHECKOUT_FOOTER_DEFAULTS.payments_text) && <p data-nc-type="secondary">{f.payments_text}</p>}</section>}
+      {!vivellar && f.payments_visible && brands.length > 0 && <section className="nc-footer-payments"><h2 data-nc-type="title">Formas de pagamento</h2><div className="nc-footer-brands">{brands.map((name, i) => <div key={`${name}-${i}`} className="nc-footer-brand" title={name}><Brand name={name} /></div>)}</div>{paymentNote && <p data-nc-type="secondary">{f.payments_text}</p>}</section>}
       {f.logo_visible && f.logo_url && <img className="nc-footer-logo" data-store-logo={f.company_name === 'PRAXIS' && (!config?.logo_url || config.logo_url === store.footer_logo_url || config.logo_url === store.logo_url)} src={f.logo_url} alt={f.company_name || store.name} />}
       {f.contact_visible && (email || hasWhatsapp || f.address.trim()) && <section className="nc-footer-block"><h2 data-nc-type="title">Contato</h2>{email && <div className="nc-footer-row"><Mail aria-hidden /><a href={`mailto:${email}`} onClick={preview ? e => e.preventDefault() : undefined}>{email}</a></div>}{hasWhatsapp && <div className="nc-footer-row"><Phone aria-hidden /><a href={`https://wa.me/${whatsapp.startsWith('55') ? whatsapp : `55${whatsapp}`}`} onClick={preview ? e => e.preventDefault() : undefined}>{f.whatsapp}</a></div>}{f.address.trim() && <div className="nc-footer-row"><MapPin aria-hidden /><p>{f.address}</p></div>}</section>}
       {f.company_visible && (f.company_name.trim() || f.legal_name.trim() || f.cnpj.trim() || f.text.trim()) && <section className="nc-footer-block"><h2 data-nc-type="title">Informações da empresa</h2><div className="nc-footer-row nc-footer-company"><Store aria-hidden /><div>{f.company_name.trim() && <p data-nc-type="product">{f.company_name}</p>}{f.legal_name.trim() && <p>{f.legal_name}</p>}{f.cnpj.trim() && <p data-nc-type="secondary">CNPJ: {f.cnpj}</p>}{f.text.trim() && <p>{f.text}</p>}</div></div></section>}
@@ -50,6 +51,13 @@ export function NcFooter({ store, config, payments, preview = false }: { store: 
           <div className="nc-policy-actions"><DialogClose asChild><Button type="button" className="nc-policy-close" data-nc-type="button">Fechar</Button></DialogClose></div>
         </DialogPrimitive.Content></DialogPortal>
       </Dialog>)}</nav>}
+      {vivellar && f.payments_visible && (
+        <ProductPaymentBrands
+          storeId={store.id}
+          pay={payments}
+          checkoutFooter={{ note: paymentNote === CHECKOUT_FOOTER_DEFAULTS.payments_text ? '' : paymentNote }}
+        />
+      )}
       {f.copyright_visible && <div className="nc-footer-copyright" data-nc-type="secondary"><p>{checkoutCopyright(f, new Date().getFullYear())}</p>{f.cnpj.trim() && <p>CNPJ: {f.cnpj}</p>}</div>}
     </div>
   </footer>;

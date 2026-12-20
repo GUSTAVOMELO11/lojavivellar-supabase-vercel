@@ -426,8 +426,12 @@
   gap: 12px;
 }
 .nc-checkout [data-vivellar-footer] .nc-footer-payments {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  box-shadow: none;
   gap: 10px;
-  padding: 4px 2px 6px;
+  padding: 4px 0 6px;
 }
 .nc-checkout [data-vivellar-footer] .nc-footer-payments h2 {
   display: flex;
@@ -439,15 +443,10 @@
 }
 .nc-checkout [data-vivellar-footer] .nc-footer-payments h2::before,
 .nc-checkout [data-vivellar-footer] .nc-footer-payments h2::after { content: none; }
-.nc-checkout [data-vivellar-footer] .nc-footer-payments h2 svg { color: #e85b00; }
-.nc-checkout [data-vivellar-footer] .nc-footer-brands { gap: 6px; }
-.nc-checkout [data-vivellar-footer] .nc-footer-brand {
-  width: 38px;
-  height: 23px;
-  padding: 2px;
-  border-radius: 4px;
+.nc-checkout [data-vivellar-footer] .product-payment-brands-list {
+  min-width: 0;
+  padding: 0;
 }
-.nc-checkout [data-vivellar-footer] .nc-footer-brand svg { max-height: 17px; }
 .nc-checkout [data-vivellar-footer] .nc-footer-payments > p,
 .nc-checkout [data-vivellar-footer] .nc-footer-copyright {
   font-size: 11px;
