@@ -1,4 +1,5 @@
 import { Info, Beef, Snowflake, CookingPot, PackageOpen, Plug, House, Droplets } from "lucide-react";
+import { vivellarGrinderEditorialImage } from "@/lib/vivellar-grinder-gallery";
 import { GrinderArt } from "./GrinderArt";
 import { VivellarGrinderDemo } from "./VivellarGrinderDemo";
 import "./vivellar-grinder-landing.css";
@@ -54,9 +55,7 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/02-disco-grosso-640.webp?v=3"
-              srcSet="/product-landings/moedor/02-disco-grosso-640.webp?v=3 640w, /product-landings/moedor/02-disco-grosso.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("02-disco-grosso")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -71,9 +70,7 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art tile">
             <img
-              src="/product-landings/moedor/03-disco-fino-640.webp?v=3"
-              srcSet="/product-landings/moedor/03-disco-fino-640.webp?v=3 640w, /product-landings/moedor/03-disco-fino.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("03-disco-fino")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -111,9 +108,7 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/01-moedor-carne-e-linguica-640.webp?v=3"
-              srcSet="/product-landings/moedor/01-moedor-carne-e-linguica-640.webp?v=3 640w, /product-landings/moedor/01-moedor-carne-e-linguica.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("01-moedor-carne-e-linguica")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -134,9 +129,7 @@ export function VivellarGrinderLanding() {
         <div className="duo">
           <figure className="art">
             <img
-              src="/product-landings/moedor/04-pecas-removiveis-640.webp?v=3"
-              srcSet="/product-landings/moedor/04-pecas-removiveis-640.webp?v=3 640w, /product-landings/moedor/04-pecas-removiveis.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("04-pecas-removiveis")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -146,9 +139,7 @@ export function VivellarGrinderLanding() {
           </figure>
           <figure className="art">
             <img
-              src="/product-landings/moedor/06-lamina-de-inox-640.webp?v=3"
-              srcSet="/product-landings/moedor/06-lamina-de-inox-640.webp?v=3 640w, /product-landings/moedor/06-lamina-de-inox.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("06-lamina-de-inox")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -173,9 +164,7 @@ export function VivellarGrinderLanding() {
           </div>
           <figure className="art">
             <img
-              src="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=3"
-              srcSet="/product-landings/moedor/07-encaixe-da-lamina-640.webp?v=3 640w, /product-landings/moedor/07-encaixe-da-lamina.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+              {...vivellarGrinderEditorialImage("07-encaixe-da-lamina")}
               width="1254"
               height="1254"
               loading="lazy"
@@ -221,9 +210,7 @@ export function VivellarGrinderLanding() {
         </div>
         <figure className="art">
           <img
-            src="/product-landings/moedor/00-capa-moedor-640.webp?v=3"
-              srcSet="/product-landings/moedor/00-capa-moedor-640.webp?v=3 640w, /product-landings/moedor/00-capa-moedor.webp?v=3 1254w"
-              sizes="auto, (min-width: 1024px) 550px, calc(100vw - 64px)"
+            {...vivellarGrinderEditorialImage("00-capa-moedor")}
             width="1254"
             height="1254"
             loading="lazy"
