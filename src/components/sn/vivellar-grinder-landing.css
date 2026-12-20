@@ -1,203 +1,69 @@
-.vivellar-grinder-landing {
+[data-store-typography] .vivellar-grinder-landing {
   container: vivellar-grinder / inline-size;
   color-scheme: light;
-  --ink: #24160f;
-  --soft: #4d3e35;
-  --brand: #ff6500;
-  --accent: #a23805;
-  --cream: #fff3e8;
-  --paper: #fffdfb;
-  --edge: #f2d8c7;
-  --r: 1.2rem;
-}
-.vivellar-grinder-landing * {
-  box-sizing: border-box;
-}
-.vivellar-grinder-landing {
-  border: 1px solid var(--edge);
-  border-radius: var(--r);
-  overflow: hidden;
-  background: var(--paper);
+  --ink: #291f1b;
+  --soft: #534b48;
+  --accent: #ce4c06;
+  --cream: #fff7ef;
+  --edge: #f0ded1;
   color: var(--ink);
-  font:
-    1rem/1.6 system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  overflow-wrap: break-word;
-}
-.vivellar-grinder-landing .wrap {
-  width: min(calc(100% - 2rem), 69rem);
-  margin-inline: auto;
-}
-.vivellar-grinder-landing p,
-.vivellar-grinder-landing h2,
-.vivellar-grinder-landing dt,
-.vivellar-grinder-landing dd,
-.vivellar-grinder-landing dl,
-.vivellar-grinder-landing figure {
-  margin: 0;
-}
-.vivellar-grinder-landing img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.vivellar-grinder-landing .hero {
-  background: radial-gradient(ellipse at 80% 0, #ffdfc6, transparent 68%), var(--cream);
-  border-bottom: 1px solid var(--edge);
-  padding-block: clamp(1.6rem, 5cqi, 3.35rem);
-}
-.vivellar-grinder-landing .feature,
-.vivellar-grinder-landing .duo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 1.15rem;
-}
-.vivellar-grinder-landing .copy {
-  min-width: 0;
-}
-.vivellar-grinder-landing h2 {
-  line-height: 1.09;
-  letter-spacing: -0.042em;
-  text-wrap: balance;
-  font-weight: 830;
-}
-.vivellar-grinder-landing .hero-title {
-  grid-column: 1 / -1;
-  text-align: center;
-}
-[data-store-typography] .vivellar-grinder-landing h2,
-.vivellar-grinder-landing h2 {
-  font-size: clamp(1.22rem, 4.4cqi, 2.32rem);
-  color: #352016;
-}
-@container vivellar-grinder (width < 34rem) {
-  [data-store-typography] .vivellar-grinder-landing .hero-title,
-  .vivellar-grinder-landing .hero-title {
-    font-size: clamp(1rem, 4.45cqi, 1.22rem);
-  }
-}
-.vivellar-grinder-landing .copy > p,
-.vivellar-grinder-landing .intro > p {
-  color: var(--soft);
-  margin-top: 0.85rem;
-  max-width: 55ch;
-  line-height: 1.66;
-}
-.vivellar-grinder-landing .lead {
-  font-size: clamp(1rem, 2.45cqi, 1.16rem);
-}
-.vivellar-grinder-landing .lead strong {
-  color: var(--ink);
-}
-.vivellar-grinder-landing .art {
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
   background: white;
-  overflow: hidden;
-  border: 1px solid var(--edge);
-  border-radius: var(--r);
-}
-.vivellar-grinder-landing .hero-art {
-  box-shadow: 0 0.8rem 2rem #6326001a;
-}
-.vivellar-grinder-landing .section {
-  padding-block: clamp(1.85rem, 5.5cqi, 3.4rem);
-}
-.vivellar-grinder-landing .intro {
-  margin-bottom: 1.25rem;
-}
-.vivellar-grinder-landing .duo {
-  align-items: stretch;
-}
-.vivellar-grinder-landing .tile figcaption {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.75rem 0.95rem 0.95rem;
-}
-.vivellar-grinder-landing .tile figcaption span,
-.vivellar-grinder-landing .faq dd,
-.vivellar-grinder-landing .mini dd {
-  color: var(--soft);
-}
-.vivellar-grinder-landing .tone {
-  background: var(--cream);
-  border-block: 1px solid var(--edge);
-}
-.vivellar-grinder-landing .mini,
-.vivellar-grinder-landing .faq {
-  margin-top: 1rem;
-}
-.vivellar-grinder-landing .mini > div {
-  padding: 0.55rem 0 0.6rem 0.85rem;
-  border-left: 3px solid var(--brand);
-  margin-top: 0.6rem;
-}
-.vivellar-grinder-landing .faq > div {
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--edge);
-}
-.vivellar-grinder-landing dt {
-  font-weight: 790;
-}
-.vivellar-grinder-landing .note,
-.vivellar-grinder-landing .copy > .note {
-  font-size: 0.875rem;
-  color: var(--soft);
-  margin-top: 0.75rem;
+
+  & :is(h2, p, figure, dl, dd, dt) { margin: 0; }
+  & .wrap { width: min(100%, 1100px); margin-inline: auto; }
+  & :is(.hero,.tone) { background: var(--cream); border-radius: 20px; }
+  & :is(.hero,.tone) .wrap { width: calc(100% - clamp(24px, 8cqi, 72px)); }
+  & :is(.section,.hero) { padding-block: clamp(28px, 7cqi, 48px); }
+  & .feature, & .duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px,4cqi,36px); }
+  & h2 {
+    color: var(--ink);
+    font-weight: 800;
+    font-size: clamp(22px, 6.5cqi, 33px);
+    line-height: 1.16;
+    letter-spacing: -.032em;
+    text-wrap: balance;
+  }
+  & em { color: var(--accent); font-style: normal; }
+  & p { margin-top: 12px; color: var(--soft); font-size: clamp(15px, 2.65cqi, 17px); line-height: 1.6; text-wrap: pretty; }
+  & strong { font-weight: 650; color: var(--ink); }
+  & .hero { padding-top: 20px; }
+  & .hero .feature { row-gap: 14px; text-align: center; }
+  & .hero-title { font-size: clamp(23px,7.3cqi,40px); color: var(--accent); grid-column: 1/-1; max-width: 18em; margin-inline: auto; }
+  & .hero-title::first-line { color: var(--ink); }
+  & .kitchen-mark { grid-row: 1; grid-column: 1/-1; display: flex; align-items: center; gap: 12px; color: var(--accent); }
+  & .kitchen-mark::before, & .kitchen-mark::after { content: ""; background: #efbc96; height: 1px; flex: 1; }
+  & .lead { margin-top: 0; text-wrap: balance; }
+  & .intro { text-align: center; max-width: 60ch; margin: 0 auto 20px; }
+  & .art { overflow: hidden; border-radius: 14px; align-self: start; }
+  & .art :is(video,img) { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  & .demo-frame { background: #37281e; }
+  & .tile { border: 1px solid var(--edge); background: var(--cream); align-self: stretch; }
+  & .tile figcaption { display: grid; grid-template-columns: 38px 1fr; gap: 3px 12px; padding: 14px; }
+  & .tile svg { grid-row: 1/3; color: var(--accent); align-self: center; }
+  & .tile strong { font-size: 16px; font-weight: 750; }
+  & :is(.tile span, dd) { font-size: clamp(14px, 2.35cqi, 16px); line-height: 1.5; color: var(--soft); }
+  & .mini { margin-top: 17px; display: grid; gap: 14px; }
+  & dt { font-size: clamp(15px, 2.6cqi, 18px); line-height: 1.4; font-weight: 700; }
+  & dd { margin-top: 5px; text-wrap: pretty; }
+  & .mini div { position: relative; padding-left: 50px; }
+  & .mini svg { position: absolute; left: 0; top: 1px; color: var(--accent); background: white; width: 39px; height: 39px; border-radius: 11px; padding: 9px; }
+  & .note { display: flex; align-items: start; gap: 8px; border-top: 1px solid var(--edge); padding-top: 14px; font-size: 13px; color: #705e53; line-height: 1.5; }
+  & .note svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+  & .faq { margin-top: 20px; }
+  & .faq div { border-top: 1px solid var(--edge); padding-block: 17px; }
+  & .faq div:last-child { padding-bottom: 0; }
+  & .faq dt { display: flex; gap: 10px; text-wrap: pretty; }
+  & .faq svg { flex: none; color: var(--accent); margin-top: 2px; }
+  & .faq dd { margin-left: 29px; }
 }
 @container vivellar-grinder (min-width: 34rem) {
-  .vivellar-grinder-landing .wrap {
-    width: min(calc(100% - 3.25rem), 69rem);
-  }
-  .vivellar-grinder-landing .duo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.4rem;
-  }
+  [data-store-typography] .vivellar-grinder-landing .duo { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 }
 @container vivellar-grinder (min-width: 43rem) {
-  .vivellar-grinder-landing .feature {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-    gap: clamp(1.25rem, 4cqi, 3.25rem);
-  }
-  .vivellar-grinder-landing .flipped > .art {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .vivellar-grinder-landing .flipped > .copy {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .vivellar-grinder-landing .intro {
-    margin-bottom: 1.65rem;
-  }
-}
-
-.vivellar-grinder-landing .hero .feature {
-  row-gap: 0.9rem;
-  align-items: start;
-}
-
-.vivellar-grinder-landing .hero .copy > .lead {
-  margin-top: 0;
-}
-
-.vivellar-grinder-landing .hero-art {
-  border: none;
-}
-
-.vivellar-grinder-landing .demo-frame {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-}
-
-.vivellar-grinder-landing .demo-frame video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
+  [data-store-typography] .vivellar-grinder-landing .feature { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; }
+  [data-store-typography] .vivellar-grinder-landing .flipped > .art { grid-column: 1; grid-row: 1; }
+  [data-store-typography] .vivellar-grinder-landing .flipped > .copy { grid-column: 2; grid-row: 1; }
 }
