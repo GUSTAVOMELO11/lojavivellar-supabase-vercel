@@ -14,6 +14,17 @@ describe('Compact product information cards', () => {
     expect(screen.getByText(/Estorno de 100% do seu dinheiro/)).toBeVisible();
   });
 
+  it('keeps the Vivellar shipping style when the second card uses a tracking icon', () => {
+    const config = createProductInfo();
+    Object.assign(config.cards![1]!, { icon: 'package-search', title: 'Acompanhe seu pedido' });
+    const { container } = render(<ProductInfoSection config={config} product={{} as never} store={{ id: ROOT_STOREFRONT_ID } as never} />);
+    const icons = container.querySelectorAll('[data-checked-benefit] .product-info-compact-icon svg');
+    expect(icons).toHaveLength(2);
+    expect(icons[1]).toHaveClass('lucide-package-search');
+    icons.forEach(icon => expect(icon).toHaveAttribute('stroke-width', '2'));
+    expect(screen.getByText('Acompanhe seu pedido')).toBeVisible();
+  });
+
   it('applies current card appearance and keeps vector gradient IDs unique', () => {
     const config = { ...createProductInfo(), show_accordion: false, card_appearance: { border_width: 0, radius: 18, glow: false, shadow: false, icon_style: '3d' as const, icon_size: 38 } };
     const { container } = render(<ProductInfoSection config={config} product={{} as never} store={{ home: { product_purchase: { model: 'vision', vision: { cart_bg: '#dc5700' } } } } as never} />);

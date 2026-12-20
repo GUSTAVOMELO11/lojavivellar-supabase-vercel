@@ -1,5 +1,5 @@
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
-import { ChevronDown, ShieldCheck, Truck } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { Block } from "@/components/product/DescriptionBlocks";
 import { ProductRichText } from '@/components/product/ProductRichText';
@@ -9,7 +9,7 @@ import {
   INFO_ICON_STROKE, infoIcon, parseBasicText, normalizeProductInfo, resolveInfoCardAppearance, resolveInfoStyles, resolveInfoTabCardLook, visibleInfoCards, visibleInfoItems,
   type InfoContent, type InlinePart, type ProductInfoConfig,
 } from "@/lib/product-info";
-import { BenefitIcon } from "./BenefitIcon";
+import { BenefitIcon, minimalBenefitIcon } from "./BenefitIcon";
 import "./ProductInfoSection.css";
 
 function Inline({ parts }: { parts: InlinePart[] }) {
@@ -107,9 +107,10 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
           data-shadow={appearance.shadow}
         >
           {cards.map((card) => {
+            const LineIcon = vivellar && appearance.icon_style === "line" ? minimalBenefitIcon(card.icon) : null;
             const checked =
               appearance.icon_style === "line" &&
-              ((card.id === "shipping" && card.icon === "truck") ||
+              (vivellar || (card.id === "shipping" && card.icon === "truck") ||
                 (card.id === "returns" && card.icon === "shield"));
             // Keep future merchant edits intact when replacing the legacy refund wording.
             const description =
@@ -136,8 +137,8 @@ export function ProductInfoSection({ config: rawConfig, product, store, preview 
                 className="product-info-compact-card"
               >
                 <span className="product-info-compact-icon" aria-hidden>
-                  {checked && vivellar ? (
-                    card.id === "shipping" ? <Truck size={22} /> : <ShieldCheck size={22} />
+                  {LineIcon ? (
+                    <LineIcon size={appearance.icon_size} strokeWidth={2} />
                   ) : checked ? (
                     <CheckedBenefit shipping={card.id === "shipping"} />
                   ) : (
