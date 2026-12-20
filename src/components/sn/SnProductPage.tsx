@@ -7,6 +7,8 @@ import './petit-product-story.css';
 import './product-cart-pulse.css';
 import { resolveProductDetailsStarter } from '@/lib/product-details-starters';
 import { ProductVariants } from "./ProductVariants";
+// The cards and their CSS must be present before hydration, even on a cold visit.
+import { ProductInfoSection } from "./ProductInfoSection";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { CHECKOUT_PATH } from "@/lib/checkout-route";
 import { useProductCheckoutPreload } from "./useProductCheckoutPreload";
@@ -57,7 +59,6 @@ import {
 } from "./VivellarProductDescription";
 
 const ProductCustomSections = lazy(() => import("./ProductCustomSections").then((module) => ({ default: module.ProductCustomSections })));
-const ProductInfoSection = lazy(() => import("./ProductInfoSection").then((module) => ({ default: module.ProductInfoSection })));
 const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
 
 type Props = { product: Product; store: StoreSettings; editorPreview?: boolean | undefined; variantDevice?: 'mobile' | 'desktop' | undefined };
@@ -118,7 +119,20 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
       </Suspense>
     ) : null;
   };
-  const infoAt = (anchor: InfoAnchor) => (infoOn && infoCfg && infoPosition(infoCfg) === anchor ? <><Suspense fallback={null}><ProductInfoSection config={infoCfg} product={product} store={store} preview={editorPreview} iconStyle={purchaseIconStyle(purchaseCfg)} /></Suspense>{customAt("after_info")}</> : null);
+  const infoAt = (anchor: InfoAnchor) => (
+    infoOn && infoCfg && infoPosition(infoCfg) === anchor ? (
+      <>
+        <ProductInfoSection
+          config={infoCfg}
+          product={product}
+          store={store}
+          preview={editorPreview}
+          iconStyle={purchaseIconStyle(purchaseCfg)}
+        />
+        {customAt("after_info")}
+      </>
+    ) : null
+  );
   // Localizar Assistência Técnica (modelo padrão): some quando a página personalizada do produto já tem a própria busca.
   const locatorCfg = store.home?.product_locator;
   const locatorOn = showStandardLocator(locatorCfg, customPage);
