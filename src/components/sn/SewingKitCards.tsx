@@ -1,6 +1,4 @@
 import { brl } from "@/lib/format";
-import type { PaymentMethodsConfig } from "@/lib/payment-methods";
-import { installmentSummary } from "@/lib/product-purchase";
 import { optionSelectable, variantPricing, type Product, type VariantGroup } from "@/lib/product-types";
 import { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 import "./SewingKitCards.css";
@@ -20,12 +18,10 @@ type Props = {
   group: VariantGroup;
   selection: Record<string, string>;
   onChoose: (group: string, value: string) => void;
-  payment: PaymentMethodsConfig;
-  showInstallments: boolean;
   showCompare: boolean;
 };
 
-export function SewingKitCards({ product, group, selection, onChoose, payment, showInstallments, showCompare }: Props) {
+export function SewingKitCards({ product, group, selection, onChoose, showCompare }: Props) {
   const selected = group.options.find(option => option.value === selection[group.name]);
   return (
     <div data-variant-group={group.name} className="sewing-kits" role="group" aria-label={group.label}>
@@ -34,7 +30,6 @@ export function SewingKitCards({ product, group, selection, onChoose, payment, s
         const active = selected === option;
         const available = optionSelectable(product, selection, group.name, option.value);
         const pricing = variantPricing(product, { ...selection, [group.name]: option.value });
-        const plan = showInstallments && installmentSummary(Math.round(pricing.price * 100), payment);
         const plus = option.label.indexOf("+");
         return (
           <button
@@ -50,9 +45,7 @@ export function SewingKitCards({ product, group, selection, onChoose, payment, s
             <span className="sewing-kits__details">
               <strong>{option.label.slice(0, plus).trim()}</strong>
               <span>{option.label.slice(plus)}</span>
-              {!available
-                ? <span>{option.sold_out_text || "Indisponível"}</span>
-                : plan && <span>{plan.n}x de <b>{brl(plan.installmentCents / 100)}</b></span>}
+              {!available && <span>{option.sold_out_text || "Indisponível"}</span>}
             </span>
             {available && pricing.available && (
               <span className="sewing-kits__price">

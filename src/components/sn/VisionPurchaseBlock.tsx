@@ -261,8 +261,6 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
                 group={kits}
                 selection={selection}
                 onChoose={choose}
-                payment={pay}
-                showInstallments={c.installments_show}
                 showCompare={c.compare_show}
               />
             ),

@@ -46,7 +46,10 @@ it("prioriza 128 peças sem mudar o catálogo e envia o kit escolhido junto à v
   const { cart, change, container, large, small } = show();
   expect(large).toHaveTextContent("Mais vendido");
   expect(large).toHaveTextContent("128 peças");
-  expect(large).toHaveTextContent("12x de R$ 10,59");
+  for (const card of [large, small]) {
+    expect(card).not.toHaveTextContent(/\d+\s*x\s+de|juros/i);
+    expect(card.textContent?.match(/R\$/g)).toHaveLength(2);
+  }
   expect(large).toHaveTextContent("R$ 127,00");
   expect(large.querySelector("s")).toHaveTextContent("R$ 209,00");
   expect(large).toHaveAttribute("aria-pressed", "true");
