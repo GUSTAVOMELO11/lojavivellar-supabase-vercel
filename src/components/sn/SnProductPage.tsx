@@ -25,6 +25,7 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
+import { isVivellarJutaLanding, VivellarJutaLanding } from "./VivellarJutaLanding";
 import { VivellarGrinderLanding } from "./VivellarGrinderLanding";
 import { VivellarProcessorLanding } from "./VivellarProcessorLanding";
 import { isVivellarSewingLanding, VivellarSewingLanding } from "./VivellarSewingLanding";
@@ -94,6 +95,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const offsetVars = titleOffset.custom ? ({ "--pt-m": `${offM.pt}px`, "--pt-d": `${offD.pt}px`, "--mt-m": `${offM.mt}px`, "--mt-d": `${offD.mt}px` } as CSSProperties) : undefined;
   const isProcessor = isVivellarProcessor(store.id, product.slug);
   const isGrinder = isVivellarGrinderLanding(store.id, product.slug);
+  const isJuta = isVivellarJutaLanding(store.id, product.id, product.slug, editorPreview);
   const isSewing = isVivellarSewingLanding(store.id, product.id, product.slug, editorPreview);
   const petitImages = hasVivellarPetitImageAssets(store.id, product, editorPreview);
   const galleryCfg = store.home?.product_gallery;
@@ -299,6 +301,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
               ? <VivellarGrinderLanding />
               : isProcessor ? <VivellarProcessorLanding />
               : isSewing ? <VivellarSewingLanding />
+              : isJuta ? <VivellarJutaLanding />
               : <ProductDetails product={product} sections={petitImages ? optimizeVivellarPetitDescriptionImages(sectionsAt(customPage, "description_start")) : sectionsAt(customPage, "description_start")} area={customPage} preview={editorPreview} assistance={assistance} />}
             {(() => {
               const chart = product.catalog?.size_charts?.find((c) => c.id === product.catalog?.size_chart);
