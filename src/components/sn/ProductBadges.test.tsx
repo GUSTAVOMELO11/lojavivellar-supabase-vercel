@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ProductBadges } from './ProductBadges';
+import { ProductBadges, ProductSoldCount } from './ProductBadges';
 import { productBadgeSchema } from '@/lib/product-catalog';
 
 const badge = { text: 'Mais vendido', icon: 'star', color: '#ffffff', bg: '#652541', visible: true };
@@ -28,5 +28,25 @@ describe('per-product icon badges', () => {
     const { container } = render(<ProductBadges catalog={{ badges: [{ ...badge, text: '<script>alert(1)</script>' }] }} />);
     expect(container.querySelector('script')).toBeNull();
     expect(container.textContent).toContain('<script>');
+  });
+});
+
+describe('product sales line', () => {
+  it('renders a plain count and updates singular and thousands in pt-BR', () => {
+    const { container, rerender } = render(<ProductSoldCount count={987} />);
+    expect(container.textContent).toBe('Novo | 987 vendidos');
+    expect(container.querySelector('svg')).toBeNull();
+    rerender(<ProductSoldCount count={1} />);
+    expect(container.textContent).toBe('Novo | 1 vendido');
+    rerender(<ProductSoldCount count={1500} />);
+    expect(container.textContent).toBe('Novo | 1.500 vendidos');
+    rerender(<ProductSoldCount count={0} />);
+    expect(container.textContent).toBe('Novo | 0 vendidos');
+  });
+
+  it('omits invalid counts', () => {
+    for (const count of [-1, 1.5, NaN]) {
+      expect(renderToStaticMarkup(<ProductSoldCount count={count} />)).toBe('');
+    }
   });
 });

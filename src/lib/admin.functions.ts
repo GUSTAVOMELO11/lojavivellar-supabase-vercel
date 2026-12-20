@@ -765,6 +765,7 @@ const catalogSchema = z.looseObject({
   product_type: z.string().trim().max(80).optional(),
   vendor: z.string().trim().max(80).optional(),
   collections: z.array(z.string().trim().min(1).max(60)).max(40).optional(),
+  show_sold_count: z.boolean().optional(),
   badges: z
     .array(productBadgeSchema)
     .max(12)

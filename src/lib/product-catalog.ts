@@ -27,6 +27,7 @@ export type ProductCatalog = {
   vendor?: string;
   collections?: string[];
   badges?: ProductBadge[];
+  show_sold_count?: boolean;
   seo_title?: string;
   seo_description?: string;
   invoice_description?: string | null;

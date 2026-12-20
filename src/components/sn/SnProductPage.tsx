@@ -17,7 +17,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { brl } from "@/lib/format";
 import { trackViewContent, useMetaPageView } from "@/lib/meta-pixel";
-import { ProductBadges } from "./ProductBadges";
+import { ProductBadges, ProductSoldCount } from "./ProductBadges";
 import type { Product, StoreSettings } from "@/lib/product-types";
 import { SnGallery } from "./SnGallery";
 import { SnHeader } from "./SnHeader";
@@ -186,6 +186,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           <ProductBadges catalog={product.catalog} />
 
           {ratingVisible && ratingAbove && <div className="mt-4"><NearTitleRating product={product} config={reviewsCfg} onOpen={openReviews} storeId={store.id} /></div>}
+          {product.catalog?.show_sold_count === true && <ProductSoldCount count={product.sold_count} />}
           <h1
             data-product-title
             data-vivellar-title={store.id === ROOT_STOREFRONT_ID || undefined}

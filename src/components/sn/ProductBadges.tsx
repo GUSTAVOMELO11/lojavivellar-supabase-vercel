@@ -21,3 +21,12 @@ export function ProductBadges({ catalog }: { catalog?: ProductCatalog | null | u
     {badges.map((badge, i) => <ProductBadgeChip key={i} badge={badge} />)}
   </div>;
 }
+
+export function ProductSoldCount({ count }: { count: number }) {
+  if (!Number.isSafeInteger(count) || count < 0) return null;
+  return (
+    <div data-product-sold-count className="text-[13px] font-normal leading-[18px] text-[#767676]">
+      Novo | {count.toLocaleString('pt-BR')} {count === 1 ? 'vendido' : 'vendidos'}
+    </div>
+  );
+}

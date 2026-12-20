@@ -1,4 +1,4 @@
-import { ProductBadgeChip, ProductBadges, PRODUCT_BADGE_ICON_LABELS } from "@/components/sn/ProductBadges";
+import { ProductBadgeChip, ProductBadges, ProductSoldCount, PRODUCT_BADGE_ICON_LABELS } from "@/components/sn/ProductBadges";
 import { HexColorInput } from '@/components/admin/HexColorInput';
 import * as React from "react";
 import { useEffect, useState } from "react";
@@ -447,6 +447,23 @@ export function CatalogProductEditor({
           </Card>
 
           <Card id="cpe-product-badges" title="Selos com ícones" hint="Exclusivos deste produto. Aparecem abaixo das miniaturas das fotos e antes do título na loja. O selo sobre a foto é configurado separadamente.">
+            <div className="mb-3 space-y-2 border-b pb-3">
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input type="checkbox" checked={catalog.show_sold_count === true}
+                  onChange={e => setCatalog({ show_sold_count: e.target.checked })} />
+                Exibir “Novo | vendidos” acima do título
+              </label>
+              <label className="block max-w-[240px] text-xs font-medium">
+                Quantidade de vendidos
+                <input className={`${inputCls} mt-1`} inputMode="numeric" placeholder="0"
+                  value={d.sold_count || ""}
+                  onChange={e => {
+                    const value = e.target.value;
+                    if (/^[0-9]*$/.test(value) && Number(value) <= 2147483647) set("sold_count", Number(value));
+                  }} />
+              </label>
+              <p className="text-xs text-muted-foreground">Informe as unidades vendidas deste produto. O valor é manual e compartilhado com o campo Vendidos em Avaliações.</p>
+            </div>
             <button
               type="button"
               disabled={badges.length >= 12}
@@ -490,10 +507,13 @@ export function CatalogProductEditor({
                 </div>
               ))}
             </div>
-            {badges.some((b) => b.visible && b.text.trim()) && (
+            {(catalog.show_sold_count || badges.some((b) => b.visible && b.text.trim())) && (
               <div className="mt-3">
                 <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">Pré-visualização na loja</p>
-                <div className="rounded-lg bg-surface p-2.5"><ProductBadges catalog={catalog} /></div>
+                <div className="rounded-lg bg-surface p-2.5">
+                  <ProductBadges catalog={catalog} />
+                  {catalog.show_sold_count && <ProductSoldCount count={d.sold_count} />}
+                </div>
               </div>
             )}
           </Card>
