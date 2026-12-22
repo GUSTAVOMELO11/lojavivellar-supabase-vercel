@@ -1,5 +1,15 @@
 @import "./home-luminous-finish.css";
 
+/* Only tint the original transparent white mark. The same asset is used on
+   dark surfaces elsewhere, and replacement artwork keeps its own colours. */
+.premium-glass-surface[data-vivellar-white]:not([data-logo-glow]) :is(.header-logo, [data-header-logo]) > img[src="/branding/vivelar/header-logo.webp"] {
+  filter: brightness(0) invert(35.2%) sepia(1) hue-rotate(-19.52deg) saturate(5.6);
+}
+.premium-header[data-vivellar-white] .premium-desktop-nav a {
+  color: color-mix(in srgb, var(--premium-ink) 78%, black);
+  text-shadow: none;
+}
+
 /* Full-width glass surface. Keep filters on a decorative layer so fixed drawers
    and dialogs retain the viewport as their containing block. */
 :is(.premium-header, .premium-header-preview, .nc-header).premium-glass-surface:is([data-header-surface="glass"], [data-header-surface="luminous"]) {

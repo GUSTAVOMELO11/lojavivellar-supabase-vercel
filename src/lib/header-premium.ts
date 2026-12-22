@@ -1,8 +1,10 @@
+import { isVivellarWhiteHeader } from './header-vivellar';
 import { z } from "zod";
 import type { HeaderSettings } from "./product-types";
 
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 export const premiumHeaderSchema = z.object({
+  color_version: z.literal(1).optional(),
   bronze_version: z.string().max(60).optional(),
   background: color.optional(),
   background_end: color.optional(),
@@ -36,6 +38,7 @@ export function premiumHeaderConfig(header?: HeaderSettings, storeId?: string) {
   const background = p.background || "var(--header-premium-background)";
   return {
     surface,
+    white_header: surface === "classic" && isVivellarWhiteHeader(storeId, background),
     tint_logo: p.luminous_tint_logo !== false,
     background,
     background_image: p.background_end ? `linear-gradient(115deg, ${background}, ${p.background_end})` : undefined,

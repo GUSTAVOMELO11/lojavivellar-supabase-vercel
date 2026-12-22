@@ -5,6 +5,7 @@ import type { StoreSettings } from './product-types';
 import { applySolarStorePalette, SOLAR_PALETTE, SOLAR_PALETTE_VERSION } from './store-solar-palette';
 import { prepareHomeLuminousFinish } from './home-luminous-finish';
 import { prepareCollectionCardFinish } from './product-card';
+import { prepareVivellarHeader } from './header-vivellar';
 import { prepareBronzeStoreHeader } from './header-bronze';
 import { applyWineStorePalette, FLORITA_STORE_ID, WINE_PALETTE_VERSION, winePaletteVars } from './store-wine-palette';
 import { prepareStoreTypeScale, prepareVivellarFonts } from './store-type-scale';
@@ -78,7 +79,7 @@ function applyLegacyStorePalette<T extends VisualStore>(store: T): T {
 }
 
 export function applyStorePalette<T extends VisualStore>(store: T): T {
-  if (store.id === FLORITA_STORE_ID) return prepareVivellarFonts(prepareStoreTypeScale(applyWineStorePalette(store)));
+  if (store.id === FLORITA_STORE_ID) return prepareVivellarHeader(prepareVivellarFonts(prepareStoreTypeScale(applyWineStorePalette(store))));
   if (store.id !== STORE_ID) return store;
   if (store.home?.palette_version === SOLAR_PALETTE_VERSION) {
     const cart = prepareCleanCart(store.home.cart_drawer, store.id);

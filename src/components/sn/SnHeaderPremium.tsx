@@ -70,6 +70,7 @@ export function SnHeaderPremium({
       data-store-palette={store.home?.palette_version}
       data-desktop-layout={cfg.desktop_layout}
       data-header-surface={cfg.surface}
+      data-vivellar-white={cfg.white_header || undefined}
       data-header-gradient={cfg.background_image ? 'true' : undefined}
       data-logo-glow={cfg.logo_glow ? 'true' : undefined}
       className="premium-header premium-glass-surface font-sn-body"

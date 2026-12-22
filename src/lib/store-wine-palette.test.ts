@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../assets/fonts/poppins/poppins.css?url', () => ({ default: '/assets/vivellar-test.css' }));
 import { applyStorePalette, storePaletteVars } from './store-palette';
+import { premiumHeaderConfig, premiumHeaderSchema } from './header-premium';
 import { checkoutTheme } from './checkout-theme';
 import { applyWineStorePalette, FLORITA_STORE_ID, WINE_PALETTE, WINE_PALETTE_VERSION } from './store-wine-palette';
 import { resolveActivePurchase, purchaseModelActive } from './product-purchase';
@@ -46,7 +47,7 @@ describe('Florita wine and cream appearance', () => {
     store.home!.product_pages!['product']!.sections[0]!.style = { accent_color: '#854d63', bg: '#fffbfc', text_color: '#50444a' };
     const next = applyStorePalette(store);
     expect(next.home?.palette_version).toBe(WINE_PALETTE_VERSION);
-    expect(next.header?.premium?.background).toBe('#9b2c2c');
+    expect(next.header?.premium?.background).toBe('#ffffff');
     expect(next.home?.product_pages?.['product']?.sections[0]?.style).toMatchObject({ accent_color: '#9b2c2c', bg: '#fdfdfd', text_color: '#57534e' });
     expect(storePaletteVars(next)).toMatchObject({ '--background': '#fdfdfd', '--card': '#fdfdfd', '--tracking-page-background': '#fdfdfd', '--primary': '#9b2c2c', '--border': '#f5e8d2', '--accent': '#fef3c7' });
     expect(checkoutTheme(next)).toMatchObject({ '--surface': '#fdfdfd', '--primary': '#9b2c2c' });
@@ -69,6 +70,32 @@ describe('Florita wine and cream appearance', () => {
     expect(next.home?.footer?.logo).toMatchObject({ url: 'https://example.test/logo.webp', invert: true });
     expect(next.home?.product_pages?.['product']?.sections[0]).toMatchObject({ hidden: true, title: 'Título original', text: '<p style="color:#c2185b">Texto original</p>', image: 'https://example.test/#b35309.webp' });
     expect(next.home?.new_checkout?.style?.shared).toMatchObject({ error: '#e32636', success: '#16a34a', radius: 0 });
+  });
+
+  it('whitens only the storefront header and preserves checkout, footer and later editor choices', () => {
+    const live = applyStorePalette(fixture());
+    live.header!.premium = {
+      background: '#dc5700', background_end: '#f18c34', surface: 'classic',
+      icon_color: '#ffffff', cart_color: '#ffffff', show_tracking: true, show_search: false,
+      logo_position: 'center', row_height: 56, desktop_layout: 'reference',
+    };
+    live.home!.new_checkout!.header = { bg: '#dc5700', security_icon_color: '#ffffff', visual_finish: 'glass' };
+    const before = structuredClone(live);
+    const next = applyStorePalette(live);
+    const premium = premiumHeaderSchema.parse(next.header?.premium);
+    expect(premiumHeaderConfig({ premium }, live.id)).toMatchObject({
+      white_header: true, background: '#ffffff', background_image: undefined,
+      icon_color: '#dc5700', cart_color: '#dc5700', search_button_bg: '#dc5700',
+      logo_position: 'center', row_height: 56, desktop_layout: 'reference', show_search: false, show_tracking: true,
+    });
+    expect(storePaletteVars(next)).toEqual(storePaletteVars(before));
+    expect({ ...next, header: { ...next.header, premium: before.header?.premium } }).toEqual(before);
+    expect(live).toEqual(before);
+    premium.background = '#234567';
+    const edited = { ...next, header: { ...next.header, premium } };
+    expect(applyStorePalette(edited)).toBe(edited);
+    expect(premiumHeaderConfig(edited.header, live.id).white_header).toBe(false);
+    expect(premiumHeaderConfig(next.header, 'other-store').white_header).toBe(false);
   });
 
   it('uses white category, seal and benefit glyphs on the current header color', () => {

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { isVivellarWhiteHeader, VIVELLAR_ORANGE } from './header-vivellar';
 import type { StoreSettings } from './product-types';
 
 export const FLORITA_STORE_ID = '55c8c869-b2dd-4320-b9c7-89640f5ff8e1';
@@ -137,7 +138,9 @@ export function applyWineStorePalette<T extends VisualStore>(store: T): T {
 }
 
 export function winePaletteVars(store: VisualStore): CSSProperties {
-  const brand = store.header?.premium?.background || p.header;
+  // A white header must not turn footer links, buttons or collection indicators white.
+  const background = store.header?.premium?.background;
+  const brand = isVivellarWhiteHeader(store.id, background) ? VIVELLAR_ORANGE : background || p.header;
   const whiteIcons = store.home?.sections?.some(section => (section.type === 'icon-benefits' || section.type === 'info-badges') && section.icon_color?.toLowerCase() === p.white);
   const homeIcons = store.home?.sections?.find(section => (section.type === 'icon-benefits' || section.type === 'info-badges') && section.icon_background);
   const iconSurface = homeIcons?.icon_background || (whiteIcons ? brand : p.gold);
