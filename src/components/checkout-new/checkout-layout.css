@@ -151,6 +151,28 @@
 .nc-checkout .nc-field > label > span {   letter-spacing: 0; }
 .nc-checkout .nc-field input { margin-top: 4px; }
 .nc-checkout .nc-field input::placeholder { opacity: 1; }
+/* Only the opt-in name field draws an independent visual example. */
+.nc-checkout .nc-stable-example { display: grid; margin-top: 4px; min-width: 0; }
+.nc-checkout .nc-stable-example > input,
+.nc-checkout .nc-stable-example-text { grid-area: 1 / 1; margin: 0; }
+.nc-checkout .nc-stable-example > input::placeholder { color: transparent; }
+.nc-checkout .nc-stable-example-text {
+  align-self: center;
+  min-width: 0;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--nc-placeholder);
+  font-family: var(--nc-type-field_input-font);
+  font-size: var(--nc-type-field_input-size);
+  font-weight: var(--nc-type-field_input-weight);
+  line-height: var(--nc-type-field_input-line);
+  letter-spacing: 0;
+}
+.nc-checkout .nc-stable-example > input:is(:autofill, :-webkit-autofill) + .nc-stable-example-text {
+  visibility: hidden;
+}
 .nc-checkout .nc-field input:disabled { color: var(--nc-muted); }
 /* Browser autofill paints blue behind the text; keep the configured field
    surface without changing focus, the caret, or native manual selection. */
@@ -359,6 +381,12 @@
 .nc-checkout[data-nc-reference="caccio"] .nc-field > label { height: 68px; min-height: 68px; padding: 0; }
 .nc-checkout[data-nc-reference="caccio"] .nc-field > label > span { position: absolute; top: 15px; left: 13px; }
 .nc-checkout[data-nc-reference="caccio"] .nc-field input { position: absolute; top: 29px; left: 13px; width: calc(100% - 26px); margin: 0; height: 24px; border: 0; border-radius: 0; padding-block: 0; }
+.nc-checkout[data-nc-reference="caccio"] .nc-stable-example {
+  position: absolute; top: 29px; left: 13px; width: calc(100% - 26px); height: 24px; margin: 0;
+}
+.nc-checkout[data-nc-reference="caccio"] .nc-stable-example > input {
+  position: static; width: 100%; margin: 0;
+}
 .nc-checkout[data-nc-reference="caccio"] .nc-fields > .nc-button { margin-top: 12px !important; min-height: var(--nc-btn-h); }
 .nc-checkout[data-nc-reference="caccio"] .nc-finish { --nc-action-h: calc(var(--nc-btn-h) - 6px); }
 .nc-checkout[data-nc-reference="caccio"] .nc-done { border-radius: var(--nc-field-radius); padding: 16px; }

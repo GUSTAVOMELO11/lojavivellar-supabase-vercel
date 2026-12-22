@@ -71,19 +71,27 @@ export function NcButton({ children, onClick, disabled, bg, className = "", labe
     style={{ background: bg ?? "var(--nc-btn)", color: "var(--nc-btn-text)", borderRadius: "var(--nc-btn-radius)", minHeight: "var(--nc-action-h, var(--nc-btn-h))", fontFamily: "var(--nc-type-button-font)" }}>{children}</button>;
 }
 
-export function NcField({ label, value, onChange, valid, error, placeholder, type = "text", inputMode, disabled, autoComplete, onBlur, name, maxLength }: {
+export function NcField({ label, value, onChange, valid, error, placeholder, type = "text", inputMode, disabled, autoComplete, onBlur, name, maxLength, stableExample = false }: {
   label: string; value: string; onChange: (v: string) => void; valid?: boolean; error?: string | null; placeholder?: string; type?: string; name?: string;
-  inputMode?: "text" | "numeric" | "email" | "tel"; disabled?: boolean; autoComplete?: string; onBlur?: () => void; maxLength?: number;
+  inputMode?: "text" | "numeric" | "email" | "tel"; disabled?: boolean; autoComplete?: string; onBlur?: () => void; maxLength?: number; stableExample?: boolean;
 }) {
   const [focus, setFocus] = useState(false);
   const id = useId();
   const border = error ? "var(--nc-error)" : focus ? "var(--nc-accent)" : "var(--nc-field-border)";
+  const input = <input data-nc-type="field_input" id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} name={name} type={type} inputMode={inputMode} value={value} placeholder={placeholder} disabled={disabled} autoComplete={autoComplete} maxLength={maxLength}
+        onChange={e => onChange(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => { setFocus(false); onBlur?.(); }}
+        className="mt-0.5 block w-full bg-transparent pr-7 outline-none placeholder:text-[color:var(--nc-placeholder)] disabled:cursor-not-allowed" style={{ color: "var(--nc-text)" }} />;
   return <div className="nc-field" data-nc-type="content">
     <label className="relative flex min-h-[68px] flex-col justify-center px-3.5 py-2 transition-colors" style={{ border: `1px solid ${border}`, borderRadius: "var(--nc-field-radius)", background: disabled ? "color-mix(in srgb, var(--nc-border) 45%, var(--nc-field))" : "var(--nc-field)" }}>
       <span data-nc-type="field_label" className="block uppercase" style={{ color: error ? "var(--nc-error)" : disabled ? "var(--nc-muted)" : "var(--nc-label)" }}>{label}</span>
-      <input data-nc-type="field_input" id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} name={name} type={type} inputMode={inputMode} value={value} placeholder={placeholder} disabled={disabled} autoComplete={autoComplete} maxLength={maxLength}
-        onChange={e => onChange(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => { setFocus(false); onBlur?.(); }}
-        className="mt-0.5 block w-full bg-transparent pr-7 outline-none placeholder:text-[color:var(--nc-placeholder)] disabled:cursor-not-allowed" style={{ color: "var(--nc-text)" }} />
+      {stableExample ? (
+        <div className="nc-stable-example">
+          {input}
+          {!focus && !value.trim() && placeholder && (
+            <small className="nc-stable-example-text" aria-hidden="true">{placeholder}</small>
+          )}
+        </div>
+      ) : input}
       {valid && !error && <CheckCircle2 size={18} className="absolute right-3 top-1/2 -translate-y-1/2" style={{ color: "var(--nc-success)" }} aria-hidden />}
     </label>
     {error && <p data-nc-type="secondary" id={`${id}-error`} role="alert" className="mt-1" style={{ color: "var(--nc-error)" }}>{error}</p>}
