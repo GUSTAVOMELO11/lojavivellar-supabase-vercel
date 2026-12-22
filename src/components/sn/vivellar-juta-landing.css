@@ -5,11 +5,9 @@
   --peach: #ffecda;
   --orange: #ab4515;
   --line: #eedfce;
-  --title: Manrope, sans-serif;
+  --title: var(--store-font-heading, "Poppins", sans-serif);
   color: var(--body);
-  font:
-    400 16px/1.6 Inter,
-    sans-serif;
+  font: 400 16px/1.6 var(--store-font-body, "Poppins", sans-serif);
   background: #fff;
   overflow-wrap: anywhere;
   text-align: left;

@@ -76,12 +76,12 @@
 }
 [data-vivellar-benefits] .product-info-compact-icon { margin-top: 2px; }
 [data-store-typography] [data-vivellar-benefits] [data-checked-benefit] .product-info-compact-title {
-  font: 700 14px/18px "Vivellar Cards", sans-serif;
+  font: 700 14px/18px var(--store-font-heading, "Vivellar Cards", sans-serif);
   color: #080808;
 }
 [data-vivellar-benefits] [data-checked-benefit] .product-info-compact-description {
   margin: 0;
-  font: 400 12px/15px "Vivellar Cards", sans-serif;
+  font: 400 12px/15px var(--store-font-body, "Vivellar Cards", sans-serif);
   color: #818898;
 }
 

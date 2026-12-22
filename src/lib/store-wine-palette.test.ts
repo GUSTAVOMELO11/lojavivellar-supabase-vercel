@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('../assets/fonts/manrope-inter.css?url', () => ({ default: '/assets/vivellar-test.css' }));
+vi.mock('../assets/fonts/poppins/poppins.css?url', () => ({ default: '/assets/vivellar-test.css' }));
 import { applyStorePalette, storePaletteVars } from './store-palette';
 import { checkoutTheme } from './checkout-theme';
 import { applyWineStorePalette, FLORITA_STORE_ID, WINE_PALETTE, WINE_PALETTE_VERSION } from './store-wine-palette';
@@ -120,7 +120,7 @@ describe('Florita wine and cream appearance', () => {
   it('validates published font sizes and checkout appearance with the local Vivellar typefaces', () => {
     const next = applyStorePalette(fixture());
     const typography = storeTypographySchema.parse(next.home?.typography);
-    expect(typography.body).toMatchObject({ font: 'inter', line_height: 1.6 });
+    expect(typography.body).toMatchObject({ font: 'poppins', weight: 400, line_height: 1.6 });
     expect(typography.body?.size).toBeUndefined(); // Responsive 14/15px comes from each surface.
     expect(typographyFontsHref(next.home?.typography)).toBe('/assets/vivellar-test.css');
     const checkout = resolveNewCheckout(newCheckoutSchema.parse(next.home?.new_checkout));
@@ -128,16 +128,17 @@ describe('Florita wine and cream appearance', () => {
     expect(checkout.style.shared?.typography?.field_input?.size).toBe(16);
   });
 
-  it('updates a previously published scale without reapplying palette or sizes', () => {
+  it.each([1, 2] as const)('upgrades font version %i without reapplying palette, sizes or checkout settings', version => {
     const store = applyStorePalette(fixture());
-    store.home!.typography!.font_version = 1;
-    store.home!.typography!.body = { font: 'lexend-deca', size: 15 };
+    store.home!.typography!.font_version = version;
+    store.home!.typography!.body = { font: version === 2 ? 'inter' : 'lexend-deca', size: 15 };
     store.header!.premium!.background = '#aabbcc';
     const before = structuredClone(store);
     const next = applyStorePalette(store);
     expect(next.home!.typography).toMatchObject({
-      font_version: 2, heading: { font: 'manrope', weight: 800 }, product_title: { font: 'manrope', weight: 700 },
-      body: { font: 'inter', size: 15 }, button: { font: 'manrope', weight: 700 },
+      font_version: 3, heading: { font: 'poppins', weight: 700 }, product_title: { font: 'poppins', weight: 700 },
+      subheading: { font: 'poppins' }, body: { font: 'poppins', weight: 400, size: 15 },
+      price: { font: 'poppins', weight: 700 }, button: { font: 'poppins', weight: 700 },
     });
     expect({ ...next, home: { ...next.home, typography: before.home!.typography } }).toEqual(before);
     expect(store).toEqual(before);

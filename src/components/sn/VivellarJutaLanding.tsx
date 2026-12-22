@@ -404,7 +404,7 @@ export function VivellarJutaLanding() {
             <g
               stroke="none"
               fill="#73371b"
-              style={{ font: "700 15px Manrope, sans-serif" }}
+              style={{ font: "700 15px var(--title)" }}
               textAnchor="middle"
             >
               <text x="137" y="276">

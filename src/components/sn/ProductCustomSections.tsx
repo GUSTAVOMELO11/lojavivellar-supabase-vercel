@@ -10,13 +10,13 @@ import {
 import { locatorSpacing } from '@/lib/product-locator';
 import { ServiceLocatorSection } from './ServiceLocatorSection';
 import { customFontFamilies } from '@/lib/store-fonts';
+import poppinsHref from '@/assets/fonts/poppins/poppins.css?url';
 import { responsiveImage } from '@/lib/media-url';
 import { ProductEditorialSection } from './ProductEditorialSection';
 import { isEditorialSection } from '@/lib/product-custom-page';
 import { preinit } from "react-dom";
 import sectionStyles from "./product-custom-finish.css?url&no-inline";
 
-const POPPINS_HREF = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap';
 const POPPINS_STACK = '"Poppins", ui-sans-serif, system-ui, sans-serif';
 const OUTFIT_HREF = 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap';
 
@@ -25,9 +25,9 @@ export function ProductCustomSections({ sections, preview = false, area, assista
   const usesPoppins = sections.some(s => s.style?.font === 'poppins');
   const usesOutfit = sections.some(s => s.style?.font === 'outfit');
   useEffect(() => {
-    // Carrega a Poppins só quando alguma seção a usa (display=swap: o texto aparece na hora).
-    if (!usesPoppins || document.getElementById('sn-custom-poppins')) return;
-    const link = Object.assign(document.createElement('link'), { id: 'sn-custom-poppins', rel: 'stylesheet', href: POPPINS_HREF });
+    // A vitrine pode já ter incluído a família local no HTML inicial.
+    if (!usesPoppins || document.querySelector(`link[rel="stylesheet"][href="${poppinsHref}"]`)) return;
+    const link = Object.assign(document.createElement('link'), { id: 'sn-custom-poppins', rel: 'stylesheet', href: poppinsHref });
     document.head.appendChild(link);
   }, [usesPoppins]);
   useEffect(() => {

@@ -53,6 +53,7 @@ function firstSelection(product: Product, kits: ReturnType<typeof sewingKitGroup
 export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy, onCart, ctaRef, onSelectionChange, onVariantChoose, variantDevice, revealVariants = false }: Props) {
   const c = resolveVision(config);
   const vivellar = store.id === ROOT_STOREFRONT_ID;
+  const typography = vivellar && store.home?.typography?.source === "custom" ? store.home.typography : undefined;
   const kits = sewingKitGroup(store.id, product);
   const [selection, setSelection] = useState<Record<string, string>>(() => firstSelection(product, kits));
   useEffect(() => { onSelectionChange?.(selection); }, [selection, onSelectionChange]);
@@ -107,7 +108,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
   const priceInfo = (
       <div data-vivellar-price={vivellar || undefined} className={`flex w-full flex-col ${center ? "items-center" : "items-start"}`}>
         <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${center ? "justify-center" : ""}`}>
-          <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: vivellar ? 450 : c.price_weight, lineHeight: 1.1 }}>{brl(price)}</span>
+          <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: typography?.price?.weight ?? (vivellar ? 450 : c.price_weight), lineHeight: 1.1 }}>{brl(price)}</span>
           {c.compare_show && previous > price && (
             <span data-price className="line-through" style={{ color: c.compare_color, fontSize: vivellar ? c.compare_size - 1 : c.compare_size, lineHeight: 1.1 }}>{brl(previous)}</span>
           )}
@@ -327,11 +328,11 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
               type="button"
               onClick={() => onCart(selection)}
               data-product-cart-action="main"
-              className={`inline-flex min-w-0 items-center justify-center gap-2 px-4 transition-opacity hover:opacity-85 active:scale-[0.99] ${c.cart_width === "full" ? "flex-1" : ""}`}
-              data-store-button="" style={{ background: c.cart_bg, color: c.cart_color, borderRadius: radius, height: c.button_height, fontSize: c.cart_font_size, fontWeight: c.cart_weight, boxShadow: cards.enabled ? `0 10px 22px -14px ${c.cart_bg}` : undefined }}
+              className={`inline-flex min-w-0 items-center justify-center gap-2 px-4 ${vivellar ? "max-[350px]:px-2" : ""} transition-opacity hover:opacity-85 active:scale-[0.99] ${c.cart_width === "full" ? "flex-1" : ""}`}
+              data-store-button="" style={{ background: c.cart_bg, color: c.cart_color, borderRadius: radius, height: c.button_height, fontSize: c.cart_font_size, fontWeight: typography?.button?.weight ?? c.cart_weight, boxShadow: cards.enabled ? `0 10px 22px -14px ${c.cart_bg}` : undefined }}
             >
               {c.cart_icon_show && <ShoppingCart size={19} style={{ color: c.cart_icon }} className="shrink-0" />}
-              <span className="truncate">{c.cart_text}</span>
+              <span className={vivellar ? "text-center leading-tight max-[350px]:text-[13px]" : "truncate"}>{c.cart_text}</span>
             </button>
           )}
         </div>
@@ -340,7 +341,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
             type="button"
             onClick={() => onBuy(selection)}
             className={`px-8 transition-opacity hover:opacity-90 active:scale-[0.99] ${c.buy_width === "full" ? "w-full" : center ? "self-center" : "self-start"}`}
-            data-product-buy-action="" data-store-button="" style={{ background: c.buy_bg, color: c.buy_color, borderRadius: radius, height: c.button_height, fontWeight: c.buy_weight, fontSize: c.buy_font_size }}
+            data-product-buy-action="" data-store-button="" style={{ background: c.buy_bg, color: c.buy_color, borderRadius: radius, height: c.button_height, fontWeight: typography?.button?.weight ?? c.buy_weight, fontSize: c.buy_font_size }}
           >
             {c.buy_text}
           </button>

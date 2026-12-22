@@ -30,10 +30,10 @@ const store = {
   } },
 } as unknown as StoreSettings;
 
-function show(item = product) {
+function show(item = product, settings = store) {
   const cart = vi.fn(), change = vi.fn();
   const { container } = render(
-    <VisionPurchaseBlock product={item} store={store} qty={1} setQty={vi.fn()} ctaRef={null}
+    <VisionPurchaseBlock product={item} store={settings} qty={1} setQty={vi.fn()} ctaRef={null}
       config={{ model: "vision", variants: {}, vision: { cart_show: true, installments_show: true, compare_show: true } }}
       onCart={cart} onBuy={vi.fn()} onSelectionChange={change} />
   );
@@ -41,6 +41,14 @@ function show(item = product) {
   expect(cards).toHaveLength(2);
   return { cart, change, container, large: cards[0]!, small: cards[1]! };
 }
+
+it("usa os pesos da vitrine no preço e no botão de compra da Vivellar", () => {
+  const { container } = show(product, { ...store, home: { ...store.home, typography: {
+    source: "custom", price: { font: "poppins", weight: 700 }, button: { font: "poppins", weight: 700 },
+  } } });
+  expect(container.querySelector("[data-vivellar-price] [data-price]")).toHaveStyle({ fontWeight: "700" });
+  expect(screen.getByRole("button", { name: "Adicionar ao carrinho" })).toHaveStyle({ fontWeight: "700" });
+});
 
 it("prioriza 128 peças sem mudar o catálogo e envia o kit escolhido junto à voltagem", () => {
   const { cart, change, container, large, small } = show();

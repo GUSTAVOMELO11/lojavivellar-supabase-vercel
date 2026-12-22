@@ -47,14 +47,14 @@ export function prepareStoreTypeScale<T extends Pick<StoreSettings, 'id' | 'home
 /** Upgrade typefaces separately from the saved responsive scale and colors. */
 export function prepareVivellarFonts<T extends Pick<StoreSettings, 'id' | 'home'>>(store: T): T {
   const t = store.home?.typography;
-  if (store.id !== FLORITA_STORE_ID || !store.home || t?.font_version === 2) return store;
+  if (store.id !== FLORITA_STORE_ID || !store.home || t?.font_version === 3) return store;
   return { ...store, home: { ...store.home, typography: {
-    ...t, source: 'custom', font_version: 2,
-    heading: { ...t?.heading, font: 'manrope', weight: 800, letter_spacing: -0.02, line_height: 1.25 },
-    product_title: { ...t?.product_title, font: 'manrope', weight: 700 },
-    subheading: { ...t?.subheading, font: 'manrope', weight: 700 },
-    body: { ...t?.body, font: 'inter', weight: 400, line_height: 1.6 },
-    price: { ...t?.price, font: 'manrope' },
-    button: { ...t?.button, font: 'manrope', weight: 700 },
+    ...t, source: 'custom', font_version: 3,
+    heading: { ...t?.heading, font: 'poppins', weight: 700, letter_spacing: -0.01, line_height: 1.25 },
+    product_title: { ...t?.product_title, font: 'poppins', weight: 700 },
+    subheading: { ...t?.subheading, font: 'poppins', weight: 700 },
+    body: { ...t?.body, font: 'poppins', weight: 400, line_height: 1.6 },
+    price: { ...t?.price, font: 'poppins', weight: 700 },
+    button: { ...t?.button, font: 'poppins', weight: 700 },
   } } };
 }
