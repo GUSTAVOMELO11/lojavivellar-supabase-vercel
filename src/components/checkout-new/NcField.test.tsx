@@ -46,6 +46,27 @@ describe('campo com exemplo de preenchimento', () => {
     expect(input.value).not.toBe(input.placeholder);
   });
 
+  it('o exemplo do nome fica visível mesmo com um espaço salvo e volta ao sair do campo vazio', () => {
+    const { input, container, onChange } = field({
+      label: 'Nome completo', name: 'name', stableExample: true,
+      value: ' ', placeholder: 'Maria Mendes da Silva',
+    });
+    const example = () => container.querySelector('.nc-stable-example-text');
+    expect(example()).toHaveTextContent('Maria Mendes da Silva');
+    expect(example()).toHaveAttribute('aria-hidden', 'true');
+    expect(input.value).toBe(' ');
+    fireEvent.focus(input);
+    expect(example()).toBeNull();
+    fireEvent.blur(input);
+    expect(example()).toHaveTextContent('Maria Mendes da Silva');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('não sobrepõe o exemplo a um nome real, nem altera campos sem opt-in', () => {
+    expect(field({ stableExample: true, value: 'Cliente Exemplo' }).container.querySelector('.nc-stable-example-text')).toBeNull();
+    expect(field().container.querySelector('.nc-stable-example')).toBeNull();
+  });
+
   it('erro deixa o rótulo na cor de erro e mantém a mensagem', () => {
     const { container } = field({ error: 'Informe um CPF válido.' });
     expect(labelColor({ error: 'Informe um CPF válido.' })).toBe('var(--nc-error)');
