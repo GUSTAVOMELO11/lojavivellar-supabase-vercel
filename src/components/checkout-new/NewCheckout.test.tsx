@@ -113,7 +113,7 @@ describe("checkout em uma página", () => {
     try {
       const { container } = show(undefined, { payment: { initial_method: 'none', order: 'pix_first' } }, selectedStore);
       expect(container.querySelector('.nc-checkout')).toHaveAttribute('data-nc-reference', 'caccio');
-      fireEvent.change(screen.getByPlaceholderText('Maria Mendes Silva'), { target: { value: 'Cliente Exemplo' } });
+      fireEvent.change(screen.getByPlaceholderText('Maria Mendes da Silva'), { target: { value: 'Cliente Exemplo' } });
       fireEvent.change(screen.getByPlaceholderText('seuemail@exemplo.com'), { target: { value: 'cliente@example.com' } });
       fireEvent.change(screen.getByPlaceholderText('(99) 99999-9999'), { target: { value: '11987654321' } });
       fireEvent.change(screen.getByPlaceholderText('000.000.000-00'), { target: { value: '52998224725' } });
@@ -132,7 +132,7 @@ describe("checkout em uma página", () => {
       fireEvent.click(screen.getByRole('button', { name: /Cartão de crédito/ }));
       expect(screen.getByLabelText('Número do cartão')).toBeInTheDocument();
       fireEvent.click(screen.getAllByRole('button', { name: 'Editar' })[0]!);
-      expect(screen.getByPlaceholderText('Maria Mendes Silva')).toHaveValue('Cliente Exemplo');
+      expect(screen.getByPlaceholderText('Maria Mendes da Silva')).toHaveValue('Cliente Exemplo');
       expect(api.order).not.toHaveBeenCalled();
       expect(api.charge).not.toHaveBeenCalled();
       expect(api.pay).not.toHaveBeenCalled();
@@ -140,7 +140,7 @@ describe("checkout em uma página", () => {
   });
   it('opening and closing a custom policy preserves entered data, quantity and the current step without payment calls', () => {
     const { container } = show(undefined, { footer: { policies: [{ id: 'privacy', name: 'Privacidade própria', text: 'Um parágrafo.\n\nOutro parágrafo.', visible: true }] }, summary: { expanded: true } });
-    const name = screen.getByPlaceholderText('Maria Mendes Silva');
+    const name = screen.getByPlaceholderText('Maria Mendes da Silva');
     fireEvent.change(name, { target: { value: 'Cliente Exemplo' } });
     fireEvent.click(screen.getByRole('button', { name: 'Aumentar quantidade' }));
     const total = container.querySelector('.nc-summary-total-price')?.textContent;
@@ -284,7 +284,7 @@ describe("checkout em uma página", () => {
     fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(screen.getAllByRole("alert")).toHaveLength(4);
     expect(screen.queryByPlaceholderText("00000-000")).toBeNull();
-    fireEvent.change(screen.getByPlaceholderText("Maria Mendes Silva"), { target: { value: "Cliente Exemplo" } });
+    fireEvent.change(screen.getByPlaceholderText("Maria Mendes da Silva"), { target: { value: "Cliente Exemplo" } });
     fireEvent.change(screen.getByPlaceholderText("seuemail@exemplo.com"), { target: { value: "cliente@example.com" } });
     fireEvent.change(screen.getByPlaceholderText("(99) 99999-9999"), { target: { value: "11999999999" } });
     fireEvent.change(screen.getByPlaceholderText("000.000.000-00"), { target: { value: "52998224725" } });
@@ -302,7 +302,7 @@ describe("checkout em uma página", () => {
     const edit = screen.getAllByRole("button", { name: "Editar" })[0];
     if (!edit) throw new Error("Resumo editável ausente");
     fireEvent.click(edit);
-    expect(screen.getByPlaceholderText("Maria Mendes Silva")).toHaveValue("Cliente Exemplo");
+    expect(screen.getByPlaceholderText("Maria Mendes da Silva")).toHaveValue("Cliente Exemplo");
     expect(api.order).not.toHaveBeenCalled();
   });
 
@@ -527,7 +527,7 @@ describe('aviso de cartão e escolha explícita do Pix', () => {
     const view = render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <NewCheckout store={store} product={product} mode="live" config={{ card_decline: texts, summary: { expanded: true }, payment: { initial_method: 'card' } }} />
     </QueryClientProvider>);
-    await waitFor(() => expect(screen.getByPlaceholderText('Maria Mendes Silva')).toHaveValue('Cliente Exemplo'));
+    await waitFor(() => expect(screen.getByPlaceholderText('Maria Mendes da Silva')).toHaveValue('Cliente Exemplo'));
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar endereço' }));
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
