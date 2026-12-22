@@ -1,3 +1,5 @@
+import { productHead, publicProductCopy } from '@/lib/product-seo';
+import { missingPageHead } from '@/lib/storefront-seo';
 import { resolveProductDetailsStarter } from "@/lib/product-details-starters";
 import { normalizeProductDetailsPage } from "@/lib/product-custom-page";
 import { createFileRoute, notFound } from "@tanstack/react-router";
@@ -21,28 +23,13 @@ export const Route = createFileRoute("/produto/$slug")({
       const page = normalizeProductDetailsPage(resolveProductDetailsStarter(store.home?.product_pages, store.id, product));
       await preloadVivellarProductDescription(store.id, product, page?.mode === "custom" && page.sections.length > 0)?.catch(() => undefined);
     }
-    return { product, store: store! };
+    return { product: publicProductCopy(product, store?.id), store: store! };
   },
   staleTime: 30_000,
   headers: ({ loaderData }) => loaderData?.product?.id && loaderData.store?.id ? { 'X-Storefront-Document': 'product' } : {},
-  head: ({ loaderData }) => {
-    const first = loaderData?.product?.media?.find((m: { type?: string }) => m.type !== "video") as { url?: string } | undefined;
-    const title = loaderData?.product?.title ?? "Produto";
-    const description =
-      loaderData?.product?.subtitle ??
-      "Compra protegida, frete grátis e entrega para todo o Brasil.";
-    return {
-      meta: [
-        { title: `${title} | Oferta` },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "product" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(first?.url?.startsWith('https://') ? [{ property: 'og:image', content: first.url }, { name: 'twitter:image', content: first.url }] : []),
-      ],
-    };
-  },
+  head: ({ loaderData }) => loaderData?.product && loaderData.store?.id
+    ? productHead(loaderData.product, loaderData.store)
+    : missingPageHead(),
   notFoundComponent: () => (
     <div className="grid min-h-screen place-items-center px-6 text-center">
       <div>

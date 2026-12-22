@@ -31,7 +31,7 @@ export function StorePageContent({page,store,preview=false,hideTitle=false}:{pag
   const fontIds=[...new Set([page.style.font,...page.blocks.map(b=>b.style.font)])];
   return <article className="store-page-content min-h-[55vh]" style={pageAppearance(page.style)}>
     {fontIds.map(font=>{const href=typographyFontsHref({body:{font}});return href?<link key={font} rel="stylesheet" href={href}/>:null;})}
-    {!hideTitle&&<h1 className="mb-8 text-3xl font-semibold" data-font-role="heading">{page.title}</h1>}
+    {!hideTitle&&<h1 className="mb-8 text-3xl font-semibold" data-font-role="heading">{page.title.trim() || page.name}</h1>}
     {page.blocks.map(block=><section key={block.id} className="store-page-block" style={pageAppearance(block.style)}>
       {block.type==='text'&&(block.rich?rich(block.rich):<p className="whitespace-pre-wrap">{block.text}</p>)}
       {block.type==='image'&&block.url&&<img src={block.url} alt={block.alt} loading="lazy" className="h-auto max-w-full"/>}

@@ -27,13 +27,8 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
-import { isVivellarJutaLanding, isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
-import { isVivellarProcessor, vivellarProcessorGalleryImage } from "@/lib/vivellar-processor";
-import { vivellarGrinderGalleryImage } from "@/lib/vivellar-grinder-gallery";
-import { hasVivellarPetitImageAssets, optimizeVivellarPetitDescriptionImages, vivellarPetitGalleryImage } from "@/lib/vivellar-petit-images";
-import { vivellarJutaGalleryImage } from "@/lib/vivellar-juta-gallery";
-import { vivellarSewingGalleryImage } from "@/lib/vivellar-sewing-gallery";
-import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
+import { galleryForProduct } from "@/lib/storefront-gallery";
+import { optimizeVivellarPetitDescriptionImages } from "@/lib/vivellar-petit-images";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
 import { resolvePaymentMethods } from '@/lib/payment-methods';
 import { withPaymentConditions } from '@/lib/store-discounts';
@@ -99,11 +94,11 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const titleOffset = resolveTitleOffset(store.home?.product_title);
   const offM = splitTitleOffset(titleOffset.mobile), offD = splitTitleOffset(titleOffset.desktop);
   const offsetVars = titleOffset.custom ? ({ "--pt-m": `${offM.pt}px`, "--pt-d": `${offD.pt}px`, "--mt-m": `${offM.mt}px`, "--mt-d": `${offD.mt}px` } as CSSProperties) : undefined;
-  const isProcessor = isVivellarProcessor(store.id, product.slug);
-  const isGrinder = isVivellarGrinderLanding(store.id, product.slug);
-  const isJuta = isVivellarJutaLanding(store.id, product.id, product.slug, editorPreview);
-  const isSewing = isVivellarSewingLanding(store.id, product.id, product.slug, editorPreview);
-  const petitImages = hasVivellarPetitImageAssets(store.id, product, editorPreview);
+  const { isProcessor, isGrinder, isJuta, isSewing, petitImages, resolveImage } = galleryForProduct(store.id, product, editorPreview);
+  // A legacy alt mentions a different wattage from the product URL.
+  const galleryMedia = useMemo(() => isProcessor ? product.media.map(item =>
+    item.alt === "Processador Elétrico Multifuncional 600W Inox" ? { ...item, alt: product.title } : item
+  ) : product.media, [isProcessor, product.media, product.title]);
   const galleryCfg = store.home?.product_gallery;
   const galleryLook = resolveGalleryCard(galleryCfg);
   const galleryCard = galleryCardStyle(galleryLook);
@@ -226,7 +221,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
       <main ref={main} className="store-product-main mx-auto max-w-[1200px] pt-2 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-6 lg:pt-6">
         {store.id === ROOT_STOREFRONT_ID && !editorPreview && <script dangerouslySetInnerHTML={{ __html: earlyProductTaps }} />}
         <div>
-          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={store.id === ROOT_STOREFRONT_ID && !editorPreview} resolveImage={isProcessor ? vivellarProcessorGalleryImage : isGrinder ? vivellarGrinderGalleryImage : isSewing ? vivellarSewingGalleryImage : isJuta ? vivellarJutaGalleryImage : petitImages ? vivellarPetitGalleryImage : undefined} media={product.media} imageSelection={galleryImage} title={product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
+          <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={store.id === ROOT_STOREFRONT_ID && !editorPreview} resolveImage={resolveImage} media={galleryMedia} imageSelection={galleryImage} title={product.title || product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
         <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>

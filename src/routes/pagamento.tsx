@@ -54,6 +54,7 @@ export const Route = createFileRoute("/pagamento")({
   preloadStaleTime: 60_000,
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Pagamento seguro | Finalizar pedido" },
       { name: "description", content: "Finalize seu pedido com pagamento seguro via PIX." },
       { property: "og:title", content: "Pagamento seguro" },

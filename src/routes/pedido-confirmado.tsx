@@ -25,6 +25,7 @@ export const Route = createFileRoute("/pedido-confirmado")({
   },
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Pedido confirmado | Obrigado pela compra" },
       { name: "description", content: "Seu pedido foi recebido com sucesso e já está em preparação." },
       { property: "og:title", content: "Pedido confirmado" },

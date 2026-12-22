@@ -46,3 +46,33 @@ describe('Barra de Avisos Animada', () => {
     expect(TICKER_DEFAULTS.fx_text_glow).toBe(false);
   });
 });
+
+it('aplica a faixa laranja na Vivellar sem mudar mensagens, velocidade ou edições posteriores', async () => {
+  const { prepareVivellarHeader } = await import('./header-vivellar');
+  const { ROOT_STOREFRONT_ID } = await import('./storefront-urls');
+  const ticker = { ...TICKER_DEFAULTS, bg: '#feb134', animate: false, paused: true };
+  const store = { id: ROOT_STOREFRONT_ID, header: { premium: { color_version: 1 as const }, ticker } };
+  const updated = prepareVivellarHeader(store);
+  expect(updated.header.ticker).toMatchObject({ bg: '#dc5700', border_color: '#dc5700', animate: true, paused: false });
+  expect(updated.header.ticker.messages).toBe(ticker.messages);
+  expect(updated.header.ticker.mobile).toEqual(ticker.mobile);
+  expect(ticker.bg).toBe('#feb134');
+  updated.header.ticker = tickerSchema.parse({ ...updated.header.ticker, paused: true, bg: '#123456' });
+  expect(prepareVivellarHeader(updated)).toBe(updated);
+  const other = { ...store, id: 'outra' };
+  expect(prepareVivellarHeader(other)).toBe(other);
+});
+
+it('atualiza só a campanha antiga da Vivellar e conserva as mensagens desativadas', async () => {
+  const { prepareVivellarHeader } = await import('./header-vivellar');
+  const { ROOT_STOREFRONT_ID } = await import('./storefront-urls');
+  const messages = ['PREÇOS ESPECIAIS DE BLACK FRIDAY', 'PIX', ' SEU DESCONTO COMEÇA AQUI!']
+    .map((text, i) => ({ id: String(i), text, icon: null, enabled: i !== 1 }));
+  const ticker = { ...TICKER_DEFAULTS, messages };
+  const updated = prepareVivellarHeader({ id: ROOT_STOREFRONT_ID, header: { ticker } });
+  expect(visibleTickerMessages(updated.header.ticker).map((m) => m.text)).toEqual([
+    'Frete grátis para todo o Brasil', 'Acompanhe seu pedido por e-mail',
+  ]);
+  expect(updated.header.ticker.messages[1]).toEqual(messages[1]);
+  expect(updated.header.ticker.separator).toBe('dot');
+});

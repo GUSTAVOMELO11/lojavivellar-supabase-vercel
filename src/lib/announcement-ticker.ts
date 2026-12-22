@@ -24,6 +24,7 @@ export const tickerMessageSchema = z.object({
 });
 const deviceSchema = z.object({ enabled: z.boolean(), height: int(20, 64), font_size: int(9, 20), speed: int(10, 200) });
 export const tickerSchema = z.object({
+  color_version: z.literal(1).optional(),
   enabled: z.boolean(), animate: z.boolean(), paused: z.boolean(), direction: z.enum(['rtl', 'ltr']),
   bg: hex, text_color: hex, icon_color: hex, separator_color: hex, border_color: hex, border_width: int(0, 4),
   /** Cor dos trechos em destaque (mensagens com highlight). */

@@ -12,7 +12,8 @@ import {
   benefitColumns, visibleBenefits, visionCardStyle, type ProductPurchaseConfig,
 } from "@/lib/product-purchase";
 import { optionSelectable, variantPricing, type Product, type StoreSettings } from "@/lib/product-types";
-import { SewingKitCards, sewingKitGroup } from "./SewingKitCards";
+import { SewingKitCards } from "./SewingKitCards";
+import { firstSelection, sewingKitGroup } from "@/lib/initial-product-selection";
 import { ProductVariants } from "./ProductVariants";
 import { BenefitIcon } from "./BenefitIcon";
 import { useBenefitTextFit } from "./useBenefitTextFit";
@@ -34,17 +35,6 @@ type Props = {
   onSelectionChange?: (selection: Record<string, string>) => void;
   onVariantChoose?: (selection: Record<string, string>) => void;
 };
-
-/** Primeira opção vendável de cada grupo, como na referência (variante já marcada). */
-function firstSelection(product: Product, kits: ReturnType<typeof sewingKitGroup>): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const group of product.variants ?? []) {
-    const options = kits?.name === group.name ? kits.options : group.options;
-    const opt = options.find((o) => optionSelectable(product, out, group.name, o.value));
-    if (opt) out[group.name] = opt.value;
-  }
-  return out;
-}
 
 /**
  * Modelo "Tema Vision" da seção Compra e pagamento. Só apresentação: preços, Pix, parcelas, variantes e

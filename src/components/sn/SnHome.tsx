@@ -92,7 +92,7 @@ export function SnHome({ store: inputStore, products, bannerDevice, preview = fa
       <StoreTypography typography={home.typography} checkout={home.new_checkout} />
       <SnHeader store={store} {...(cleanCart ? { onCart: openSideCart } : {})} />
       {cleanCart && <SideCartHost store={store} config={store.home?.cart_drawer} />}
-      <main>{sectionIds.map((sectionId, sectionIndex) => {
+      <main><h1 className="sr-only">{store.name}</h1>{sectionIds.map((sectionId, sectionIndex) => {
         if (!homeSectionVisible(home, sectionId)) return null;
         const custom=home.sections?.find(s=>s.id===sectionId);
         if(custom?.type==='featured-products')return <FeaturedProductsSection key={custom.id} section={custom} products={products} preview={preview}/>;

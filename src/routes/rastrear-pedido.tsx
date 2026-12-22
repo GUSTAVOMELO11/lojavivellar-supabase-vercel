@@ -1,3 +1,4 @@
+import { policyHead } from '@/lib/storefront-seo';
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -23,16 +24,7 @@ export const Route = createFileRoute("/rastrear-pedido")({
   beforeLoad: ({ location }) => { const href = storefrontAliasHref(location.href); if (href) throw redirect({ href, statusCode: 308, replace: true }); },
   loaderDeps: ({ search }) => ({ loja: search.loja }),
   loader: async ({ deps }) => {const store=await getStoreSettings(deps.loja?{data:{slug:deps.loja}}:undefined);if(!store)throw notFound();return store;},
-  head: ({loaderData}) => ({
-    meta: [
-      { title: `${loaderData?.pages?.find(p=>p.id==='tracking')?.seo_title||'Rastrear meu pedido'} | ${loaderData?.name||'Vitrine Brasil'}` },
-      { name: "description", content: loaderData?.pages?.find(p=>p.id==='tracking')?.seo_description||"Acompanhe o status da sua compra de forma simples e segura." },
-      { property: "og:title", content: `${loaderData?.pages?.find(p=>p.id==='tracking')?.seo_title||'Rastrear meu pedido'} | ${loaderData?.name||'Vitrine Brasil'}` },
-      { property: "og:description", content: loaderData?.pages?.find(p=>p.id==='tracking')?.seo_description||"Acompanhe o status da sua compra de forma simples e segura." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ loaderData }) => policyHead(loaderData, 'tracking'),
   component: TrackingPage,
 });
 

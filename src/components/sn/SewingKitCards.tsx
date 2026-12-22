@@ -1,17 +1,8 @@
 import { brl } from "@/lib/format";
 import { optionSelectable, variantPricing, type Product, type VariantGroup } from "@/lib/product-types";
-import { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 import "./SewingKitCards.css";
 
-// A ordem dos grupos determina as chaves do catálogo. Ordene apenas as opções do kit.
-export function sewingKitGroup(storeId: string, product: Product): VariantGroup | undefined {
-  if (!isVivellarSewingLanding(storeId, product.id, product.slug, false)) return;
-  const group = product.variants?.find(g => g.name === "kit");
-  if (group?.options.length !== 2) return;
-  const large = group.options.find(o => /^128\s+peças\s*\+/i.test(o.label));
-  const small = group.options.find(o => /^42\s+peças\s*\+/i.test(o.label));
-  return large && small ? { ...group, options: [large, small] } : undefined;
-}
+export { sewingKitGroup } from "@/lib/initial-product-selection";
 
 type Props = {
   product: Product;

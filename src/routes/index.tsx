@@ -1,3 +1,5 @@
+import { absolutePath, missingPageHead, pageHead, structuredData } from '@/lib/storefront-seo';
+import { sizedImage } from '@/lib/media-url';
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SnHome } from "@/components/sn/SnHome";
@@ -16,24 +18,20 @@ export const Route = createFileRoute("/")({
     return { store, products };
   },
   headers: ({ loaderData }) => loaderData?.store?.id ? { 'X-Storefront-Document': 'home' } : {},
-  head: () => ({
-    links: [{ rel: 'canonical', href: '/' }],
-    meta: [
-      { title: "Loja oficial | Ofertas e mais vendidos" },
-      {
-        name: "description",
-        content:
-          "Confira os mais vendidos com frete grátis, compra protegida e entrega para todo o Brasil.",
-      },
-      { property: "og:title", content: "Loja oficial | Ofertas e mais vendidos" },
-      {
-        property: "og:description",
-        content: "Os mais vendidos com frete grátis e compra protegida para todo o Brasil.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const store = loaderData?.store;
+    if (!store?.id) return missingPageHead();
+    const banner = store.home?.banners?.[0];
+    const photo = banner?.desktop_image || banner?.mobile_image || banner?.image;
+    const head = pageHead({
+      path: '/', brand: store.name, title: 'Utilidades para casa, cozinha e decoração',
+      description: 'Conheça a Vivellar e encontre eletrodomésticos, organizadores, câmeras e utensílios de cozinha. Veja os produtos mais vendidos e as opções de pagamento.',
+      image: photo ? sizedImage(photo, 1080) : undefined, imageAlt: store.name,
+    });
+    return { ...head, scripts: [structuredData({
+      '@context': 'https://schema.org', '@type': 'WebSite', name: store.name, url: absolutePath('/'), inLanguage: 'pt-BR',
+    })] };
+  },
   errorComponent: () => (
     <div className="grid min-h-screen place-items-center px-6 text-center">
       <p className="text-[14px] text-muted-foreground">

@@ -51,7 +51,7 @@ export function AnnouncementTicker({ config }: { config: Partial<TickerConfig> |
     ...(family ? { fontFamily: family.stack } : {}),
   } as CSSProperties;
   const cls = ['announcement-ticker', c.mobile.enabled ? '' : 'tk-hide-m', c.desktop.enabled ? '' : 'tk-hide-d', c.uppercase ? 'tk-upper' : '', c.animate ? 'tk-animate' : 'tk-static', c.paused ? 'tk-paused' : '', c.direction === 'ltr' ? 'tk-ltr' : '', c.fx_icon_glow ? 'tk-fx-icons' : '', c.fx_sep_glow ? 'tk-fx-sep' : '', c.fx_text_glow ? 'tk-fx-text' : ''].filter(Boolean).join(' ');
-  return <div className={cls} style={style} role="region" aria-label="Avisos da loja" data-editor-section="header-ticker" data-motion-ready={width > 0 ? 'true' : undefined}>
+  return <div className={cls} style={style} role="region" data-nosnippet="" aria-label="Avisos da loja" data-editor-section="header-ticker" data-motion-ready={width > 0 ? 'true' : undefined}>
     {family && <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${family.google}&display=swap`} />}
     <div className="ticker-track">
       <ul ref={group} className="ticker-group">{list.map((m, i) => <Item key={`${m.id}-${i}`} m={m} c={c} />)}</ul>

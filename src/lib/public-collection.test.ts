@@ -18,13 +18,13 @@ describe('clean collection route data', () => {
     expect(api.store).toHaveBeenCalledWith({ data: { slug: ROOT_STOREFRONT_SLUG, storefrontOnly: true } });
     expect(api.products).toHaveBeenCalledWith({ data: { storeId: 'owned' } });
     expect(data.products.map(p => p.id)).toEqual(['b', 'a']);
-    expect(collectionPageHead(data).links).toEqual([{ rel: 'canonical', href: '/colecao/cameras' }]);
+    expect(collectionPageHead(data).links).toEqual([{ rel: 'canonical', href: 'https://vivellar.vercel.app/colecao/cameras' }]);
   });
   it('rejects missing/disabled collections before reading products and retains named routes for other stores', async () => {
     await expect(load(ROOT_STOREFRONT_SLUG, 'not-found')).rejects.toMatchObject({ isNotFound: true });
     api.store.mockResolvedValue({ ...store, home: { collections: [{ ...collection, enabled: false }] } });
     await expect(load(ROOT_STOREFRONT_SLUG, 'cameras')).rejects.toMatchObject({ isNotFound: true });
     expect(api.products).not.toHaveBeenCalled();
-    expect(collectionPageHead({ store: { ...store, slug: 'other' }, collection }).links[0]?.href).toBe('/loja/other/colecao/cameras');
+    expect(collectionPageHead({ store: { ...store, slug: 'other' }, collection }).links[0]?.href).toBe('https://vivellar.vercel.app/loja/other/colecao/cameras');
   });
 });

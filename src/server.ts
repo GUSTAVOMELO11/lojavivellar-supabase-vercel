@@ -51,6 +51,10 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       applySupabaseServerEnvironment(process.env);
+      if (new URL(request.url).pathname === '/sitemap.xml') {
+        const { sitemapResponse } = await import('./lib/sitemap.server');
+        return sitemapResponse(request.method);
+      }
       const canonical = legacyStorefrontRedirect(request);
       if (canonical) return canonical;
       return await withStorefrontCache(request, async document => {
