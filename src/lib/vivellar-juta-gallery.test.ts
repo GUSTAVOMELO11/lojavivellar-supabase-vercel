@@ -1,5 +1,6 @@
 import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { sizedImage, imageSrcSet } from "./media-url";
 import { vivellarJutaGalleryImage } from "./vivellar-juta-gallery";
 
 describe("Vivellar Juta gallery", () => {
@@ -20,6 +21,26 @@ describe("Vivellar Juta gallery", () => {
       expect(resolved?.image.srcSet).toBe([480, 720, 1080].map((w) => `${path}-${w}.webp ${w}w`).join(", "));
       for (const width of [480, 720, 1080]) {
         expect(statSync(`public${path}-${width}.webp`).size).toBeLessThan(200_000);
+      }
+    }
+  });
+
+  it("uses the new JPEG uploads as responsive WebP, including variant thumbnails", () => {
+    for (const [index, id] of [
+      "369d1139-0083-40c2-b44d-07c51b3377b0",
+      "dbda05de-4f08-4f71-9476-620501d78708",
+    ].entries()) {
+      const path = `/product-gallery/gaveteiro/slide-${index + 5}`;
+      const url = `/api/public/media/${id}.jpeg`;
+      const resolved = vivellarJutaGalleryImage(url);
+      expect(resolved?.image.src).toBe(`${path}-720.webp`);
+      expect(resolved?.thumb.src).toBe(`${path}-160.webp`);
+      expect(resolved?.image.srcSet).toBe([480, 720, 1024].map((w) => `${path}-${w}.webp ${w}w`).join(", "));
+      expect(sizedImage(url, 160)).toBe(`${path}-160.webp`);
+      expect(imageSrcSet(url)).toContain(`${path}-160.webp 160w`);
+      expect(statSync("public" + resolved!.thumb.src).size).toBeLessThan(5_000);
+      for (const width of [480, 720, 1024]) {
+        expect(statSync(`public${path}-${width}.webp`).size).toBeLessThan(150_000);
       }
     }
   });
