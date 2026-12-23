@@ -50,6 +50,14 @@ import main720 from "@/assets/storefront-images/moedor-principal-720.webp?url&no
 type ImageVariants = { width: number; variants: ReadonlyArray<{ width: number; url: string }> };
 export const STOREFRONT_IMAGE_VARIANTS: Readonly<Record<string, ImageVariants>> = {
   ...catalogPhotos,
+  '/api/public/media/369d1139-0083-40c2-b44d-07c51b3377b0.jpeg': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-gallery/gaveteiro/slide-5-${width}.webp` })),
+  },
+  '/api/public/media/dbda05de-4f08-4f71-9476-620501d78708.jpeg': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-gallery/gaveteiro/slide-6-${width}.webp` })),
+  },
   '/api/public/media/8bb09a8c-584e-42dd-b6fa-1c5e8569e00d.png': {
     width: 1254,
     variants: [160, 480, 720, 1080].map(width => ({ width, url: `/product-gallery/gaveteiro/slide-1-${width}.webp` })),
