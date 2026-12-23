@@ -19,13 +19,14 @@ const sizes = "(min-width: 1280px) 630px, (min-width: 1024px) calc(54.55vw - 75p
 export function vivellarJutaGalleryImage(url: string) {
   const index = originals.findIndex((original) => original.url === stableMediaUrl(url));
   // Future replacements and unmapped variant photos use the original media path.
-  if (index < 0) return undefined;
+  const original = originals[index];
+  if (!original) return undefined;
   const path = (width: number) => `${BASE}/slide-${index + 1}-${width}.webp`;
   const thumb = path(160);
   return {
     image: {
       src: path(720),
-      srcSet: [480, 720, originals[index].maxWidth].map((width) => `${path(width)} ${width}w`).join(", "),
+      srcSet: [480, 720, original.maxWidth].map((width) => `${path(width)} ${width}w`).join(", "),
       sizes,
     },
     thumb: { src: thumb, srcSet: `${thumb} 160w`, sizes: "160px" },
