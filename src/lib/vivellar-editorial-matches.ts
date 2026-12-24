@@ -30,3 +30,9 @@ const SOKANY_SLUG = "moedor-de-carne-eletrico-em-aco-inox-1500w-multifuncional";
 export function isVivellarSokanyLanding(storeId: string, productId: string, slug: string, editorPreview: boolean) {
   return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === SOKANY_PRODUCT_ID && slug === SOKANY_SLUG;
 }
+
+const JUTA2_PRODUCT_ID = "5b4e7aff-f02f-4c2a-aea5-4c58dcaf43d7";
+const JUTA2_SLUG = "gaveteiro-organizador-multiuso-3-gavetas-2";
+export function isVivellarJuta2Landing(storeId: string, productId: string, slug: string, editorPreview: boolean) {
+  return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === JUTA2_PRODUCT_ID && slug === JUTA2_SLUG;
+}
