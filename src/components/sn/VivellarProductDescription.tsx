@@ -2,7 +2,7 @@ import { lazy, type ComponentProps, type ComponentType } from "react";
 import { ProductDetailsContent } from "./ProductDetailsContent";
 import type { Product } from "@/lib/product-types";
 import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
-import { isVivellarJutaLanding, isVivellarSewingLanding, isVivellarSokanyLanding } from "@/lib/vivellar-editorial-matches";
+import { isVivellarJutaLanding, isVivellarJuta2Landing, isVivellarSewingLanding, isVivellarSokanyLanding } from "@/lib/vivellar-editorial-matches";
 import { isVivellarGrinderLanding } from "@/lib/vivellar-grinder-landing";
 import { isVivellarProcessor } from "@/lib/vivellar-processor";
 
@@ -31,6 +31,7 @@ const grinder = preloadableDescription<object>(() => import("./VivellarGrinderLa
 const processor = preloadableDescription<object>(() => import("./VivellarProcessorLanding").then((m) => ({ default: m.VivellarProcessorLanding })));
 const sewing = preloadableDescription<object>(() => import("./VivellarSewingLanding").then((m) => ({ default: m.VivellarSewingLanding })));
 const juta = preloadableDescription<object>(() => import("./VivellarJutaLanding").then((m) => ({ default: m.VivellarJutaLanding })));
+const juta2 = preloadableDescription<object>(() => import("./VivellarJuta2Landing").then((m) => ({ default: m.VivellarJuta2Landing })));
 const sokany = preloadableDescription<object>(() => import("./VivellarSokanyLanding").then((m) => ({ default: m.VivellarSokanyLanding })));
 type StandardProps = ComponentProps<typeof import("./ProductDetails").ProductDetails>;
 const standard = preloadableDescription<StandardProps>(() => import("./ProductDetails").then((m) => ({ default: m.ProductDetails })));
@@ -39,6 +40,7 @@ export const VivellarGrinderLanding = grinder.Description;
 export const VivellarProcessorLanding = processor.Description;
 export const VivellarSewingLanding = sewing.Description;
 export const VivellarJutaLanding = juta.Description;
+export const VivellarJuta2Landing = juta2.Description;
 export const VivellarSokanyLanding = sokany.Description;
 export function ProductDetails(props: StandardProps & { renderPrepared?: boolean }) {
   return props.sections?.length ? <standard.Description {...props} /> : <ProductDetailsContent product={props.product} />;
@@ -59,6 +61,7 @@ function descriptionModule(storeId: string, product: Pick<Product, "id" | "slug"
   if (isVivellarProcessor(storeId, product.slug)) return processor.preload();
   if (isVivellarSewingLanding(storeId, product.id, product.slug, false)) return sewing.preload();
   if (isVivellarJutaLanding(storeId, product.id, product.slug, false)) return juta.preload();
+  if (isVivellarJuta2Landing(storeId, product.id, product.slug, false)) return juta2.preload();
   if (isVivellarSokanyLanding(storeId, product.id, product.slug, false)) return sokany.preload();
   return hasSections ? standard.preload() : undefined;
 }

@@ -1,7 +1,8 @@
-import { isVivellarJutaLanding, isVivellarSewingLanding, isVivellarSokanyLanding } from '@/lib/vivellar-editorial-matches';
+import { isVivellarJuta2Landing, isVivellarJutaLanding, isVivellarSewingLanding, isVivellarSokanyLanding } from '@/lib/vivellar-editorial-matches';
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from '@/lib/vivellar-processor';
 import { vivellarGrinderGalleryImage } from '@/lib/vivellar-grinder-gallery';
 import { hasVivellarPetitImageAssets, vivellarPetitGalleryImage } from '@/lib/vivellar-petit-images';
+import { vivellarJuta2GalleryImage } from "@/lib/vivellar-juta2-gallery";
 import { vivellarJutaGalleryImage } from '@/lib/vivellar-juta-gallery';
 import { vivellarSokanyGalleryImage } from "@/lib/vivellar-sokany-gallery";
 import { vivellarSewingGalleryImage } from '@/lib/vivellar-sewing-gallery';
@@ -11,6 +12,7 @@ import { isVivellarGrinderLanding } from '@/lib/vivellar-grinder-landing';
 export function galleryForProduct(storeId: string, product: { id: string; slug: string }, editorPreview = false) {
   const isProcessor = isVivellarProcessor(storeId, product.slug);
   const isGrinder = isVivellarGrinderLanding(storeId, product.slug);
+  const isJuta2 = isVivellarJuta2Landing(storeId, product.id, product.slug, editorPreview);
   const isJuta = isVivellarJutaLanding(storeId, product.id, product.slug, editorPreview);
   const isSewing = isVivellarSewingLanding(storeId, product.id, product.slug, editorPreview);
   const isSokany = isVivellarSokanyLanding(storeId, product.id, product.slug, editorPreview);
@@ -23,10 +25,12 @@ export function galleryForProduct(storeId: string, product: { id: string; slug: 
         ? vivellarSewingGalleryImage
         : isJuta
           ? vivellarJutaGalleryImage
-          : isSokany
-            ? vivellarSokanyGalleryImage
-            : petitImages
-              ? vivellarPetitGalleryImage
-              : undefined;
+          : isJuta2
+            ? vivellarJuta2GalleryImage
+            : isSokany
+              ? vivellarSokanyGalleryImage
+              : petitImages
+                ? vivellarPetitGalleryImage
+                : undefined;
   return { isProcessor, isGrinder, isJuta, isSewing, petitImages, resolveImage };
 }

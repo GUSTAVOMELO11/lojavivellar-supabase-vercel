@@ -50,6 +50,14 @@ import main720 from "@/assets/storefront-images/moedor-principal-720.webp?url&no
 type ImageVariants = { width: number; variants: ReadonlyArray<{ width: number; url: string }> };
 export const STOREFRONT_IMAGE_VARIANTS: Readonly<Record<string, ImageVariants>> = {
   ...catalogPhotos,
+  '/api/public/media/c3568571-6996-4127-804d-e75954b850d9.jpeg': { width: 1024, variants: [160, 480, 720, 1024].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-5-${width}.webp` })) },
+  '/api/public/media/cc6b044d-9b48-4661-97e7-7cd7c899694c.jpeg': { width: 1024, variants: [160, 480, 720, 1024].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-6-${width}.webp` })) },
+
+  '/api/public/media/78b2da75-ee0b-48c8-ab4e-3a44fa80b202.png': { width: 1254, variants: [160, 480, 720, 1254].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-1-${width}.webp` })) },
+  '/api/public/media/813ff922-637c-4104-baa6-f7df6421e728.png': { width: 1254, variants: [160, 480, 720, 1254].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-2-${width}.webp` })) },
+  '/api/public/media/ea2c311a-135d-40c9-998f-c2d79120bdce.png': { width: 1254, variants: [160, 480, 720, 1254].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-3-${width}.webp` })) },
+  '/api/public/media/fbc74c5c-8bd3-4d0c-996b-603cd19a5efa.png': { width: 1254, variants: [160, 480, 720, 1254].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-4-${width}.webp` })) },
+
   '/api/public/media/a05c1ce3-5136-46cc-ad94-974011f4fe33.webp': {
     width: 1000,
     variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/capa-galeria-${width}.webp` })),
