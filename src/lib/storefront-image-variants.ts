@@ -50,6 +50,26 @@ import main720 from "@/assets/storefront-images/moedor-principal-720.webp?url&no
 type ImageVariants = { width: number; variants: ReadonlyArray<{ width: number; url: string }> };
 export const STOREFRONT_IMAGE_VARIANTS: Readonly<Record<string, ImageVariants>> = {
   ...catalogPhotos,
+  '/api/public/media/a05c1ce3-5136-46cc-ad94-974011f4fe33.webp': {
+    width: 1000,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/capa-galeria-${width}.webp` })),
+  },
+  '/api/public/media/868ce97f-cfae-441a-be1c-2a247cdcf6d7.jpeg': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/01-diferentes-ingredientes-${width}.webp` })),
+  },
+  '/api/public/media/2eda28e2-4537-488b-9e44-3c444e201f8f.jpeg': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/02-detalhes-aco-inox-${width}.webp` })),
+  },
+  '/api/public/media/9520c36c-704c-4c39-b827-15b338b73e41.jpeg': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/07-acessorio-enchidos-${width}.webp` })),
+  },
+  '/api/public/media/090b376b-7b2f-4b33-998c-78ab27ed708c.webp': {
+    width: 1024,
+    variants: [160, 480, 720].map(width => ({ width, url: `/product-landings/moedor-sokany-1500w/uso-pratico-galeria-${width}.webp` })),
+  },
   '/api/public/media/369d1139-0083-40c2-b44d-07c51b3377b0.jpeg': {
     width: 1024,
     variants: [160, 480, 720].map(width => ({ width, url: `/product-gallery/gaveteiro/slide-5-${width}.webp` })),
