@@ -1,149 +1,654 @@
-import { ChefHat, Droplets, ShieldAlert } from "lucide-react";
-import { PROCESSOR_ART } from "@/lib/vivellar-processor";
 import { preinit } from "react-dom";
 import sectionStyles from "./vivellar-processor-landing.css?url&no-inline";
-import { VivellarLazyDemo } from "./VivellarLazyDemo";
-
-function IngredientArt({ kind }: { kind: "vegetables" | "herbs" | "meat" }) {
+const ASSETS = "/product-landings/processador/v2";
+function ProcessorArt({ name, alt, width }: { name: string; alt: string; width: number }) {
+  const file = (w: number) => `${ASSETS}/${name}-${w}.webp`;
   return (
-    <svg aria-hidden="true" width="56" height="56" viewBox="0 0 64 64" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="32" cy="32" r="30" fill="#fff3e4" />
-      {kind === "vegetables" && (
-        <g stroke="#883d1e">
-          <path fill="#96b95d" stroke="#446630" d="M35 23Q24 3 36 9L40 19Q42 2 49 8Q53 11 44 21Q63 12 55 23L42 28Z"/>
-          <path fill="#ff943a" d="M11 52Q21 24 29 21C39 16 50 29 41 37Q29 47 13 54Q10 55 11 52Z"/>
-          <path d="M23 28l6 5m-12 6 4 3m10 2-3-3m13-5-4-3"/>
-          <path stroke="white" d="M30 25q4-2 7 1"/>
-        </g>
-      )}
-      {kind === "herbs" && (
-        <g stroke="#426338">
-          <path fill="#a7cb72" d="M28 43Q6 40 11 18Q32 20 28 43ZM30 29Q20 13 40 7Q46 24 30 29Z"/>
-          <path fill="#74aa59" d="M30 43Q31 20 55 23Q54 45 30 43Z"/>
-          <path d="M22 55Q30 43 30 29L35 17M28 44 17 27M28 46Q36 35 47 29M39 34l1-6m-1 6 7 1"/>
-        </g>
-      )}
-      {kind === "meat" && (
-        <g stroke="#8c3930">
-          <path fill="#de7151" d="M10 34Q8 48 19 51T47 48Q57 45 55 32L42 22Z"/>
-          <path fill="#ffdfbf" d="M12 29C17 21 30 9 43 15S61 40 48 44Q30 51 16 44Q6 40 12 29Z"/>
-          <path fill="#ee8064" d="M17 30Q38 5 49 27Q59 44 26 42Q8 40 17 30Z"/>
-          <ellipse cx="39" cy="29" rx="6" ry="5" fill="#fff8ef"/>
-          <path stroke="#fff1da" d="m21 33 6-6m-2 10 4-4"/>
-        </g>
-      )}
-    </svg>
+    <img
+      src={file(720)}
+      srcSet={[480, 720, width].map((w) => `${file(w)} ${w}w`).join(", ")}
+      sizes="auto, (min-width: 1024px) 580px, calc(100vw - 32px)"
+      width={width}
+      height={width}
+      loading="lazy"
+      decoding="async"
+      alt={alt}
+    />
   );
 }
-
 export function VivellarProcessorLanding() {
   preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
-    <section className="vivellar-processor-landing" data-editorial-section="processador" aria-labelledby="vivellar-processador-titulo">
-      <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <div className="recipe-mark" aria-hidden="true"><ChefHat size={27} /></div>
-              <h2 id="vivellar-processador-titulo">A receita pede tudo picado.<br/>Não precisa ser tudo na mão.</h2>
-              <p className="intro">A cenoura do refogado, o alho do tempero, a carne do recheio. Com o processador Vivellar, você pode <strong>picar legumes, preparar temperos e triturar carne sem osso</strong>, sem ficar na tábua a cada ingrediente.</p>
-            </div>
-            <figure className="art hero-art">
-              <VivellarLazyDemo
-                videoUrl="/product-landings/processador/v1/demonstracao-quadrada.mp4"
-                videoLabel="Demonstração do processador no preparo de carne, pimentão e alho"
-              />
-            </figure>
-          </div>
-        </section>
+    <article
+      className="vivellar-processor-desc"
+      data-editorial-section="processador"
+      lang="pt-BR"
+      aria-labelledby="vivellar-processador-titulo"
+    >
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <symbol id="processor-v2-i-bolt" viewBox="0 0 24 24">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+          </symbol>
+          <symbol id="processor-v2-i-shield" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </symbol>
+          <symbol id="processor-v2-i-gauge" viewBox="0 0 24 24">
+            <path d="M12 14l4-4" />
+            <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+          </symbol>
+          <symbol id="processor-v2-i-layers" viewBox="0 0 24 24">
+            <path d="m12 2 9 5-9 5-9-5 9-5z" />
+            <path d="m3 12 9 5 9-5M3 17l9 5 9-5" />
+          </symbol>
+          <symbol id="processor-v2-i-blade" viewBox="0 0 24 24">
+            <path d="M14.5 3 21 9.5 9 21.5 2.5 15z" />
+            <path d="m7 13 4 4" />
+          </symbol>
+          <symbol id="processor-v2-i-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </symbol>
+          <symbol id="processor-v2-i-sparkle" viewBox="0 0 24 24">
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
+          </symbol>
+          <symbol id="processor-v2-i-leaf" viewBox="0 0 24 24">
+            <path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z" />
+            <path d="M4 21c3-6 7-9 11-11" />
+          </symbol>
+          <symbol id="processor-v2-i-chef" viewBox="0 0 24 24">
+            <path d="M6 13.9A4 4 0 0 1 7.2 6a5 5 0 0 1 9.6 0A4 4 0 0 1 18 13.9V20H6z" />
+            <path d="M6 17h12" />
+          </symbol>
+          <symbol id="processor-v2-i-drop" viewBox="0 0 24 24">
+            <path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z" />
+          </symbol>
+          <symbol id="processor-v2-i-flame" viewBox="0 0 24 24">
+            <path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z" />
+          </symbol>
+          <symbol id="processor-v2-i-box" viewBox="0 0 24 24">
+            <path d="M21 8 12 3 3 8v8l9 5 9-5V8z" />
+            <path d="m3 8 9 5 9-5M12 13v8" />
+          </symbol>
+          <symbol id="processor-v2-i-check" viewBox="0 0 24 24">
+            <path d="m5 12 5 5L20 7" />
+          </symbol>
+          <symbol id="processor-v2-i-x" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </symbol>
+          <symbol id="processor-v2-i-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14" />
+            <path d="M12 17h.01" />
+          </symbol>
+          <symbol id="processor-v2-i-steel" viewBox="0 0 24 24">
+            <path d="M3 15 7 9h14l-4 6z" />
+            <path d="M3 15v3h14v-3M17 18l4-6v3" />
+          </symbol>
+        </defs>
+      </svg>
 
-      <section className="ideas section wrap" aria-labelledby="vivellar-processor-ideias">
-          <div className="section-head">
-            <h2 id="vivellar-processor-ideias">Vários ingredientes, um só processador</h2>
-            <p>Use a lâmina para picar ou triturar, conforme o ingrediente e a textura que a receita pede.</p>
-          </div>
-          <div className="uses">
-            <div><IngredientArt kind="vegetables" /><h3>Legumes e frutas</h3><p>Pique brócolis e couve-flor para uma salada ou maçã sem sementes para um doce.</p></div>
-            <div><IngredientArt kind="herbs" /><h3>Temperos frescos</h3><p>Processe alho, salsinha e coentro para fazer a sua própria mistura de temperos.</p></div>
-            <div><IngredientArt kind="meat" /><h3>Carne sem osso</h3><p>Triture a carne cortada em cubos para preparar molhos, recheios e outras receitas.</p></div>
-          </div>
-          <div className="media-grid single">
-            <figure className="art"><img {...PROCESSOR_ART.prep} width={1000} height={1000} loading="lazy" decoding="async" alt="Recipiente com legumes picados, cercado por porções de carne, frutas e temperos."/></figure>
-            </div>
-        </section>
+      <header className="pdp-hero">
+        <h2 id="vivellar-processador-titulo" className="pdp-title">
+          Triture carnes, legumes e temperos <span className="pdp-hl">com praticidade</span> — menos
+          trabalho na cozinha!
+        </h2>
 
-      <section className="band" aria-labelledby="vivellar-processor-detalhes">
-          <div className="wrap section">
-            <div className="section-head">
-              <h2 id="vivellar-processor-detalhes">Recipiente de inox e motor com alça</h2>
-              <p>O recipiente de inox acomoda os ingredientes, e a alça oferece um ponto firme para segurar a unidade do motor na hora de retirar a parte de cima.</p>
-            </div>
-            </div>
-        </section>
+        <p className="pdp-lead">
+          Chega de perder tempo picando tudo na faca, ficar com cheiro de alho nas mãos ou chorar
+          cortando cebola todo dia. Com o{" "}
+          <strong>Processador Elétrico 600W em Aço Inox SUS 304</strong>, basta apertar um botão
+          para preparar{" "}
+          <strong>carne moída fresca, refogados, molhos, vinagretes e receitas caseiras</strong> com
+          rapidez e precisão.
+        </p>
 
-      <section className="wrap section" aria-labelledby="vivellar-processor-uso">
-          <div className="section-head">
-            <h2 id="vivellar-processor-uso">Como usar o processador</h2>
-            <p>Monte o conjunto com o aparelho <strong>fora da tomada</strong>. Siga as orientações do manual para o encaixe e o limite de enchimento.</p>
-          </div>
-          <ol className="steps">
-            <li>Encaixe a lâmina no recipiente.</li>
-            <li>Adicione os ingredientes.</li>
-            <li>Feche o recipiente e encaixe o motor.</li>
-            <li>Com tudo montado, conecte à tomada e acione o motor.</li>
-          </ol>
-          <div className="media-grid">
-            <figure className="art"><img {...PROCESSOR_ART.assembly} width={1000} height={1000} loading="lazy" decoding="async" alt="Montagem em quatro etapas: encaixar a lâmina, adicionar os ingredientes, fechar e ligar."/></figure>
-            <figure className="art"><img {...PROCESSOR_ART.fit} width={1000} height={1000} loading="lazy" decoding="async" alt="Ilustração que compara o encaixe correto e o incorreto da lâmina."/></figure>
-          </div>
-        </section>
+        <figure className="pdp-media pdp-media--hero">
+          <ProcessorArt
+            name="01-potencia-600w"
+            alt="Processador Elétrico 600W em Aço Inox com 2 velocidades para carnes, legumes e temperos"
+            width={1024}
+          />
+        </figure>
 
-      <section className="band" aria-labelledby="vivellar-processor-limpeza">
-          <div className="wrap section split">
-            <div className="section-head">
-              <Droplets className="wash" size={27} aria-hidden="true" />
-              <h2 id="vivellar-processor-limpeza">Desmonte para limpar</h2>
-              <p>Depois de desligar e tirar o plugue da tomada, espere a lâmina parar por completo. Lave a tigela separadamente e limpe as demais peças conforme o manual.</p>
-              <p className="safety"><ShieldAlert size={21} aria-hidden="true" />Segure a lâmina pelo eixo, longe dos gumes. <strong>A unidade do motor não deve ser mergulhada em água.</strong></p>
-            </div>
-            <figure className="art"><img {...PROCESSOR_ART.cleaning} width={820} height={820} loading="lazy" decoding="async" alt="Antes e depois da lavagem da tigela de inox, já separada do motor."/></figure>
-          </div>
-        </section>
+        <ul className="pdp-trust">
+          <li>
+            <span className="pdp-trust__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-bolt" />
+              </svg>
+            </span>
+            <strong>600 W</strong>
+            <small>Alta potência</small>
+          </li>
+          <li>
+            <span className="pdp-trust__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-shield" />
+              </svg>
+            </span>
+            <strong>Inox 304</strong>
+            <small>Fácil de limpar</small>
+          </li>
+          <li>
+            <span className="pdp-trust__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-gauge" />
+              </svg>
+            </span>
+            <strong>2 Veloc.</strong>
+            <small>Controle total</small>
+          </li>
+          <li>
+            <span className="pdp-trust__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-layers" />
+              </svg>
+            </span>
+            <strong>2L ou 3L</strong>
+            <small>Escolha o seu</small>
+          </li>
+        </ul>
+      </header>
 
-      <section className="wrap section questions" aria-labelledby="vivellar-processor-duvidas">
-          <div className="section-head">
-            <h2 id="vivellar-processor-duvidas">Dúvidas frequentes</h2>
+      <section className="pdp-block">
+        <div className="pdp-block__head">
+          <span className="pdp-badge">
+            <svg className="ic">
+              <use href="#processor-v2-i-bolt" />
+            </svg>
+          </span>
+          <span className="pdp-eyebrow">Alta performance</span>
+        </div>
+        <h2>Carne moída fresca em segundos, direto na sua bancada</h2>
+        <p>
+          Escolha o corte de carne que deseja preparar e aproveite o processador na sua bancada. O{" "}
+          <strong>motor potente de 600 W</strong> processa cortes bovinos, suínos e frango sem
+          ossos, cortados em pedaços, conforme as instruções do fabricante — pronto para
+          hambúrgueres suculentos, almôndegas, recheios e molhos.
+        </p>
+        <ul className="pdp-chips">
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-clock" />
+            </svg>
+            Em segundos
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-bolt" />
+            </svg>
+            Motor 600W
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-sparkle" />
+            </svg>
+            Mais frescor
+          </li>
+        </ul>
+        <figure className="pdp-media">
+          <ProcessorArt
+            name="02-carne-moida-segundos"
+            alt="Processador elétrico preparando carne moída fresca em segundos"
+            width={900}
+          />
+        </figure>
+      </section>
+
+      <section className="pdp-block">
+        <div className="pdp-block__head">
+          <span className="pdp-badge">
+            <svg className="ic">
+              <use href="#processor-v2-i-blade" />
+            </svg>
+          </span>
+          <span className="pdp-eyebrow">Corte 360° em camadas</span>
+        </div>
+        <h2>4 lâminas em aço inox para diferentes preparos</h2>
+        <p>
+          O conjunto de <strong>4 lâminas afiadas em alturas diferentes</strong> permite picar ou
+          triturar ingredientes conforme a textura desejada.
+        </p>
+        <ul className="pdp-chips">
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-blade" />
+            </svg>
+            4 Lâminas inox
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-sparkle" />
+            </svg>
+            Corte uniforme
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-drop" />
+            </svg>
+            Fácil de lavar
+          </li>
+        </ul>
+        <figure className="pdp-media">
+          <ProcessorArt
+            name="03-versatilidade-laminas"
+            alt="Versatilidade sem limites com 4 lâminas em aço inox para carnes, alho, legumes e frutas"
+            width={1024}
+          />
+        </figure>
+      </section>
+
+      <section className="pdp-block">
+        <div className="pdp-block__head">
+          <span className="pdp-badge">
+            <svg className="ic">
+              <use href="#processor-v2-i-chef" />
+            </svg>
+          </span>
+          <span className="pdp-eyebrow">Praticidade no dia a dia</span>
+        </div>
+        <h2>Vários preparos em um só aparelho — economize tempo todos os dias</h2>
+        <p>
+          Organize as marmitas da semana em minutos e reduza a louça na pia. A tigela em aço inox
+          permite preparar diferentes porções, respeitando o limite indicado no manual.
+        </p>
+
+        <ul className="pdp-uses">
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-flame" />
+            </svg>
+            <strong>Carnes</strong>
+            <small>Boi e frango</small>
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-leaf" />
+            </svg>
+            <strong>Legumes</strong>
+            <small>Cenoura e cebola</small>
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-sparkle" />
+            </svg>
+            <strong>Frutas</strong>
+            <small>Geleias e doces</small>
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-chef" />
+            </svg>
+            <strong>Temperos</strong>
+            <small>Alho e ervas</small>
+          </li>
+        </ul>
+
+        <figure className="pdp-media">
+          <ProcessorArt
+            name="04-varios-preparos"
+            alt="Vários preparos em um só processador: carnes, legumes, frutas e temperos"
+            width={1000}
+          />
+        </figure>
+      </section>
+
+      <section className="pdp-block">
+        <div className="pdp-block__head">
+          <span className="pdp-badge">
+            <svg className="ic">
+              <use href="#processor-v2-i-gauge" />
+            </svg>
+          </span>
+          <span className="pdp-eyebrow">Controle total</span>
+        </div>
+        <h2>2 velocidades no topo para acertar o ponto de cada receita</h2>
+        <p>
+          Com botões práticos de acionamento rápido na parte superior, você pode controlar a textura
+          — de um picado rústico para vinagrete até patês, purês e carnes bem moídas.
+        </p>
+
+        <div className="pdp-speeds">
+          <div className="pdp-speed">
+            <span className="pdp-speed__num">1</span>
+            <strong>Velocidade 1</strong>
+            <small>Alimentos macios: alho, cebola, ervas, frutas e tomate</small>
           </div>
-          <dl>
+          <div className="pdp-speed pdp-speed--strong">
+            <span className="pdp-speed__num">2</span>
+            <strong>Velocidade 2</strong>
+            <small>Alimentos firmes: carnes, cenoura, gengibre e castanhas</small>
+          </div>
+        </div>
+
+        <figure className="pdp-media">
+          <ProcessorArt
+            name="05-inumeras-possibilidades"
+            alt="Um aparelho, inúmeras possibilidades: frango, carne, legumes, ervilhas, tomate, alho e gengibre"
+            width={1024}
+          />
+        </figure>
+      </section>
+
+      <section className="pdp-block">
+        <div className="pdp-block__head">
+          <span className="pdp-badge">
+            <svg className="ic">
+              <use href="#processor-v2-i-shield" />
+            </svg>
+          </span>
+          <span className="pdp-eyebrow">Aço Inox SUS 304</span>
+        </div>
+        <h2>Tigela em Inox SUS 304 + Descascador de Alho — escolha 2L ou 3L</h2>
+        <p>
+          O <strong>aço inoxidável grau alimentício SUS 304</strong> é resistente e prático de
+          limpar. Ainda acompanha o <strong>acessório descascador de alho</strong> para facilitar
+          ainda mais sua rotina!
+        </p>
+
+        <div className="pdp-sizes">
+          <div className="pdp-size">
+            <span className="pdp-size__tag">Compacto</span>
+            <strong>2 Litros</strong>
+            <small>Ideal para o dia a dia, casais e preparos rápidos</small>
+          </div>
+          <div className="pdp-size pdp-size--accent">
+            <span className="pdp-size__tag">Família</span>
+            <strong>3 Litros</strong>
+            <small>Ideal para famílias maiores e marmitas da semana</small>
+          </div>
+        </div>
+
+        <figure className="pdp-media">
+          <ProcessorArt
+            name="06-inox-sus304-2l-3l"
+            alt="Processador em Aço Inox SUS 304 disponível em 2L e 3L com 4 lâminas e descascador de alho"
+            width={1024}
+          />
+        </figure>
+      </section>
+
+      <section className="pdp-section">
+        <h2 className="pdp-section__title">Por que trocar a faca e os potes de plástico?</h2>
+        <div className="pdp-compare">
+          <div className="pdp-compare__col pdp-compare__col--bad">
+            <h3>Jeito tradicional</h3>
+            <ul>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-x" />
+                </svg>
+                Demora picando tudo na faca
+              </li>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-x" />
+                </svg>
+                Cheiro de alho e cebola nas mãos
+              </li>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-x" />
+                </svg>
+                Plástico mancha e vidro quebra
+              </li>
+            </ul>
+          </div>
+          <div className="pdp-compare__col pdp-compare__col--good">
+            <h3>Processador Inox 600W</h3>
+            <ul>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-check" />
+                </svg>
+                Pique ou triture com praticidade
+              </li>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-check" />
+                </svg>
+                Acessório descascador de alho
+              </li>
+              <li>
+                <svg className="ic">
+                  <use href="#processor-v2-i-check" />
+                </svg>
+                Inox SUS 304 higiênico e durável
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="pdp-section">
+        <h2 className="pdp-section__title">Principais benefícios</h2>
+        <div className="pdp-benefits">
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-bolt" />
+              </svg>
+            </span>
             <div>
-              <dt><span>1.</span> O que posso preparar com ele?</dt>
-              <dd>Você pode picar legumes, frutas e temperos para adiantar o preparo de saladas, refogados, molhos e outras receitas.</dd>
+              <strong>600 W</strong>
+              <small>Processa até carnes</small>
             </div>
+          </div>
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-blade" />
+              </svg>
+            </span>
             <div>
-              <dt><span>2.</span> Ele também tritura carne?</dt>
-              <dd>Sim. Utilize carne sem osso, cortada em cubos, para preparar molhos e recheios. Respeite o limite de enchimento indicado no manual.</dd>
+              <strong>4 Lâminas</strong>
+              <small>Corte rápido 360°</small>
             </div>
+          </div>
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-shield" />
+              </svg>
+            </span>
             <div>
-              <dt><span>3.</span> Qual é a diferença entre as versões de 2 e 3 litros?</dt>
-              <dd>A diferença é a capacidade do recipiente. A versão de 3 litros oferece mais espaço; escolha conforme a quantidade que você costuma preparar.</dd>
+              <strong>Inox SUS 304</strong>
+              <small>Fácil de limpar</small>
             </div>
+          </div>
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-gauge" />
+              </svg>
+            </span>
             <div>
-              <dt><span>4.</span> Preciso escolher a voltagem?</dt>
-              <dd>Sim. Selecione a versão de 110V ou 220V compatível com a sua tomada antes de finalizar a compra.</dd>
+              <strong>2 Velocidades</strong>
+              <small>Ajuste de textura</small>
             </div>
+          </div>
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-sparkle" />
+              </svg>
+            </span>
             <div>
-              <dt><span>5.</span> Qual é a potência do processador?</dt>
-              <dd>O modelo anunciado tem motor de 300W.</dd>
+              <strong>Descascador</strong>
+              <small>Praticidade no preparo</small>
             </div>
+          </div>
+          <div className="pdp-benefit">
+            <span className="pdp-benefit__ic">
+              <svg className="ic">
+                <use href="#processor-v2-i-drop" />
+              </svg>
+            </span>
             <div>
-              <dt><span>6.</span> O recipiente é de inox?</dt>
-              <dd>Sim. O recipiente é de aço inox e pode ser lavado separadamente da unidade do motor.</dd>
+              <strong>Fácil lavar</strong>
+              <small>Desmonta rápido</small>
             </div>
-            <div>
-              <dt><span>7.</span> Como faço a limpeza?</dt>
-              <dd>Desligue o aparelho, retire da tomada e espere as lâminas pararem. Lave o recipiente separadamente e limpe as demais peças conforme o manual. Nunca mergulhe a unidade do motor em água.</dd>
-            </div>
-          </dl>
-        </section>
-    </section>
+          </div>
+        </div>
+      </section>
+
+      <section className="pdp-section">
+        <h2 className="pdp-section__title">Especificações técnicas</h2>
+        <dl className="pdp-specs">
+          <div>
+            <dt>
+              <svg className="ic">
+                <use href="#processor-v2-i-bolt" />
+              </svg>
+              Potência
+            </dt>
+            <dd>600 W</dd>
+          </div>
+          <div>
+            <dt>
+              <svg className="ic">
+                <use href="#processor-v2-i-layers" />
+              </svg>
+              Capacidade
+            </dt>
+            <dd>2L ou 3L (selecione acima)</dd>
+          </div>
+          <div>
+            <dt>
+              <svg className="ic">
+                <use href="#processor-v2-i-gauge" />
+              </svg>
+              Velocidades
+            </dt>
+            <dd>2 níveis de controle</dd>
+          </div>
+          <div>
+            <dt>
+              <svg className="ic">
+                <use href="#processor-v2-i-blade" />
+              </svg>
+              Lâminas
+            </dt>
+            <dd>4 lâminas em aço inox</dd>
+          </div>
+          <div>
+            <dt>
+              <svg className="ic">
+                <use href="#processor-v2-i-steel" />
+              </svg>
+              Tigela
+            </dt>
+            <dd>Aço inoxidável SUS 304</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="pdp-section pdp-section--soft">
+        <h2 className="pdp-section__title">
+          <svg className="ic ic--title">
+            <use href="#processor-v2-i-box" />
+          </svg>
+          Itens apresentados com o produto
+        </h2>
+        <ul className="pdp-box-list">
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-check" />
+            </svg>
+            1x Motor 600W em aço inox com alça ergonômica e 2 velocidades
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-check" />
+            </svg>
+            1x Tigela em aço inoxidável SUS 304 (2L ou 3L conforme escolha)
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-check" />
+            </svg>
+            1x Tampa transparente com travas laterais
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-check" />
+            </svg>
+            1x Conjunto de 4 lâminas afiadas em aço inox
+          </li>
+          <li>
+            <svg className="ic">
+              <use href="#processor-v2-i-check" />
+            </svg>
+            1x Acessório descascador de alho
+          </li>
+        </ul>
+      </section>
+
+      <section className="pdp-section">
+        <h2 className="pdp-section__title">Dúvidas frequentes</h2>
+
+        <div className="pdp-faq">
+          <span className="pdp-faq__ic">
+            <svg className="ic">
+              <use href="#processor-v2-i-help" />
+            </svg>
+          </span>
+          <div>
+            <h3>Ele tritura carne crua de verdade?</h3>
+            <p>
+              O processador permite triturar carnes bovinas, suínas e frango sem ossos, além de
+              legumes, frutas e temperos. Corte os ingredientes em pedaços e siga o manual.
+            </p>
+          </div>
+        </div>
+
+        <div className="pdp-faq">
+          <span className="pdp-faq__ic">
+            <svg className="ic">
+              <use href="#processor-v2-i-help" />
+            </svg>
+          </span>
+          <div>
+            <h3>Qual tamanho devo escolher: 2L ou 3L?</h3>
+            <p>
+              O de <strong>2 litros</strong> é ótimo para o dia a dia, casais e temperos. Já o de{" "}
+              <strong>3 litros</strong> é ideal para famílias maiores ou para quem gosta de adiantar
+              marmitas e carnes da semana inteira de uma vez.
+            </p>
+          </div>
+        </div>
+
+        <div className="pdp-faq">
+          <span className="pdp-faq__ic">
+            <svg className="ic">
+              <use href="#processor-v2-i-help" />
+            </svg>
+          </span>
+          <div>
+            <h3>É fácil de limpar? Fica com cheiro de alho?</h3>
+            <p>
+              Desligue o aparelho da tomada antes de desmontar. Limpe a tigela, a tampa e as lâminas
+              de acordo com o manual, tomando cuidado ao manusear as lâminas. Não mergulhe o motor
+              em água.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="pdp-closing">
+        <span className="pdp-closing__ic">
+          <svg className="ic">
+            <use href="#processor-v2-i-chef" />
+          </svg>
+        </span>
+        <p className="pdp-closing__title">Ganhe tempo todos os dias na sua cozinha.</p>
+        <p>
+          Escolha a capacidade ideal (<strong>2L ou 3L</strong>) nas opções acima e garanta agora o
+          seu <strong>Processador Elétrico 600W em Aço Inox SUS 304</strong>!
+        </p>
+      </footer>
+    </article>
   );
 }

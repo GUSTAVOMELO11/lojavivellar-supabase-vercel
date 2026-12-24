@@ -78,7 +78,7 @@
 /* Match the selected storefront roles on components with their own fonts. */
 [data-store-palette="florita-wine-cream-v1"][data-store-typography] :is(
   .order-tracking-page, .product-info-compact-card[data-checked-benefit],
-  .store-page-content, .store-page-block, .vivellar-processor-landing,
+  .store-page-content, .store-page-block,
   .vivellar-sewing-landing, .vivellar-grinder-landing
 ) { font-family: var(--store-font-body); }
 [data-store-palette="florita-wine-cream-v1"][data-store-typography] :is(

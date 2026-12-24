@@ -35,15 +35,3 @@ const gallery = new Map<string, ReturnType<typeof variants>>(entries.map(([id, i
 export function vivellarProcessorGalleryImage(url: string) {
   return gallery.get(stableMediaUrl(url));
 }
-
-const sectionSizes = "auto, (min-width: 1024px) 530px, calc(100vw - 64px)";
-function art(name: string, original: string, width: number) {
-  const src = `${DIRECTORY}/${name}-480.webp`;
-  return { src, srcSet: `${src} 480w, /assets/product-pages/processador/${original}.webp ${width}w`, sizes: sectionSizes };
-}
-export const PROCESSOR_ART = {
-  prep: { ...prep.image, sizes: sectionSizes },
-  assembly: art("uso", "b7ebc7281dd7a7a22f79", 1000),
-  fit: art("encaixe", "8795fa1cfd91b70cff3e", 1000),
-  cleaning: art("limpeza", "e148452bc23bdc170428", 820),
-};
