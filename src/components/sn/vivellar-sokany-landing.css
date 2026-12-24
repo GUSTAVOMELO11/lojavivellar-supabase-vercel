@@ -1,0 +1,618 @@
+@font-face {
+  font-family: "Sokany Jakarta";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/product-landings/moedor-sokany-1500w/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+
+/* =========================================================
+   Moedor Elétrico SOKANY 1500W — Descrição Mobile-First
+   Paleta das imagens: branco/creme de cozinha, grafite #252B36,
+   inox frio e um toque quente de madeira/cobre.
+   Sem botões e sem preços.
+   ========================================================= */
+
+.sokany-desc {
+  --bg: #ffffff;
+  --page: #f3f1ec;
+  --cream: #faf7f2;
+  --cream-2: #f3eee6;
+  --steel: #eef0f3;
+  --border: #e7e2d9;
+  --border-cool: #e4e7ec;
+  --ink: #252b36;
+  --ink-soft: #4b5463;
+  --ink-mute: #7a8291;
+  --copper: #b4703f;
+  --copper-soft: #f6eadf;
+  --good: #1f7a4d;
+  --good-soft: #eaf5ee;
+  --bad: #b23a2b;
+  --bad-soft: #fbedea;
+  --r-lg: 18px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --shadow: 0 10px 28px rgba(37, 43, 54, 0.08);
+  --shadow-lg: 0 16px 40px rgba(37, 43, 54, 0.12);
+}
+
+.sokany-desc,
+.sokany-desc *,
+.sokany-desc *::before,
+.sokany-desc *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.sokany-desc img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ícones SVG */
+.sokany-ic {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ── Container ── */
+.sokany-desc {
+  font-family:
+    "Sokany Jakarta",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg);
+  padding: 1.75rem 1.1rem 2.25rem;
+}
+
+/* ── Abertura ── */
+.sokany-hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.sokany-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+  background: var(--copper-soft);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+.sokany-kicker .sokany-ic {
+  width: 14px;
+  height: 14px;
+}
+
+.sokany-title {
+  font-size: clamp(1.4rem, 5.6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.sokany-hl {
+  background: linear-gradient(transparent 62%, var(--copper-soft) 62%);
+  padding: 0 0.15em;
+}
+
+.sokany-lead {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+.sokany-lead strong {
+  color: var(--ink);
+}
+
+/* ── Imagens ── */
+.sokany-media {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.sokany-media img {
+  width: 100%;
+}
+.sokany-media--hero {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Faixa de destaques ── */
+.sokany-trust {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.sokany-trust li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.1rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.2rem;
+  min-width: 0;
+}
+
+.sokany-trust__ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.sokany-trust__ic .sokany-ic {
+  width: 16px;
+  height: 16px;
+}
+.sokany-trust strong {
+  font-size: clamp(0.68rem, 2.9vw, 0.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sokany-trust small {
+  font-size: clamp(0.6rem, 2.5vw, 0.74rem);
+  color: var(--ink-mute);
+  line-height: 1.2;
+}
+
+/* ── Blocos Texto → Imagem ── */
+.sokany-block {
+  margin-bottom: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.sokany-block__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.sokany-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--copper-soft);
+  color: var(--copper);
+  display: grid;
+  place-items: center;
+}
+
+.sokany-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.sokany-block h2,
+.sokany-section__title {
+  font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.sokany-block p {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+.sokany-block p strong {
+  color: var(--ink);
+}
+
+/* Chips de recursos */
+.sokany-chips {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.sokany-chips li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.3rem;
+  font-size: clamp(0.68rem, 2.9vw, 0.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--steel);
+  border: 1px solid var(--border-cool);
+  padding: 0.6rem 0.25rem;
+  border-radius: 12px;
+  min-width: 0;
+}
+.sokany-chips .sokany-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--copper);
+}
+
+/* Passos */
+.sokany-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.sokany-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.75rem 0.3rem;
+  min-width: 0;
+}
+
+.sokany-steps__num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sokany-steps strong {
+  display: block;
+  font-size: clamp(0.78rem, 3.2vw, 0.95rem);
+}
+.sokany-steps small {
+  display: block;
+  font-size: clamp(0.64rem, 2.6vw, 0.8rem);
+  color: var(--ink-mute);
+  line-height: 1.3;
+}
+
+/* ── Seções finais ── */
+.sokany-section {
+  margin-bottom: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.sokany-section--soft {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.4rem 1.15rem;
+}
+
+.sokany-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.sokany-ic--title {
+  width: 22px;
+  height: 22px;
+  color: var(--copper);
+}
+
+/* Comparativo */
+.sokany-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.sokany-compare__col {
+  border-radius: var(--r-md);
+  padding: 0.85rem 0.65rem;
+  border: 1px solid;
+  min-width: 0;
+}
+
+.sokany-compare__col h3 {
+  font-size: clamp(0.8rem, 3.3vw, 0.95rem);
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+  line-height: 1.25;
+}
+
+.sokany-compare__col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sokany-compare__col li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: clamp(0.72rem, 3vw, 0.88rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.sokany-compare__col li .sokany-ic {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  stroke-width: 2.6;
+}
+
+.sokany-compare__col--bad {
+  background: var(--bad-soft);
+  border-color: #f1d3cd;
+}
+.sokany-compare__col--bad h3,
+.sokany-compare__col--bad .sokany-ic {
+  color: var(--bad);
+}
+
+.sokany-compare__col--good {
+  background: var(--good-soft);
+  border-color: #cde6d7;
+}
+.sokany-compare__col--good h3,
+.sokany-compare__col--good .sokany-ic {
+  color: var(--good);
+}
+
+/* Benefícios */
+.sokany-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.sokany-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.8rem 0.3rem;
+  box-shadow: 0 3px 10px rgba(37, 43, 54, 0.04);
+  min-width: 0;
+}
+
+.sokany-benefit__ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.sokany-benefit strong {
+  display: block;
+  font-size: clamp(0.72rem, 3vw, 0.88rem);
+  line-height: 1.25;
+}
+.sokany-benefit small {
+  font-size: clamp(0.62rem, 2.6vw, 0.76rem);
+  color: var(--ink-mute);
+  line-height: 1.3;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* Especificações */
+.sokany-specs {
+  border: 1px solid var(--border-cool);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.sokany-specs > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+}
+.sokany-specs > div:nth-child(odd) {
+  background: var(--steel);
+}
+
+.sokany-specs dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+.sokany-specs dt .sokany-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--copper);
+}
+.sokany-specs dd {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* Embalagem */
+.sokany-box-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sokany-box-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.sokany-box-list .sokany-ic {
+  width: 17px;
+  height: 17px;
+  color: var(--good);
+  stroke-width: 2.6;
+  margin-top: 3px;
+}
+
+/* FAQ */
+.sokany-faq {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.sokany-faq__ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--copper-soft);
+  color: var(--copper);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sokany-faq h3 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  line-height: 1.35;
+}
+.sokany-faq p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* Fechamento */
+.sokany-closing {
+  text-align: center;
+  background: var(--ink);
+  color: #e9ecf1;
+  border-radius: var(--r-lg);
+  padding: 1.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.sokany-closing__ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f2c9a6;
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 0.75rem;
+}
+.sokany-closing__ic .sokany-ic {
+  width: 24px;
+  height: 24px;
+}
+
+.sokany-closing__title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.sokany-closing p {
+  font-size: 0.93rem;
+}
+.sokany-closing strong {
+  color: #fff;
+}
+
+/* ── Telas maiores ── */
+@media (min-width: 540px) {
+  .sokany-trust,
+  .sokany-chips,
+  .sokany-steps,
+  .sokany-benefits,
+  .sokany-compare {
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 680px) {
+  .sokany-desc {
+    padding: 2.5rem 2.25rem 2.75rem;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(37, 43, 54, 0.07);
+  }
+}
+
+/* The existing store's purchase controls stay outside this section. */
+.sokany-desc {
+  min-width: 0;
+  width: 100%;
+}
+.sokany-desc .sokany-media {
+  margin-left: 0;
+  margin-right: 0;
+}
+.sokany-desc .sokany-lead,
+.sokany-desc .sokany-block p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .sokany-desc .sokany-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -23,3 +23,10 @@ export function isVivellarJutaLanding(
     slug === JUTA_SLUG
   );
 }
+
+const SOKANY_PRODUCT_ID = "a1400423-2d3f-42db-9f15-8f51a2045d85";
+const SOKANY_SLUG = "moedor-de-carne-eletrico-em-aco-inox-1500w-multifuncional";
+
+export function isVivellarSokanyLanding(storeId: string, productId: string, slug: string, editorPreview: boolean) {
+  return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === SOKANY_PRODUCT_ID && slug === SOKANY_SLUG;
+}
