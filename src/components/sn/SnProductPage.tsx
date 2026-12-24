@@ -27,6 +27,7 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
+import { isVivellarSokanyLanding } from "@/lib/vivellar-editorial-matches";
 import { galleryForProduct } from "@/lib/storefront-gallery";
 import { optimizeVivellarPetitDescriptionImages } from "@/lib/vivellar-petit-images";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
@@ -51,7 +52,7 @@ import { initiateProductCheckout } from '@/lib/product-checkout';
 
 import {
   ProductDetails, ProductCustomSections, VivellarGrinderLanding, VivellarJutaLanding,
-  VivellarProcessorLanding, VivellarSewingLanding,
+  VivellarProcessorLanding, VivellarSewingLanding, VivellarSokanyLanding,
 } from "./VivellarProductDescription";
 
 const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
@@ -99,6 +100,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   const galleryMedia = useMemo(() => isProcessor ? product.media.map(item =>
     item.alt === "Processador Elétrico Multifuncional 600W Inox" ? { ...item, alt: product.title } : item
   ) : product.media, [isProcessor, product.media, product.title]);
+  const isSokany = isVivellarSokanyLanding(store.id, product.id, product.slug, editorPreview);
   const galleryCfg = store.home?.product_gallery;
   const galleryLook = resolveGalleryCard(galleryCfg);
   const galleryCard = galleryCardStyle(galleryLook);
@@ -128,12 +130,13 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         : isProcessor ? <VivellarProcessorLanding />
         : isSewing ? <VivellarSewingLanding />
         : isJuta ? <VivellarJutaLanding />
+        : isSokany ? <VivellarSokanyLanding />
         : <ProductDetails renderPrepared={!editorPreview && store.id === ROOT_STOREFRONT_ID} product={product}
             sections={petitImages ? optimizeVivellarPetitDescriptionImages(sections) : sections}
             area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
     );
     return { customPage, customAt: (anchor: CustomAnchor) => blocks.get(anchor) ?? null, description };
-  }, [store, product, editorPreview, isGrinder, isProcessor, isSewing, isJuta, petitImages]);
+  }, [store, product, editorPreview, isGrinder, isProcessor, isSewing, isJuta, isSokany, petitImages]);
   const infoAt = (anchor: InfoAnchor) => (
     infoOn && infoCfg && infoPosition(infoCfg) === anchor ? (
       <>
