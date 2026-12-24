@@ -42,10 +42,20 @@ describe("second Juta product artwork", () => {
     }
     expect(vivellarJuta2GalleryImage("/api/public/media/new.png")).toBeUndefined();
   });
-  it("renders six deferred images and no independent purchase action", () => {
+  it("renders five deferred images and a silent demonstration without eager video transfer", () => {
     const html = renderToStaticMarkup(<VivellarJuta2Landing />);
-    expect(html.match(/loading="lazy"/g)).toHaveLength(6);
+    expect(html.match(/loading="lazy"/g)).toHaveLength(5);
     expect(html).toContain("data-editorial-section");
+    expect(html.match(/<video\b/g)).toHaveLength(1);
+    expect(html).toContain('preload="none"');
+    expect(html).toContain('muted=""');
+    expect(html).toContain('loop=""');
+    expect(html).toContain('playsInline=""');
+    expect(html).not.toContain("autoplay");
+    expect(html).toContain("01-gaveteiro-juta-480.webp");
+    expect(
+      statSync("public/product-landings/gaveteiro-juta-2/video-demonstracao.mp4").size,
+    ).toBeLessThan(1500000);
     expect(html).not.toMatch(/<button|<form|<script|fonts.googleapis/);
     expect(html).toContain("Quantidade de gaveteiros conforme o kit escolhido acima");
   });

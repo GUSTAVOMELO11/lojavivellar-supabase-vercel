@@ -124,8 +124,19 @@
 .vivellar-juta2-desc .pdp-media img {
   width: 100%;
 }
-.vivellar-juta2-desc .pdp-media--hero {
+.vivellar-juta2-desc .pdp-media--video {
+  width: min(100%, 360px, 42.75vh);
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  background: var(--ink);
   box-shadow: var(--shadow-lg);
+}
+.vivellar-juta2-desc .pdp-media--video video {
+  display: block;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
 }
 
 .vivellar-juta2-desc .pdp-trust {

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { preinit } from "react-dom";
 import sectionStyles from "./vivellar-juta2-landing.css?url&no-inline";
 const ASSETS = "/product-landings/gaveteiro-juta-2";
@@ -13,6 +14,83 @@ function JutaArt({ name, alt, width }: { name: string; alt: string; width: numbe
       loading="lazy"
       decoding="async"
       alt={alt}
+    />
+  );
+}
+/** The supplied silent demonstration starts only in view, never on page entry.
+ * Native controls remain available for slow connections and reduced motion. */
+function JutaDemo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || typeof IntersectionObserver !== "function") return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const network = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    if (motion.matches || network?.saveData || /^(slow-)?2g$/.test(network?.effectiveType ?? ""))
+      return;
+    let visible = false;
+    let manuallyPaused = false;
+    let autoPausing = false;
+    let disposed = false;
+    const sync = () => {
+      if (disposed) return;
+      if (!visible || document.hidden || motion.matches) {
+        if (!video.paused) {
+          autoPausing = true;
+          video.pause();
+        }
+      } else if (!manuallyPaused && video.paused) {
+        video.muted = true;
+        void video.play().catch(() => {
+          /* native controls remain available */
+        });
+      }
+    };
+    const pause = () => {
+      if (!autoPausing && visible && !document.hidden && !motion.matches) manuallyPaused = true;
+      autoPausing = false;
+    };
+    const play = () => {
+      manuallyPaused = false;
+      autoPausing = false;
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.25;
+        sync();
+      },
+      { threshold: 0.25 },
+    );
+    video.addEventListener("pause", pause);
+    video.addEventListener("play", play);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    observer.observe(video);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      video.removeEventListener("pause", pause);
+      video.removeEventListener("play", play);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+      video.pause();
+    };
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={`${ASSETS}/video-demonstracao.mp4`}
+      poster={`${ASSETS}/01-gaveteiro-juta-480.webp`}
+      width={480}
+      height={854}
+      preload="none"
+      muted
+      loop
+      playsInline
+      controls
+      aria-label="Demonstração do gaveteiro organizador sendo preenchido com produtos de higiene e cosméticos"
     />
   );
 }
@@ -102,12 +180,8 @@ export function VivellarJuta2Landing() {
           valoriza a decoração do ambiente.
         </p>
 
-        <figure className="pdp-media pdp-media--hero">
-          <JutaArt
-            name="01-gaveteiro-juta"
-            alt="Gaveteiro de chão 3 gavetas Linha Juta nas cores Cinza e Preto"
-            width={1024}
-          />
+        <figure className="pdp-media pdp-media--video">
+          <JutaDemo />
         </figure>
 
         <ul className="pdp-trust">
