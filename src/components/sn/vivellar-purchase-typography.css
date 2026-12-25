@@ -1,0 +1,90 @@
+/* A native system typeface for the upper product purchase area only.
+   Descriptions, editorial landings, home/catalog cards, header, drawer,
+   sticky bar, payment modal and checkout keep their published styles. */
+[data-vivellar-purchase-typography="system-ui"] {
+  --purchase-type-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+}
+
+/* Win over the storefront's title role and palette rule only here. */
+[data-store-typography] main [data-vivellar-purchase-typography="system-ui"] h1[data-product-title][data-vivellar-title] {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 29px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+  letter-spacing: .1px !important;
+  text-wrap: pretty;
+}
+
+/* Main and crossed-out prices, never the separately priced kit/variant cards. */
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] [data-purchase-amounts] > :is([data-price], [data-font-role="price"]) {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  line-height: 1.1 !important;
+  font-variant-numeric: proportional-nums;
+  letter-spacing: normal;
+}
+[data-vivellar-purchase-typography="system-ui"] [data-purchase-amounts] > .line-through {
+  transform: none;
+}
+
+/* Only the visible installment/Pix text, not their prices or calculations. */
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] :is([data-vision-installments], [data-purchase-installments], [data-vision-pix]) {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  letter-spacing: .5px;
+}
+[data-vivellar-purchase-typography="system-ui"] :is([data-vision-installments], [data-purchase-installments]),
+[data-vivellar-purchase-typography="system-ui"] :is([data-vision-installments], [data-purchase-installments]) strong {
+  font-weight: 700 !important;
+}
+[data-vivellar-purchase-typography="system-ui"] [data-vision-pix] {
+  font-weight: 400 !important;
+}
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] [data-vision-pix] strong[data-price] {
+  font-family: var(--purchase-type-stack) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0;
+}
+
+/* The trigger is in the purchase card; the portal containing the dialog
+   is outside this scope and is not styled by any of these rules. */
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] .payment-options > button.po-trigger {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: .5px;
+}
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] :is([data-variant-group]:not(.sewing-kits) > p, [data-vision-variants] > p) {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.55;
+  letter-spacing: .5px;
+}
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] :is([data-variant-group]:not(.sewing-kits), [data-vision-variants]) button[aria-pressed] {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+}
+
+/* Preserve the existing touch target, spacing, colors and button content. */
+[data-store-typography] [data-vivellar-purchase-typography="system-ui"] :is(button[data-product-cart-action="main"], button[data-product-buy-action]) {
+  font-family: var(--purchase-type-stack) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+@media (min-width: 1024px) {
+  [data-store-typography] [data-vivellar-purchase-typography="system-ui"] :is(button[data-product-cart-action="main"], button[data-product-buy-action]) {
+    font-size: 16px !important;
+  }
+}
+@media (max-width: 360px) {
+  [data-store-typography] main [data-vivellar-purchase-typography="system-ui"] h1[data-product-title][data-vivellar-title] {
+    font-size: 25px !important;
+  }
+}
