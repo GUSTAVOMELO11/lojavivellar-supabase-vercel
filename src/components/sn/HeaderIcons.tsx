@@ -82,8 +82,9 @@ export function HeaderShoppingIcon({ storeId, size = 21, strokeWidth = 1.9, ...p
   if (storeId !== ROOT_STOREFRONT_ID) return <HeaderBagIcon size={size} strokeWidth={strokeWidth} {...props} />;
   return (
     <svg
-      width={size}
-      height={size}
+      width={size + 3}
+      height={size + 3}
+      data-vivellar-cart="true"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
