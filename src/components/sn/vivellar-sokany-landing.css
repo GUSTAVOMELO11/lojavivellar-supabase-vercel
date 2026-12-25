@@ -73,16 +73,6 @@
   background: var(--cream);
   padding: 1.3rem .7rem 1rem;
 }
-.sokany-desc .sokany-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  font-size: .75rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: .8rem;
-}
-.sokany-desc .sokany-kicker .sokany-ic { width: 20px; height: 20px; color: var(--accent); }
 .sokany-desc .sokany-title {
   width: 100%;
   max-width: none;

@@ -104,11 +104,6 @@ export function VivellarSokanyLanding() {
             <rect x="4" y="4" width="16" height="16" rx="2" />
             <path d="m6 15 9-9M6 19 19 6m-4 13 4-4M6 10l4-4" />
           </symbol>
-          <symbol id="sokany-i-grinder" viewBox="0 0 24 24">
-            <path d="M13 9h4a4 4 0 0 1 4 4v7H9v-4M10 4h7l-1.5 3h-4L10 4ZM12 7v5M5 11h7v5H5M9 20v2M20 20v2" />
-            <ellipse cx="5" cy="13.5" rx="2.5" ry="3.8" />
-            <path d="M4.5 12h.1M5 14h.1M5.8 13h.1M16 13h2" />
-          </symbol>
           <symbol id="sokany-i-steady" viewBox="0 0 24 24">
             <path d="M4 20h16M6 17l1-9h10l1 9H6ZM8 17v2M16 17v2M10 8V5h4v3" />
           </symbol>
@@ -124,13 +119,6 @@ export function VivellarSokanyLanding() {
       </svg>
 
       <header className="sokany-hero">
-        <span className="sokany-kicker">
-          <svg aria-hidden="true" focusable="false" className="sokany-ic">
-            <use href="#sokany-i-grinder" />
-          </svg>
-          Moedor elétrico SOKANY · Aço inox
-        </span>
-
         <h2 id="sokany-headline" className="sokany-title">
           Prepare carnes frescas, peixes e receitas caseiras com mais praticidade e controle dos ingredientes na sua cozinha.
         </h2>

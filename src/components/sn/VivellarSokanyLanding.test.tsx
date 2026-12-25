@@ -7,6 +7,7 @@ it('renders the descriptive headline, existing optimized media, and accessible s
   const headline = getByRole('heading', { name: 'Prepare carnes frescas, peixes e receitas caseiras com mais praticidade e controle dos ingredientes na sua cozinha.', level: 2 });
   expect(headline.id).toBe('sokany-headline');
   expect(headline.querySelector('span')).toBeNull();
+  expect(container.querySelector('.sokany-kicker')).toBeNull();
   expect(container.querySelector('article')).toHaveAttribute('aria-labelledby', headline.id);
   expect(container.querySelectorAll('article img')).toHaveLength(7);
   for (const image of container.querySelectorAll('article img')) {
