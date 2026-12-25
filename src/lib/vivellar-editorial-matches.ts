@@ -36,3 +36,9 @@ const JUTA2_SLUG = "gaveteiro-organizador-multiuso-3-gavetas-2";
 export function isVivellarJuta2Landing(storeId: string, productId: string, slug: string, editorPreview: boolean) {
   return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === JUTA2_PRODUCT_ID && slug === JUTA2_SLUG;
 }
+
+const MANTA_PRODUCT_ID = "1c0c7a9b-a5d6-4fa7-8063-a0295c9d4670";
+const MANTA_SLUG = "manta-para-sofa-king-comfort";
+export function isVivellarMantaLanding(storeId: string, productId: string, slug: string, editorPreview: boolean) {
+  return !editorPreview && storeId === ROOT_STOREFRONT_ID && productId === MANTA_PRODUCT_ID && slug === MANTA_SLUG;
+}

@@ -1,4 +1,5 @@
-import { isVivellarJuta2Landing, isVivellarJutaLanding, isVivellarSewingLanding, isVivellarSokanyLanding } from '@/lib/vivellar-editorial-matches';
+import { vivellarMantaGalleryImage } from "./vivellar-manta-gallery";
+import { isVivellarMantaLanding, isVivellarJuta2Landing, isVivellarJutaLanding, isVivellarSewingLanding, isVivellarSokanyLanding } from '@/lib/vivellar-editorial-matches';
 import { isVivellarProcessor, vivellarProcessorGalleryImage } from '@/lib/vivellar-processor';
 import { vivellarGrinderGalleryImage } from '@/lib/vivellar-grinder-gallery';
 import { hasVivellarPetitImageAssets, vivellarPetitGalleryImage } from '@/lib/vivellar-petit-images';
@@ -16,6 +17,7 @@ export function galleryForProduct(storeId: string, product: { id: string; slug: 
   const isJuta = isVivellarJutaLanding(storeId, product.id, product.slug, editorPreview);
   const isSewing = isVivellarSewingLanding(storeId, product.id, product.slug, editorPreview);
   const isSokany = isVivellarSokanyLanding(storeId, product.id, product.slug, editorPreview);
+  const isManta = isVivellarMantaLanding(storeId, product.id, product.slug, editorPreview);
   const petitImages = hasVivellarPetitImageAssets(storeId, product, editorPreview);
   const resolveImage = isProcessor
     ? vivellarProcessorGalleryImage
@@ -29,8 +31,10 @@ export function galleryForProduct(storeId: string, product: { id: string; slug: 
             ? vivellarJuta2GalleryImage
             : isSokany
               ? vivellarSokanyGalleryImage
-              : petitImages
-                ? vivellarPetitGalleryImage
-                : undefined;
+              : isManta
+                ? vivellarMantaGalleryImage
+                : petitImages
+                  ? vivellarPetitGalleryImage
+                  : undefined;
   return { isProcessor, isGrinder, isJuta, isSewing, petitImages, resolveImage };
 }
