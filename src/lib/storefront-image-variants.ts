@@ -50,6 +50,7 @@ import main720 from "@/assets/storefront-images/moedor-principal-720.webp?url&no
 type ImageVariants = { width: number; variants: ReadonlyArray<{ width: number; url: string }> };
 export const STOREFRONT_IMAGE_VARIANTS: Readonly<Record<string, ImageVariants>> = {
   ...catalogPhotos,
+  "/api/public/media/ec660501-dd37-4474-8492-0f7ea9979b47.jpeg": { width: 2048, variants: [160, 480, 720, 1080, 1440].map(width => ({ width, url: `/product-landings/manta-sofa/galeria-capa-${width}.webp` })) },
   '/api/public/media/c3568571-6996-4127-804d-e75954b850d9.jpeg': { width: 1024, variants: [160, 480, 720, 1024].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-5-${width}.webp` })) },
   '/api/public/media/cc6b044d-9b48-4661-97e7-7cd7c899694c.jpeg': { width: 1024, variants: [160, 480, 720, 1024].map(width => ({ width, url: `/product-landings/gaveteiro-juta-2/galeria-6-${width}.webp` })) },
 

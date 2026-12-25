@@ -27,7 +27,7 @@ import { SnHeader } from "./SnHeader";
 import { ProductPurchaseBlock } from "./ProductPurchaseBlock";
 import { ProductPaymentOptions } from './ProductPaymentOptions';
 import { ProductPaymentBrands } from './ProductPaymentBrands';
-import { isVivellarJuta2Landing, isVivellarSokanyLanding } from "@/lib/vivellar-editorial-matches";
+import { isVivellarMantaLanding, isVivellarJuta2Landing, isVivellarSokanyLanding } from "@/lib/vivellar-editorial-matches";
 import { galleryForProduct } from "@/lib/storefront-gallery";
 import { optimizeVivellarPetitDescriptionImages } from "@/lib/vivellar-petit-images";
 import { ProductPurchaseInformationSection } from './ProductPurchaseInformationSection';
@@ -52,7 +52,7 @@ import { initiateProductCheckout } from '@/lib/product-checkout';
 
 import {
   ProductDetails, ProductCustomSections, VivellarGrinderLanding, VivellarJutaLanding,
-  VivellarProcessorLanding, VivellarSewingLanding, VivellarSokanyLanding, VivellarJuta2Landing,
+  VivellarProcessorLanding, VivellarSewingLanding, VivellarSokanyLanding, VivellarJuta2Landing, VivellarMantaLanding,
 } from "./VivellarProductDescription";
 
 const ServiceLocatorSection = lazy(() => import("./ServiceLocatorSection").then((module) => ({ default: module.ServiceLocatorSection })));
@@ -102,6 +102,8 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
   ) : product.media, [isProcessor, product.media, product.title]);
   const isJuta2 = isVivellarJuta2Landing(store.id, product.id, product.slug, editorPreview);
   const isSokany = isVivellarSokanyLanding(store.id, product.id, product.slug, editorPreview);
+  const isManta = isVivellarMantaLanding(store.id, product.id, product.slug, editorPreview);
+  const mantaSmallSize = isManta && product.variants.some(group => group.options.some(option => !option.sold_out && /(?:230\s*cm|2[.,]30\s*m|180\s*[x×]\s*230|230\s*[x×]\s*180)/i.test(option.label)));
   const galleryCfg = store.home?.product_gallery;
   const galleryLook = resolveGalleryCard(galleryCfg);
   const galleryCard = galleryCardStyle(galleryLook);
@@ -133,12 +135,13 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
         : isJuta ? <VivellarJutaLanding />
         : isJuta2 ? <VivellarJuta2Landing />
         : isSokany ? <VivellarSokanyLanding />
+        : isManta ? <VivellarMantaLanding showSmallSize={mantaSmallSize} />
         : <ProductDetails renderPrepared={!editorPreview && store.id === ROOT_STOREFRONT_ID} product={product}
             sections={petitImages ? optimizeVivellarPetitDescriptionImages(sections) : sections}
             area={customPage} preview={editorPreview} assistance={assistance} />}</Suspense>
     );
     return { customPage, customAt: (anchor: CustomAnchor) => blocks.get(anchor) ?? null, description };
-  }, [store, product, editorPreview, isGrinder, isProcessor, isSewing, isJuta, isJuta2, isSokany, petitImages]);
+  }, [store, product, editorPreview, isGrinder, isProcessor, isSewing, isJuta, isJuta2, isSokany, isManta, mantaSmallSize, petitImages]);
   const infoAt = (anchor: InfoAnchor) => (
     infoOn && infoCfg && infoPosition(infoCfg) === anchor ? (
       <>
