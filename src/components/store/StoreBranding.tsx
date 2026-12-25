@@ -12,14 +12,16 @@ export function StoreHomeLink({ store, className, children, 'aria-label': label 
   return <Link to="/loja/$slug" params={{ slug: store.slug }} className={className} aria-label={label}>{children}</Link>;
 }
 
-export function StoreLogo({ store, className = "" }: { store: StoreSettings; className?: string }) {
+export function StoreLogo({ store, className = "", priorityImage }: { store: StoreSettings; className?: string; priorityImage?: string | undefined }) {
   useStoreFavicon(store.favicon_url);
   useUtmifyScripts(store.id || null);
   if (!store.logo_url) return <span className={`block truncate text-[18px] font-semibold leading-8 ${className}`}>{store.name}</span>;
   const widths = headerLogoWidths(store.header);
   return (
     <img
-      {...responsiveImage(store.logo_url, `(min-width: 1024px) ${widths.desktop ?? 170}px, ${widths.mobile ?? 170}px`)}
+      {...responsiveImage(priorityImage ?? store.logo_url, `(min-width: 1024px) ${widths.desktop ?? 170}px, ${widths.mobile ?? 170}px`)}
+      fetchPriority={priorityImage ? "high" : undefined}
+      loading={priorityImage ? "eager" : undefined}
       alt={store.name}
       draggable={false}
       className={`block h-8 w-auto max-w-[170px] object-contain object-left ${className}`}
