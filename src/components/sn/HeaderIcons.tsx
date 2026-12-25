@@ -1,12 +1,13 @@
 import type { SVGProps } from "react";
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
 
 type HeaderIconProps = SVGProps<SVGSVGElement> & {
   size?: number;
   strokeWidth?: number;
 };
 
-/** Menu minimalista com 2 traços horizontais. */
-export function HeaderMenuIcon({ size = 22, strokeWidth = 1.9, ...props }: HeaderIconProps) {
+/** Menu da Vivellar com três traços; outras lojas mantêm o desenho anterior. */
+export function HeaderMenuIcon({ storeId, size = 22, strokeWidth = 1.9, ...props }: HeaderIconProps & { storeId?: string | undefined }) {
   return (
     <svg
       width={size}
@@ -19,8 +20,14 @@ export function HeaderMenuIcon({ size = 22, strokeWidth = 1.9, ...props }: Heade
       aria-hidden="true"
       {...props}
     >
-      <line x1="4" y1="9" x2="20" y2="9" />
-      <line x1="4" y1="15" x2="20" y2="15" />
+      {storeId === ROOT_STOREFRONT_ID ? <>
+        <line x1="4" y1="6.5" x2="20" y2="6.5" />
+        <line x1="4" y1="12" x2="16" y2="12" />
+        <line x1="4" y1="17.5" x2="20" y2="17.5" />
+      </> : <>
+        <line x1="4" y1="9" x2="20" y2="9" />
+        <line x1="4" y1="15" x2="20" y2="15" />
+      </>}
     </svg>
   );
 }
@@ -66,6 +73,30 @@ export function HeaderBagIcon({ size = 21, strokeWidth = 1.9, ...props }: Header
     >
       <rect x="4" y="8" width="16" height="12.5" rx="2.4" />
       <path d="M8.5 8V6.7A3.5 3.5 0 0 1 12 3.2a3.5 3.5 0 0 1 3.5 3.5V8" />
+    </svg>
+  );
+}
+
+/** Carrinho de compras da Vivellar: cesta inclinada, base e rodas sólidas. */
+export function HeaderShoppingIcon({ storeId, size = 21, strokeWidth = 1.9, ...props }: HeaderIconProps & { storeId?: string | undefined }) {
+  if (storeId !== ROOT_STOREFRONT_ID) return <HeaderBagIcon size={size} strokeWidth={strokeWidth} {...props} />;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M1.9 3.2 5.8 6.6 5.2 18.2H20" />
+      <path d="M5.8 7H22L19 14.2H5.4" />
+      <circle cx="6.7" cy="21.1" r="1.45" fill="currentColor" stroke="none" />
+      <circle cx="18.9" cy="21.1" r="1.45" fill="currentColor" stroke="none" />
     </svg>
   );
 }

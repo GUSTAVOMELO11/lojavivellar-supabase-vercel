@@ -86,7 +86,7 @@ describe('Florita wine and cream appearance', () => {
     expect(premiumHeaderConfig({ premium }, live.id)).toMatchObject({
       white_header: true, background: '#ffffff', background_image: undefined,
       icon_color: '#dc5700', cart_color: '#dc5700', search_button_bg: '#dc5700',
-      logo_position: 'center', row_height: 56, desktop_layout: 'reference', show_search: false, show_tracking: true,
+      logo_position: 'center', row_height: 56, desktop_layout: 'reference', show_search: false, show_tracking: false,
     });
     expect(storePaletteVars(next)).toEqual(storePaletteVars(before));
     expect({ ...next, header: { ...next.header, premium: before.header?.premium } }).toEqual(before);

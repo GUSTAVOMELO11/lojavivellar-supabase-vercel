@@ -5,6 +5,7 @@ import type { HeaderSettings } from "./product-types";
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 export const premiumHeaderSchema = z.object({
   color_version: z.literal(1).optional(),
+  cart_icon_version: z.literal(1).optional(),
   bronze_version: z.string().max(60).optional(),
   background: color.optional(),
   background_end: color.optional(),
