@@ -43,15 +43,16 @@ export function VivellarProcessorLanding() {
             <path d="m3 12 9 5 9-5M3 17l9 5 9-5" />
           </symbol>
           <symbol id="processor-v2-i-blade" viewBox="0 0 24 24">
-            <path d="M14.5 3 21 9.5 9 21.5 2.5 15z" />
-            <path d="m7 13 4 4" />
+            <path d="M10 3h4v18h-4z" />
+            <path d="M10 7H5C3.3 7 2 5.7 2 4v5c0 2.2 1.8 4 4 4h4M14 17h5c1.7 0 3 1.3 3 3v-5c0-2.2-1.8-4-4-4h-4" />
           </symbol>
           <symbol id="processor-v2-i-clock" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 2" />
           </symbol>
           <symbol id="processor-v2-i-sparkle" viewBox="0 0 24 24">
-            <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
+            <path d="M12 3c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8Z" />
+            <path d="M19 2v4M17 4h4M5 17v4M3 19h4" />
           </symbol>
           <symbol id="processor-v2-i-leaf" viewBox="0 0 24 24">
             <path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z" />
@@ -64,8 +65,17 @@ export function VivellarProcessorLanding() {
           <symbol id="processor-v2-i-drop" viewBox="0 0 24 24">
             <path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z" />
           </symbol>
-          <symbol id="processor-v2-i-flame" viewBox="0 0 24 24">
-            <path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z" />
+          <symbol id="processor-v2-i-meat" viewBox="0 0 24 24">
+            <path d="M4 14c0-5 5-10 10-10 4 0 7 3 7 7 0 3-2 6-5 6h-3c-2 0-3 3-6 3-2 0-3-2-3-6Z" />
+            <path d="M9 12c1-3 4-5 7-5 2 0 3 2 2 4-.7 1.3-2 2-4 2s-3 3-5 2c-.9-.5-1-1.5 0-3Z" />
+          </symbol>
+          <symbol id="processor-v2-i-apple" viewBox="0 0 24 24">
+            <path d="M12 7c-3-3-8-1-8 4 0 5 3 8 5 9 1 .5 2-.5 3-.5s2 1 3 .5c2-1 5-4 5-9 0-5-5-7-8-4Z" />
+            <path d="M12 7c0-3 1-5 4-5M12 5c-1-2-2-3-4-3" />
+          </symbol>
+          <symbol id="processor-v2-i-garlic" viewBox="0 0 24 24">
+            <path d="M10 3h4v5c3 2 6 4 6 8 0 4-4 5-8 5s-8-1-8-5c0-4 3-6 6-8V3Z" />
+            <path d="M10 10c-3 4-3 8 0 10M14 10c3 4 3 8 0 10M12 10v11" />
           </symbol>
           <symbol id="processor-v2-i-box" viewBox="0 0 24 24">
             <path d="M21 8 12 3 3 8v8l9 5 9-5V8z" />
@@ -91,8 +101,7 @@ export function VivellarProcessorLanding() {
 
       <header className="pdp-hero">
         <h2 id="vivellar-processador-titulo" className="pdp-title">
-          Triture carnes, legumes e temperos <span className="pdp-hl">com praticidade</span> — menos
-          trabalho na cozinha!
+          Triture carnes, legumes e temperos com praticidade
         </h2>
 
         <p className="pdp-lead">
@@ -115,7 +124,7 @@ export function VivellarProcessorLanding() {
         <ul className="pdp-trust">
           <li>
             <span className="pdp-trust__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-bolt" />
               </svg>
             </span>
@@ -124,7 +133,7 @@ export function VivellarProcessorLanding() {
           </li>
           <li>
             <span className="pdp-trust__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-shield" />
               </svg>
             </span>
@@ -133,16 +142,16 @@ export function VivellarProcessorLanding() {
           </li>
           <li>
             <span className="pdp-trust__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-gauge" />
               </svg>
             </span>
             <strong>2 Veloc.</strong>
-            <small>Controle total</small>
+            <small>Ajuste da textura</small>
           </li>
           <li>
             <span className="pdp-trust__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-layers" />
               </svg>
             </span>
@@ -155,7 +164,7 @@ export function VivellarProcessorLanding() {
       <section className="pdp-block">
         <div className="pdp-block__head">
           <span className="pdp-badge">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-bolt" />
             </svg>
           </span>
@@ -170,19 +179,19 @@ export function VivellarProcessorLanding() {
         </p>
         <ul className="pdp-chips">
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-clock" />
             </svg>
             Em segundos
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-bolt" />
             </svg>
             Motor 600W
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-sparkle" />
             </svg>
             Mais frescor
@@ -200,7 +209,7 @@ export function VivellarProcessorLanding() {
       <section className="pdp-block">
         <div className="pdp-block__head">
           <span className="pdp-badge">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-blade" />
             </svg>
           </span>
@@ -213,19 +222,19 @@ export function VivellarProcessorLanding() {
         </p>
         <ul className="pdp-chips">
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-blade" />
             </svg>
             4 Lâminas inox
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-sparkle" />
             </svg>
             Corte uniforme
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-drop" />
             </svg>
             Fácil de lavar
@@ -243,13 +252,13 @@ export function VivellarProcessorLanding() {
       <section className="pdp-block">
         <div className="pdp-block__head">
           <span className="pdp-badge">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-chef" />
             </svg>
           </span>
           <span className="pdp-eyebrow">Praticidade no dia a dia</span>
         </div>
-        <h2>Vários preparos em um só aparelho — economize tempo todos os dias</h2>
+        <h2>Vários preparos em um só aparelho, com mais praticidade</h2>
         <p>
           Organize as marmitas da semana em minutos e reduza a louça na pia. A tigela em aço inox
           permite preparar diferentes porções, respeitando o limite indicado no manual.
@@ -257,29 +266,29 @@ export function VivellarProcessorLanding() {
 
         <ul className="pdp-uses">
           <li>
-            <svg className="ic">
-              <use href="#processor-v2-i-flame" />
+            <svg className="ic" aria-hidden="true" focusable="false">
+              <use href="#processor-v2-i-meat" />
             </svg>
             <strong>Carnes</strong>
             <small>Boi e frango</small>
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-leaf" />
             </svg>
             <strong>Legumes</strong>
             <small>Cenoura e cebola</small>
           </li>
           <li>
-            <svg className="ic">
-              <use href="#processor-v2-i-sparkle" />
+            <svg className="ic" aria-hidden="true" focusable="false">
+              <use href="#processor-v2-i-apple" />
             </svg>
             <strong>Frutas</strong>
             <small>Geleias e doces</small>
           </li>
           <li>
-            <svg className="ic">
-              <use href="#processor-v2-i-chef" />
+            <svg className="ic" aria-hidden="true" focusable="false">
+              <use href="#processor-v2-i-garlic" />
             </svg>
             <strong>Temperos</strong>
             <small>Alho e ervas</small>
@@ -298,7 +307,7 @@ export function VivellarProcessorLanding() {
       <section className="pdp-block">
         <div className="pdp-block__head">
           <span className="pdp-badge">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-gauge" />
             </svg>
           </span>
@@ -306,8 +315,8 @@ export function VivellarProcessorLanding() {
         </div>
         <h2>2 velocidades no topo para acertar o ponto de cada receita</h2>
         <p>
-          Com botões práticos de acionamento rápido na parte superior, você pode controlar a textura
-          — de um picado rústico para vinagrete até patês, purês e carnes bem moídas.
+          Com botões práticos de acionamento rápido na parte superior, você pode escolher a textura,
+          desde um picado rústico para vinagrete até patês, purês e carnes bem moídas.
         </p>
 
         <div className="pdp-speeds">
@@ -335,13 +344,13 @@ export function VivellarProcessorLanding() {
       <section className="pdp-block">
         <div className="pdp-block__head">
           <span className="pdp-badge">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-shield" />
             </svg>
           </span>
           <span className="pdp-eyebrow">Aço Inox SUS 304</span>
         </div>
-        <h2>Tigela em Inox SUS 304 + Descascador de Alho — escolha 2L ou 3L</h2>
+        <h2>Tigela em inox SUS 304: escolha 2L ou 3L</h2>
         <p>
           O <strong>aço inoxidável grau alimentício SUS 304</strong> é resistente e prático de
           limpar. Ainda acompanha o <strong>acessório descascador de alho</strong> para facilitar
@@ -377,22 +386,22 @@ export function VivellarProcessorLanding() {
             <h3>Jeito tradicional</h3>
             <ul>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-x" />
                 </svg>
                 Demora picando tudo na faca
               </li>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-x" />
                 </svg>
                 Cheiro de alho e cebola nas mãos
               </li>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-x" />
                 </svg>
-                Plástico mancha e vidro quebra
+                Potes de plástico podem manchar
               </li>
             </ul>
           </div>
@@ -400,19 +409,19 @@ export function VivellarProcessorLanding() {
             <h3>Processador Inox 600W</h3>
             <ul>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-check" />
                 </svg>
                 Pique ou triture com praticidade
               </li>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-check" />
                 </svg>
                 Acessório descascador de alho
               </li>
               <li>
-                <svg className="ic">
+                <svg className="ic" aria-hidden="true" focusable="false">
                   <use href="#processor-v2-i-check" />
                 </svg>
                 Inox SUS 304 higiênico e durável
@@ -427,7 +436,7 @@ export function VivellarProcessorLanding() {
         <div className="pdp-benefits">
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-bolt" />
               </svg>
             </span>
@@ -438,7 +447,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-blade" />
               </svg>
             </span>
@@ -449,7 +458,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-shield" />
               </svg>
             </span>
@@ -460,7 +469,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-gauge" />
               </svg>
             </span>
@@ -471,8 +480,8 @@ export function VivellarProcessorLanding() {
           </div>
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
-                <use href="#processor-v2-i-sparkle" />
+              <svg className="ic" aria-hidden="true" focusable="false">
+                <use href="#processor-v2-i-garlic" />
               </svg>
             </span>
             <div>
@@ -482,7 +491,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div className="pdp-benefit">
             <span className="pdp-benefit__ic">
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-drop" />
               </svg>
             </span>
@@ -499,7 +508,7 @@ export function VivellarProcessorLanding() {
         <dl className="pdp-specs">
           <div>
             <dt>
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-bolt" />
               </svg>
               Potência
@@ -508,7 +517,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div>
             <dt>
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-layers" />
               </svg>
               Capacidade
@@ -517,7 +526,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div>
             <dt>
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-gauge" />
               </svg>
               Velocidades
@@ -526,7 +535,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div>
             <dt>
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-blade" />
               </svg>
               Lâminas
@@ -535,7 +544,7 @@ export function VivellarProcessorLanding() {
           </div>
           <div>
             <dt>
-              <svg className="ic">
+              <svg className="ic" aria-hidden="true" focusable="false">
                 <use href="#processor-v2-i-steel" />
               </svg>
               Tigela
@@ -547,38 +556,38 @@ export function VivellarProcessorLanding() {
 
       <section className="pdp-section pdp-section--soft">
         <h2 className="pdp-section__title">
-          <svg className="ic ic--title">
+          <svg className="ic ic--title" aria-hidden="true" focusable="false">
             <use href="#processor-v2-i-box" />
           </svg>
           Itens apresentados com o produto
         </h2>
         <ul className="pdp-box-list">
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
             1x Motor 600W em aço inox com alça ergonômica e 2 velocidades
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
             1x Tigela em aço inoxidável SUS 304 (2L ou 3L conforme escolha)
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
             1x Tampa transparente com travas laterais
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
             1x Conjunto de 4 lâminas afiadas em aço inox
           </li>
           <li>
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
             1x Acessório descascador de alho
@@ -591,7 +600,7 @@ export function VivellarProcessorLanding() {
 
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-help" />
             </svg>
           </span>
@@ -606,7 +615,7 @@ export function VivellarProcessorLanding() {
 
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-help" />
             </svg>
           </span>
@@ -615,14 +624,14 @@ export function VivellarProcessorLanding() {
             <p>
               O de <strong>2 litros</strong> é ótimo para o dia a dia, casais e temperos. Já o de{" "}
               <strong>3 litros</strong> é ideal para famílias maiores ou para quem gosta de adiantar
-              marmitas e carnes da semana inteira de uma vez.
+              marmitas e carnes em porções.
             </p>
           </div>
         </div>
 
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
-            <svg className="ic">
+            <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-help" />
             </svg>
           </span>
@@ -639,7 +648,7 @@ export function VivellarProcessorLanding() {
 
       <footer className="pdp-closing">
         <span className="pdp-closing__ic">
-          <svg className="ic">
+          <svg className="ic" aria-hidden="true" focusable="false">
             <use href="#processor-v2-i-chef" />
           </svg>
         </span>
