@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { StoreLogo } from "@/components/store/StoreBranding";
 import { headerLogoWidths } from "@/lib/header-logo";
+import { staticHeaderLogo } from "@/lib/storefront-header-logo";
 import type { StoreSettings } from "@/lib/product-types";
 
 export function HeaderLogo({ store, height = 28, centered = false }: { store: StoreSettings; height?: number; centered?: boolean }) {
@@ -12,6 +13,6 @@ export function HeaderLogo({ store, height = 28, centered = false }: { store: St
     "--header-logo-max-height": "44px",
   } as CSSProperties;
   return <span style={style} className={`header-logo block ${centered ? "header-logo-centered" : ""} ${widths.mobile !== undefined ? "header-logo-mobile-sized" : ""} ${widths.desktop !== undefined ? "header-logo-desktop-sized" : ""}`}>
-    <StoreLogo store={store} />
+    <StoreLogo store={store} priorityImage={staticHeaderLogo(store.id, store.logo_url)} />
   </span>;
 }
