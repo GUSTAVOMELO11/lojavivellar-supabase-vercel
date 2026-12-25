@@ -14,7 +14,8 @@ export function prepareVivellarHeader<T extends Pick<StoreSettings, 'id' | 'head
   if (store.id !== ROOT_STOREFRONT_ID) return store;
   const { premium, ticker } = store.header ?? {};
   const updateTicker = ticker && ticker.color_version !== 1;
-  if (premium?.color_version === 1 && !updateTicker) return store;
+  const updateCart = premium?.cart_icon_version !== 1;
+  if (premium?.color_version === 1 && !updateTicker && !updateCart) return store;
 
   const header = { ...store.header };
   if (updateTicker) {
@@ -45,6 +46,14 @@ export function prepareVivellarHeader<T extends Pick<StoreSettings, 'id' | 'head
       search_bg: white, search_button_bg: VIVELLAR_ORANGE, search_icon_color: white,
     };
     delete header.premium.background_end;
+  }
+  // Hide only the header tracking shortcut and keep the requested orange cart.
+  // The menu links and the tracking route are unaffected; later editor choices win.
+  if (updateCart) {
+    header.premium = {
+      ...header.premium, cart_icon_version: 1, show_tracking: false,
+      ...(header.premium?.surface === 'luminous' ? { luminous_cart_color: VIVELLAR_ORANGE } : { cart_color: VIVELLAR_ORANGE }),
+    };
   }
   return { ...store, header };
 }

@@ -15,7 +15,7 @@ import { storePaletteVars } from "@/lib/store-palette";
 import type { StoreSettings } from "@/lib/product-types";
 import { StoreHomeLink } from "@/components/store/StoreBranding";
 import { storeTrackingSearch } from "@/lib/storefront-urls";
-import { HeaderBagIcon, HeaderMenuIcon, HeaderTrackingIcon } from "./HeaderIcons";
+import { HeaderShoppingIcon, HeaderMenuIcon, HeaderTrackingIcon } from "./HeaderIcons";
 import { HeaderLogo } from "./HeaderLogo";
 import { SnMenuDrawer } from "./SnMenuDrawer";
 import { SnDesktopNavigation } from "./SnDesktopNavigation";
@@ -90,7 +90,7 @@ export function SnHeaderPremium({
             onClick={() => setMenu(true)}
             className="premium-header-control premium-menu"
           >
-            <HeaderMenuIcon size={22} strokeWidth={1.9} />
+            <HeaderMenuIcon storeId={store.id} size={22} strokeWidth={1.9} />
           </Button>
           <StoreHomeLink
             store={store}
@@ -145,7 +145,7 @@ export function SnHeaderPremium({
                 className="premium-header-control premium-soft premium-cart relative"
                 style={{ "--premium-cart-ink": cfg.cart_color } as CSSProperties}
               >
-                <HeaderBagIcon size={21} strokeWidth={1.9} />
+                <HeaderShoppingIcon storeId={store.id} size={21} strokeWidth={1.9} />
                 {cart > 0 && (
                   <span className="premium-cart-count absolute grid place-items-center rounded-full font-bold">
                     {cart}

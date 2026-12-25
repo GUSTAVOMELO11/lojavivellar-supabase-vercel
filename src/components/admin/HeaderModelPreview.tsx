@@ -6,7 +6,7 @@ import { headerLogoWidths } from "@/lib/header-logo";
 import type { HeaderSettings } from "@/lib/product-types";
 import "@/components/sn/premium-glass-header.css";
 import { HeaderGradientLine } from "@/components/sn/HeaderGradientLine";
-import { HeaderBagIcon, HeaderMenuIcon, HeaderTrackingIcon } from "@/components/sn/HeaderIcons";
+import { HeaderShoppingIcon, HeaderMenuIcon, HeaderTrackingIcon } from "@/components/sn/HeaderIcons";
 
 type Device = "mobile" | "desktop";
 type StoreLike = { id?: string; name: string; logo_url?: string | null; header?: HeaderSettings | undefined; checkout?: { primary_color?: string | null } | undefined };
@@ -71,13 +71,13 @@ function HeaderMock({ store, device }: { store: StoreLike; device: Device }) {
         {cfg.surface === 'luminous' && <span className="premium-header-shine" aria-hidden="true" />}
         <div className={`premium-glass-content ${wrap} px-[15px] ${glass ? referenceDesktop ? 'pt-2' : 'pb-4 pt-2' : 'pb-[10px]'}`}>
           <div className={referenceDesktop ? "grid grid-cols-[1fr_auto_1fr] items-center gap-6" : "flex items-center gap-3"} style={{ height: cfg.row_height + (referenceDesktop ? 48 : 0) }}>
-            {!referenceDesktop && <HeaderMenuIcon size={22} strokeWidth={1.9} className="shrink-0" />}
+            {!referenceDesktop && <HeaderMenuIcon storeId={store.id} size={22} strokeWidth={1.9} className="shrink-0" />}
             <div data-header-logo className={`flex min-w-0 flex-1 ${referenceDesktop ? "col-start-2 justify-center" : cfg.logo_position === "center" ? "justify-center" : ""}`} style={{ filter: cfg.surface === 'luminous' && cfg.tint_logo && !cfg.logo_glow ? cfg.logo_filter : undefined }}><MockLogo store={store} height={h.logo_size ?? 28} device={device} center={referenceDesktop || cfg.logo_position === "center"} /></div>
             <div className={`flex shrink-0 items-center gap-1.5 ${referenceDesktop ? "col-start-3 justify-self-end" : ""}`}>
               {referenceDesktop && cfg.show_search && <Search size={21} strokeWidth={1.9} />}
               {cfg.show_tracking && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={soft}><HeaderTrackingIcon size={22} strokeWidth={1.9} /></span>}
               {cfg.show_account && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={soft}><UserRound size={21} strokeWidth={1.9} /></span>}
-              {cfg.show_cart && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={{ ...soft, color: cfg.cart_color }}><HeaderBagIcon size={21} strokeWidth={1.9} /></span>}
+              {cfg.show_cart && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={{ ...soft, color: cfg.cart_color }}><HeaderShoppingIcon storeId={store.id} size={21} strokeWidth={1.9} /></span>}
             </div>
           </div>
           {cfg.show_search && !referenceDesktop && (
