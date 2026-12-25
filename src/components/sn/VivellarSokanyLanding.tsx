@@ -132,7 +132,7 @@ export function VivellarSokanyLanding() {
         </span>
 
         <h2 id="sokany-headline" className="sokany-title">
-          Moa carnes e peixes do seu jeito
+          Prepare carnes frescas, peixes e receitas caseiras com mais praticidade e controle dos ingredientes na sua cozinha.
         </h2>
 
         <p className="sokany-lead">

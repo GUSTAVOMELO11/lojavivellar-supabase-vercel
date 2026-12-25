@@ -89,9 +89,9 @@
   text-align: center;
   text-wrap: balance;
   color: var(--ink);
-  font-size: clamp(1.46rem, 6.2vw, 2.02rem);
-  line-height: 1.2;
-  letter-spacing: -.026em;
+  font-size: clamp(1.22rem, 5.2vw, 1.68rem);
+  line-height: 1.24;
+  letter-spacing: -.02em;
   font-weight: 800;
   margin: 0 auto .95rem;
 }
@@ -277,14 +277,14 @@
   .sokany-desc .sokany-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sokany-desc .sokany-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sokany-desc .sokany-hero, .sokany-desc .sokany-block, .sokany-desc .sokany-section { padding: 1.45rem 1.15rem; }
-  .sokany-desc .sokany-title { font-size: clamp(1.52rem, 4.8cqi, 1.82rem); }
+  .sokany-desc .sokany-title { font-size: clamp(1.46rem, 4.35cqi, 1.68rem); }
   .sokany-desc .sokany-chips li, .sokany-desc .sokany-steps small { font-size: .79rem; }
   .sokany-desc .sokany-compare__col { padding: .9rem; }
   .sokany-desc .sokany-compare__col li { font-size: .85rem; }
   .sokany-desc .sokany-specs > div { padding-inline: .9rem; font-size: .9rem; }
 }
 @container (max-width: 275px) {
-  .sokany-desc .sokany-title { font-size: 1.29rem; }
+  .sokany-desc .sokany-title { font-size: 1.23rem; }
   .sokany-desc .sokany-compare { grid-template-columns: 1fr; }
   .sokany-desc .sokany-chips li { font-size: .65rem; }
 }

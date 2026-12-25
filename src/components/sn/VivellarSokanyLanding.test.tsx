@@ -4,7 +4,7 @@ import { VivellarSokanyLanding } from './VivellarSokanyLanding';
 
 it('renders the descriptive headline, existing optimized media, and accessible self-contained icons', () => {
   const { container, getByRole } = render(<VivellarSokanyLanding />);
-  const headline = getByRole('heading', { name: 'Moa carnes e peixes do seu jeito', level: 2 });
+  const headline = getByRole('heading', { name: 'Prepare carnes frescas, peixes e receitas caseiras com mais praticidade e controle dos ingredientes na sua cozinha.', level: 2 });
   expect(headline.id).toBe('sokany-headline');
   expect(headline.querySelector('span')).toBeNull();
   expect(container.querySelector('article')).toHaveAttribute('aria-labelledby', headline.id);
