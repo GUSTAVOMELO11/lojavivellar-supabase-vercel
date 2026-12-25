@@ -3,7 +3,7 @@ import { useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { Menu, Search, ShoppingCart, Truck, UserRound } from "lucide-react";
+import { Search, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { listActiveProducts } from "@/lib/store.functions";
@@ -15,6 +15,7 @@ import { storePaletteVars } from "@/lib/store-palette";
 import type { StoreSettings } from "@/lib/product-types";
 import { StoreHomeLink } from "@/components/store/StoreBranding";
 import { storeTrackingSearch } from "@/lib/storefront-urls";
+import { HeaderBagIcon, HeaderMenuIcon, HeaderTrackingIcon } from "./HeaderIcons";
 import { HeaderLogo } from "./HeaderLogo";
 import { SnMenuDrawer } from "./SnMenuDrawer";
 import { SnDesktopNavigation } from "./SnDesktopNavigation";
@@ -89,7 +90,7 @@ export function SnHeaderPremium({
             onClick={() => setMenu(true)}
             className="premium-header-control premium-menu"
           >
-            <Menu size={22} strokeWidth={1.6} />
+            <HeaderMenuIcon size={22} strokeWidth={1.9} />
           </Button>
           <StoreHomeLink
             store={store}
@@ -121,7 +122,7 @@ export function SnHeaderPremium({
                   search={storeTrackingSearch(store.slug)}
                   aria-label="Rastrear pedido"
                 >
-                  <Truck size={21} strokeWidth={1.9} />
+                  <HeaderTrackingIcon size={22} strokeWidth={1.9} />
                 </Link>
               </Button>
             )}
@@ -144,7 +145,7 @@ export function SnHeaderPremium({
                 className="premium-header-control premium-soft premium-cart relative"
                 style={{ "--premium-cart-ink": cfg.cart_color } as CSSProperties}
               >
-                <ShoppingCart size={21} strokeWidth={1.9} />
+                <HeaderBagIcon size={21} strokeWidth={1.9} />
                 {cart > 0 && (
                   <span className="premium-cart-count absolute grid place-items-center rounded-full font-bold">
                     {cart}

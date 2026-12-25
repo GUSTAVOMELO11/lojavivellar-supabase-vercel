@@ -74,8 +74,8 @@ h3[data-rich-heading="true"] { --rich-heading-size: 1.25rem; }
 .premium-header .premium-menu svg { width: 22px; height: 22px; }
 .premium-header .premium-search-submit svg { width: 20px; height: 20px; }
 .premium-header-actions { gap: 6px; }
-.premium-header .premium-soft { width: 38px; height: 38px; padding: 0; border-radius: 11px; background: color-mix(in srgb, var(--premium-ink) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--premium-ink) 14%, transparent); transition: background-color .15s ease, transform .15s ease; }
-.premium-header .premium-soft:hover { background: color-mix(in srgb, var(--premium-ink) 17%, transparent); transform: translateY(-1px); }
+.premium-header .premium-soft { width: 38px; height: 38px; padding: 0; border-radius: 10px; background: transparent; box-shadow: none; transition: background-color .15s ease, transform .15s ease; }
+.premium-header .premium-soft:hover { background: color-mix(in srgb, var(--premium-ink) 10%, transparent); transform: translateY(-1px); }
 .premium-header .premium-soft svg { width: 21px; height: 21px; }
 .premium-header .premium-cart, .premium-header .premium-cart:hover { color: var(--premium-cart-ink, var(--premium-ink)); }
 .premium-cart-count { top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; line-height: 1; background: var(--premium-search-button); color: #ffffff; box-shadow: none; }
