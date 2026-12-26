@@ -655,7 +655,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
     const tPrepare = Date.now();
     const { loadStorePayment, toGatewayConfig } = await import("@/lib/payments/resolve.server");
     // Gateway da loja e produto são independentes: buscados em paralelo.
-    const [row, { data: product }] = await Promise.all([
+    const [row, { data: catalogProduct }] = await Promise.all([
       loadStorePayment(order.store_id as string),
       supabaseAdmin.from("products").select("id, title, store_id, active").eq("id", order.product_id as string).maybeSingle(),
     ]);
@@ -671,6 +671,9 @@ export const createPixCharge = createServerFn({ method: "POST" })
 
     const customer = (order.customer ?? {}) as { name?: string; email?: string; document?: string; phone?: string };
     const address = (order.address ?? {}) as { cep?: string; street?: string; number?: string; complement?: string; district?: string; city?: string; state?: string };
+    const product = row.provider === "fluxpay" && !order.product_id
+      ? { id: order.id, title: `Pedido ${order.order_number}`, store_id: order.store_id }
+      : catalogProduct;
     if (!product || product.store_id !== order.store_id) return { ...notConfigured, configured: true as const, error: "Produto indisponível." };
 
     const cents = (v: unknown) => Math.round(Number(String(v ?? 0)) * 100);

@@ -59,11 +59,25 @@ export const fluxpay: PaymentProvider = {
       return { ok: false, error: "Confira as credenciais e os dados do pedido no FluxPay." };
     }
     try {
-      const res = await gatewayRequest(config, base + "/pix", {
+      const issue = () => gatewayRequest(config, base + "/pix", {
         method: "POST", headers: { ...auth, "Content-Type": "application/json" },
         body: JSON.stringify({ order_id: reference, amount }), redirect: "manual",
-        signal: AbortSignal.timeout(25000), cache: "no-store",
+        signal: AbortSignal.timeout(38000), cache: "no-store",
       });
+      let res = await issue().catch(() => null);
+      if (!res || res.status >= 500 || res.status === 408) {
+        // Recover the reserved order after a lost response. Only a missing
+        // reservation permits another POST, always with the original UUID.
+        res = await gatewayRequest(config, base + "/pix/" + reference, {
+          method: "GET", headers: auth, redirect: "manual",
+          signal: AbortSignal.timeout(8000), cache: "no-store",
+        });
+        if (res.status === 404) {
+          const missing = await res.json();
+          if (missing?.error !== "not_found") throw new Error();
+          res = await issue();
+        }
+      }
       if (!res.ok) throw new Error();
       const data = payment.extend({
         status: z.literal("pending"),

@@ -52,3 +52,20 @@ describe("FluxPay Pix", () => {
     expect(fetch.mock.calls[1]?.[0]).toBe("https://gateway-pix-six.vercel.app/api/v1/pix/" + orderId);
   });
 });
+
+it("recupera o Pix reservado após perda da resposta, sem repetir o POST", async () => {
+  const fetch = vi.fn().mockRejectedValueOnce(new Error("timeout")).mockResolvedValueOnce(Response.json(payment));
+  vi.stubGlobal("fetch", fetch);
+  expect(await fluxpay.createPix(config, input)).toMatchObject({ ok: true, transaction_id: pixId });
+  expect(fetch.mock.calls.map(call => call[1].method)).toEqual(["POST", "GET"]);
+  expect(fetch.mock.calls[1]?.[0]).toContain("/pix/" + orderId);
+});
+
+it("repete a mesma referência se a reserva não chegou ao gateway", async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({error:"not_found"}, { status: 404 }))
+    .mockResolvedValueOnce(Response.json(payment));
+  vi.stubGlobal("fetch", fetch);
+  expect(await fluxpay.createPix(config, input)).toMatchObject({ok:true});
+  expect(fetch.mock.calls[2]?.[1].body).toEqual(fetch.mock.calls[0]?.[1].body);
+});
