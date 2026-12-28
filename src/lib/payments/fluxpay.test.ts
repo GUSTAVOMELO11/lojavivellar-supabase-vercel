@@ -69,3 +69,16 @@ it("repete a mesma referência se a reserva não chegou ao gateway", async () =>
   expect(await fluxpay.createPix(config, input)).toMatchObject({ok:true});
   expect(fetch.mock.calls[2]?.[1].body).toEqual(fetch.mock.calls[0]?.[1].body);
 });
+
+it("libera outra tentativa somente para recusa do próprio pedido sem QR", async () => {
+  const denied = { ...payment, status: "rejected", pix_copy_paste: undefined };
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(denied))
+    .mockResolvedValueOnce(Response.json({ ...denied, amount: 1 }))
+    .mockResolvedValueOnce(Response.json({ ...payment, status: "rejected" }));
+  vi.stubGlobal("fetch", fetch);
+  const result = await fluxpay.createPix(config, input);
+  expect(result.ok).toBe(false);
+  expect(result).not.toHaveProperty("uncertain");
+  expect(await fluxpay.createPix(config, input)).toMatchObject({ uncertain: true });
+  expect(await fluxpay.createPix(config, input)).toMatchObject({ uncertain: true });
+});

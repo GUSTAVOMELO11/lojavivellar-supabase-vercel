@@ -79,13 +79,19 @@ export const fluxpay: PaymentProvider = {
         }
       }
       if (!res.ok) throw new Error();
+      const raw = await res.json();
+      const result = payment.parse(raw);
+      if (result.order_id !== reference || result.amount !== amount) throw new Error();
+      if (result.status === "rejected" && !raw.pix_copy_paste && !raw.paid_at) {
+        return { ok: false, error: "A emissão do Pix foi recusada. Tente novamente ou escolha outra forma de pagamento." };
+      }
       const data = payment.extend({
         status: z.literal("pending"),
         pix_copy_paste: z.string().startsWith("000201").min(20).max(2048),
         expires_at: z.iso.datetime({ offset: true }),
-      }).parse(await res.json());
+      }).parse(raw);
       const deadline = parseGatewayDate(data.expires_at);
-      if (data.order_id !== reference || data.amount !== amount || !Number.isFinite(deadline) || deadline <= Date.now())
+      if (!Number.isFinite(deadline) || deadline <= Date.now())
         throw new Error();
       return {
         ok: true, transaction_id: data.pix_id, amount_cents: amount, qr_code: null,
