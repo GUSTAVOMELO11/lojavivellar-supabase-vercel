@@ -5,6 +5,7 @@ import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 import './sewing-product-story.css';
 import './petit-product-story.css';
 import './product-cart-pulse.css';
+import './vivellar-purchase-typography.css';
 import { resolveProductDetailsStarter } from '@/lib/product-details-starters';
 import { ProductVariants } from "./ProductVariants";
 // The cards and their CSS must be present before hydration, even on a cold visit.
@@ -232,7 +233,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           <div data-editor-section="gallery" className="px-4 lg:px-0"><SnGallery deferInactiveImages={store.id === ROOT_STOREFRONT_ID && !editorPreview} resolveImage={resolveImage} media={galleryMedia} imageSelection={galleryImage} title={product.title || product.name} card={galleryCard} thumbs={{ accent: galleryCfg?.thumb_accent ?? GALLERY_THUMB_ACCENT, border: galleryLook.border_color }} /></div>
         </div>
 
-        <section className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>
+        <section data-vivellar-purchase-typography={store.id === ROOT_STOREFRONT_ID ? "system-ui" : undefined} className={`px-4 lg:row-span-2 lg:px-0 ${titleOffset.custom ? "product-title-offset" : product.catalog?.show_sold_count ? "pt-3 lg:pt-14" : "pt-6 lg:pt-14"}`} style={offsetVars}>
           {infoAt("gallery")}{locatorAt("gallery")}
           <ProductBadges catalog={product.catalog} soldCount={product.sold_count} />
 
@@ -311,7 +312,7 @@ function ProductPageContent({ product, store: inputStore, editorPreview = false,
           {infoAt("quantity")}{locatorAt("quantity")}
 
           <div data-editor-section="price" className="mt-5 border-t border-sn-line pt-6">
-            <div className="flex items-baseline gap-3">
+            <div data-purchase-amounts className="flex items-baseline gap-3">
               <span data-price className="font-sn-display text-[24px]" style={{ color: '#374151', fontWeight: 500 }}>{brl(product.price)}</span>
               {onSale && <span data-font-role="price" className="font-sn-display text-[24px] font-bold text-sn-soft line-through">{brl(product.previous_price)}</span>}
             </div>

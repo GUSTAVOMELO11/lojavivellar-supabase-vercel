@@ -97,7 +97,7 @@ export function VisionPurchaseBlock({ product, store, config, qty, setQty, onBuy
   const text = stockText(c.stock_text);
   const priceInfo = (
       <div data-vivellar-price={vivellar || undefined} className={`flex w-full flex-col ${center ? "items-center" : "items-start"}`}>
-        <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${center ? "justify-center" : ""}`}>
+        <div data-purchase-amounts className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${center ? "justify-center" : ""}`}>
           <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: typography?.price?.weight ?? (vivellar ? 450 : c.price_weight), lineHeight: 1.1 }}>{brl(price)}</span>
           {c.compare_show && previous > price && (
             <span data-price className="line-through" style={{ color: c.compare_color, fontSize: vivellar ? c.compare_size - 1 : c.compare_size, lineHeight: 1.1 }}>{brl(previous)}</span>

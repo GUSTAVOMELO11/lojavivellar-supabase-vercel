@@ -53,7 +53,7 @@ export function ProductPurchaseBlock({ product, store, config, qty, setQty, onBu
       {!beside && badge}
 
       <div>
-        <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${center ? "justify-center" : ""}`}>
+        <div data-purchase-amounts className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${center ? "justify-center" : ""}`}>
           <span data-price style={{ color: c.price_color, fontSize: c.price_size, fontWeight: c.price_weight, lineHeight: 1.1 }}>{brl(product.price)}</span>
           {c.compare_show && product.previous_price > product.price && (
             <span data-price className="line-through" style={{ color: c.compare_color, fontSize: c.compare_size, lineHeight: 1.1 }}>{brl(product.previous_price)}</span>
@@ -62,7 +62,7 @@ export function ProductPurchaseBlock({ product, store, config, qty, setQty, onBu
         </div>
         {store.home?.product_payment_options?.position === 'after_price' && paymentOptions}
         {c.installments_show && inst && (
-          <p className="mt-1.5 text-[16px]" style={{ color: c.installments_color }}>
+          <p data-purchase-installments className="mt-1.5 text-[16px]" style={{ color: c.installments_color }}>
             Até {inst.n}x {brl(inst.installmentCents / 100)}{inst.free ? " sem juros" : ""}
           </p>
         )}
