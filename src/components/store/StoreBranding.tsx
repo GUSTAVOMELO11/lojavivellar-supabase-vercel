@@ -22,6 +22,8 @@ export function StoreLogo({ store, className = "", priorityImage }: { store: Sto
       {...responsiveImage(priorityImage ?? store.logo_url, `(min-width: 1024px) ${widths.desktop ?? 170}px, ${widths.mobile ?? 170}px`)}
       fetchPriority={priorityImage ? "high" : undefined}
       loading={priorityImage ? "eager" : undefined}
+      width={priorityImage ? 480 : undefined}
+      height={priorityImage ? 97 : undefined}
       alt={store.name}
       draggable={false}
       className={`block h-8 w-auto max-w-[170px] object-contain object-left ${className}`}
