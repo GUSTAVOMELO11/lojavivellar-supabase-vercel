@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const mocks=vi.hoisted(()=>({get:vi.fn(),save:vi.fn(),test:vi.fn(),list:vi.fn()}));
+vi.mock("@/lib/dialog.functions",()=>({dialogSettings:async()=>({enabled:false,signed:false,configured:false,history:[]})}));
 vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
 vi.mock('@/lib/magnus.functions',()=>({getStoreMagnus:mocks.get,saveStoreMagnus:mocks.save,testStoreMagnus:mocks.test}));
 vi.mock('@/lib/tracking.functions',()=>({listTrackingIntegrations:mocks.list}));

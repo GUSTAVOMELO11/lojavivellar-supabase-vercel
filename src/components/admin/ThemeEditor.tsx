@@ -71,7 +71,7 @@ import { applyHomeDraftPatch, prepareCheckoutEditorDraft, type HomeDraftPatch } 
 const INTEGRATION_CARDS = [
  { id: "payment-gateways", title: "Gateways de pagamento", desc: "Pix, cartão e provedores de reserva", icon: CreditCard, keywords: "pix cartão gateway pagamento provedor reserva" },
  { id: "utmify-pixels", title: "Integração UTMify", desc: "Rastreamento de campanhas e conversões", icon: BarChart3, keywords: "utmify pixel rastreamento campanha conversão meta eventos" },
- { id: "tracking-integrations", title: "Rastreamento de pedidos", desc: "Transportadoras e plataformas de rastreio", icon: Truck, keywords: "rastreamento transportadora pedido rastreio entrega" },
+ { id: "tracking-integrations", title: "Rastreamento de pedidos", desc: "Transportadoras e plataformas de rastreio", icon: Truck, keywords: "dialog magnus rastreamento transportadora pedido rastreio entrega" },
  { id: "whatsapp-pix", title: "WhatsApp e Recuperação de Pix", desc: "Conexão WhatsApp e recuperação de pagamentos pendentes", icon: MessageCircle, keywords: "whatsapp recuperação pix plugsend mensagem automática" },
 ] as const;
 type Section = "header" | "banner" | "colors" | "footer" | "product" | "home-banner" | "home-marquee" | "home-collection" | "home-benefits" | "tracking";

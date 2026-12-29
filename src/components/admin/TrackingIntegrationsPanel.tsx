@@ -1,3 +1,4 @@
+import { DialogTracking } from "./DialogTracking";
 import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { useQuery } from '@tanstack/react-query';
@@ -41,6 +42,7 @@ function TrackingSettings({ storeId }: { storeId: string }) {
   return <div className="mx-auto w-full max-w-2xl p-4 lg:p-8">
     <h2 className="flex items-center gap-2 text-base font-semibold text-foreground"><Truck size={18} /> Integrações de rastreamento</h2>
     <p className="mt-1 text-xs text-muted-foreground">Envio de pedidos e geração de códigos de rastreio para esta loja.</p>
+    <DialogTracking storeId={storeId} />
     <section aria-label="Magnus Frete" className="mt-4 space-y-4 rounded-xl border border-border bg-card p-4">
       <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">Magnus Frete</h3><span className="rounded-full bg-muted px-2.5 py-1 text-xs">{saved?.enabled && saved.token_configured ? 'Ativa' : 'Desativada'}</span></div>
       <p className="text-xs leading-relaxed text-muted-foreground">Após a confirmação do pagamento, os dados de cliente, entrega e produtos são enviados à Magnus. O código gerado fica salvo no pedido. Os avisos aos clientes seguem as automações configuradas no painel Magnus.</p>

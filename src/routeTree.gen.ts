@@ -40,6 +40,7 @@ import { Route as AuthenticatedAdminLojasRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminPixRouteImport } from './routes/_authenticated/admin.pix'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
+import { Route as ApiPublicDialogDispatchRouteImport } from './routes/api/public/dialog-dispatch'
 import { Route as AuthenticatedAdminLojaStoreIdRouteImport } from './routes/_authenticated/admin.loja.$storeId'
 import { Route as AuthenticatedAdminLojasIdRouteImport } from './routes/_authenticated/admin.lojas.$id'
 import { Route as ApiPublicHooksPixWhatsappRouteImport } from './routes/api/public/hooks.pix-whatsapp'
@@ -226,6 +227,11 @@ const AuthenticatedAdminProdutosRoute =
     path: '/produtos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiPublicDialogDispatchRoute = ApiPublicDialogDispatchRouteImport.update({
+  id: '/api/public/dialog-dispatch',
+  path: '/api/public/dialog-dispatch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminLojaStoreIdRoute =
   AuthenticatedAdminLojaStoreIdRouteImport.update({
     id: '/loja/$storeId',
@@ -399,6 +405,7 @@ export interface FileRoutesByFullPath {
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/pix': typeof AuthenticatedAdminPixRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -455,6 +462,7 @@ export interface FileRoutesByTo {
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/pix': typeof AuthenticatedAdminPixRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -514,6 +522,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/pix': typeof AuthenticatedAdminPixRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/_authenticated/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -573,6 +582,7 @@ export interface FileRouteTypes {
     | '/admin/pedidos'
     | '/admin/pix'
     | '/admin/produtos'
+    | '/api/public/dialog-dispatch'
     | '/admin/'
     | '/admin/loja/$storeId'
     | '/admin/lojas/$id'
@@ -629,6 +639,7 @@ export interface FileRouteTypes {
     | '/admin/pedidos'
     | '/admin/pix'
     | '/admin/produtos'
+    | '/api/public/dialog-dispatch'
     | '/admin'
     | '/admin/loja/$storeId'
     | '/admin/lojas/$id'
@@ -687,6 +698,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/pix'
     | '/_authenticated/admin/produtos'
+    | '/api/public/dialog-dispatch'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/loja/$storeId'
     | '/_authenticated/admin/lojas/$id'
@@ -737,6 +749,7 @@ export interface RootRouteChildren {
   PixTokenRoute: typeof PixTokenRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   LojaIndexRoute: typeof LojaIndexRoute
+  ApiPublicDialogDispatchRoute: typeof ApiPublicDialogDispatchRoute
   ApiPublicHooksPixWhatsappRoute: typeof ApiPublicHooksPixWhatsappRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicPagamentosWebhookRoute: typeof ApiPublicPagamentosWebhookRoute
@@ -980,6 +993,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/produtos'
       preLoaderRoute: typeof AuthenticatedAdminProdutosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/api/public/dialog-dispatch': {
+      id: '/api/public/dialog-dispatch'
+      path: '/api/public/dialog-dispatch'
+      fullPath: '/api/public/dialog-dispatch'
+      preLoaderRoute: typeof ApiPublicDialogDispatchRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/loja/$storeId': {
       id: '/_authenticated/admin/loja/$storeId'
@@ -1235,6 +1255,7 @@ const rootRouteChildren: RootRouteChildren = {
   PixTokenRoute: PixTokenRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
   LojaIndexRoute: LojaIndexRoute,
+  ApiPublicDialogDispatchRoute: ApiPublicDialogDispatchRoute,
   ApiPublicHooksPixWhatsappRoute: ApiPublicHooksPixWhatsappRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicPagamentosWebhookRoute: ApiPublicPagamentosWebhookRoute,
