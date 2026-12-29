@@ -2,9 +2,9 @@ import { Check, Home, MapPin, Package, ShoppingCart, Truck, Wifi } from 'lucide-
 
 /** Static educational example supplied by the merchant. Never receives or creates order data. */
 const steps = [
-  { label: 'Pedido Confirmado', detail: '24/11/2024 às 10:24', Icon: ShoppingCart, state: 'done' },
-  { label: 'Em Preparação', detail: '24/11/2024 às 14:37', Icon: Package, state: 'done' },
-  { label: 'Em Trânsito', detail: '25/11/2024 às 08:19', Icon: Truck, state: 'current' },
+  { label: 'Pedido Confirmado', detail: '24/11/2026 às 10:24', Icon: ShoppingCart, state: 'done' },
+  { label: 'Em Preparação', detail: '24/11/2026 às 14:37', Icon: Package, state: 'done' },
+  { label: 'Em Trânsito', detail: '25/11/2026 às 08:19', Icon: Truck, state: 'current' },
   { label: 'Saiu para Entrega', detail: 'Aguardando atualização', Icon: MapPin, state: 'pending' },
   { label: 'Pedido Entregue', detail: 'Aguardando entrega', Icon: Home, state: 'pending' },
 ] as const;
