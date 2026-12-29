@@ -66,6 +66,7 @@ it("applies the Vivellar shelf to new collections without changing the product s
   const { container } = render(
     <HomeCollectionSection store={store} section={section} products={products} shareHomeCards />,
   );
+  expect(screen.getByRole("heading")).toHaveTextContent(/^Nova coleção$/);
   const cards = [...container.querySelectorAll("[data-vivellar-card]")];
   expect(cards.map((card) => card.querySelector("a")?.getAttribute("href"))).toEqual(
     products.map((p) => "/produto/" + p.slug),
