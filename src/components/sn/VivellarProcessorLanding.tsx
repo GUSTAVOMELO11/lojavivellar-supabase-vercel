@@ -7,7 +7,7 @@ function ProcessorArt({ name, alt, width }: { name: string; alt: string; width: 
     <img
       src={file(720)}
       srcSet={[480, 720, width].map((w) => `${file(w)} ${w}w`).join(", ")}
-      sizes="auto, (min-width: 1024px) 580px, calc(100vw - 32px)"
+      sizes="auto, (min-width: 1024px) min(49vw, 624px), (min-width: 641px) min(100vw - 32px, 720px), calc(100vw - 16px)"
       width={width}
       height={width}
       loading="lazy"
@@ -28,78 +28,104 @@ export function VivellarProcessorLanding() {
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs>
           <symbol id="processor-v2-i-bolt" viewBox="0 0 24 24">
-            <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+            <path
+              d="M14 1.8 4.6 13.3h6.2l-1 8.9 9.6-12h-6.3L14 1.8Z"
+              fill="currentColor"
+              fillOpacity=".17"
+            />
+            <path d="M3 8h2m-1-5 2.5 2M19 16h2m-3.5 3 2.5 2" />
           </symbol>
           <symbol id="processor-v2-i-shield" viewBox="0 0 24 24">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="m9 12 2 2 4-4" />
+            <path d="M12 2c-2 2-5 3-8 3.5V12c0 5 4 8 8 10 4-2 8-5 8-10V5.5C17 5 14 4 12 2Z" />
+            <path d="m8.5 12 2.3 2.4 4.9-5" />
           </symbol>
           <symbol id="processor-v2-i-gauge" viewBox="0 0 24 24">
-            <path d="M12 14l4-4" />
-            <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+            <path d="M3.5 19a10 10 0 1 1 17 0H3.5ZM12 4v2m-6 1 1.4 1.4M4 13h1.5m13 0H20m-7 0 4.5-5" />
+            <circle cx="12" cy="14" r="1.7" fill="currentColor" />
           </symbol>
           <symbol id="processor-v2-i-layers" viewBox="0 0 24 24">
-            <path d="m12 2 9 5-9 5-9-5 9-5z" />
-            <path d="m3 12 9 5 9-5M3 17l9 5 9-5" />
+            <path d="m2 7 10-5 10 5-10 5-10-5Z" fill="currentColor" fillOpacity=".16" />
+            <path d="m2 12 10 5 10-5M2 17l10 5 10-5M8 7l4-2" />
           </symbol>
           <symbol id="processor-v2-i-blade" viewBox="0 0 24 24">
-            <path d="M10 3h4v18h-4z" />
-            <path d="M10 7H5C3.3 7 2 5.7 2 4v5c0 2.2 1.8 4 4 4h4M14 17h5c1.7 0 3 1.3 3 3v-5c0-2.2-1.8-4-4-4h-4" />
+            <path
+              d="M10 10Q6 2 16 2q-5 3-2 8 8-4 8 6-3-5-8-2 4 8-6 8 5-3 2-8-8 4-8-6 3 5 8 2Z"
+              fill="currentColor"
+              fillOpacity=".13"
+            />
+            <circle cx="12" cy="12" r="1.55" />
           </symbol>
           <symbol id="processor-v2-i-clock" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
+            <circle cx="12" cy="13.5" r="8.5" />
+            <path d="M9 2h6m-3 0v3m6 2 2-2M12 8.5v5l3 2" />
           </symbol>
           <symbol id="processor-v2-i-sparkle" viewBox="0 0 24 24">
-            <path d="M12 3c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8Z" />
-            <path d="M19 2v4M17 4h4M5 17v4M3 19h4" />
+            <path d="M9 4q1 8 8 9-7 1-8 9-1-8-7-9 6-1 7-9Z" fill="currentColor" fillOpacity=".15" />
+            <path d="M18 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Zm1 14v5m-2.5-2.5h5" />
           </symbol>
           <symbol id="processor-v2-i-leaf" viewBox="0 0 24 24">
-            <path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16z" />
-            <path d="M4 21c3-6 7-9 11-11" />
+            <path d="M6 18C0 8 11 5 21 3c0 10-4 20-15 15ZM3 22 16 9M9 16v-5M12 13h4" />
           </symbol>
           <symbol id="processor-v2-i-chef" viewBox="0 0 24 24">
-            <path d="M6 13.9A4 4 0 0 1 7.2 6a5 5 0 0 1 9.6 0A4 4 0 0 1 18 13.9V20H6z" />
-            <path d="M6 17h12" />
+            <path d="M6 14a4.5 4.5 0 1 1 1-9 5.6 5.6 0 0 1 10 0 4.5 4.5 0 1 1 1 9v6q-6 2-12 0Z" />
+            <path d="M6 17q6 1.5 12 0m-8-3-1-3m5 3 1-3M7 5a4 4 0 0 1 1.8.8M17 5l-1 .5" />
           </symbol>
           <symbol id="processor-v2-i-drop" viewBox="0 0 24 24">
-            <path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z" />
+            <path d="M9 3S2 11 2 15a7 7 0 0 0 14 0C16 11 9 3 9 3Z" />
+            <path d="M5.5 15a3.5 3.5 0 0 0 3.5 3.5M18 2q.5 4 4 4-3.5.5-4 4-.5-3.5-4-4 3.5 0 4-4Zm2 11v4m-2-2h4" />
           </symbol>
           <symbol id="processor-v2-i-meat" viewBox="0 0 24 24">
-            <path d="M4 14c0-5 5-10 10-10 4 0 7 3 7 7 0 3-2 6-5 6h-3c-2 0-3 3-6 3-2 0-3-2-3-6Z" />
-            <path d="M9 12c1-3 4-5 7-5 2 0 3 2 2 4-.7 1.3-2 2-4 2s-3 3-5 2c-.9-.5-1-1.5 0-3Z" />
+            <path
+              d="M3 14c2-7 7-11 12-11a6 6 0 0 1 6 6c0 4-3.5 6-7 6-4 0-5 5-9 3-2-1-2.5-2-2-4Z"
+              fill="currentColor"
+              fillOpacity=".14"
+            />
+            <path d="M3 15v3c1 4 6 4 9 .7 3-2.2 6.5 0 9-5V9M7 13l2-3" />
+            <circle cx="15.2" cy="8.7" r="2.1" />
           </symbol>
           <symbol id="processor-v2-i-apple" viewBox="0 0 24 24">
-            <path d="M12 7c-3-3-8-1-8 4 0 5 3 8 5 9 1 .5 2-.5 3-.5s2 1 3 .5c2-1 5-4 5-9 0-5-5-7-8-4Z" />
-            <path d="M12 7c0-3 1-5 4-5M12 5c-1-2-2-3-4-3" />
+            <path d="M12 8C6 4 1 9 4 16c1.2 3 3 6 6 5l2-.6 2 .6c3 1 5-2 6-5 3-7-2-12-8-8Zm0 0q0-4-3-6m3 5q1-6 6-5-1 5-6 5Z" />
+            <path d="M7 11q-1 1.5 0 4" />
           </symbol>
           <symbol id="processor-v2-i-garlic" viewBox="0 0 24 24">
-            <path d="M10 3h4v5c3 2 6 4 6 8 0 4-4 5-8 5s-8-1-8-5c0-4 3-6 6-8V3Z" />
-            <path d="M10 10c-3 4-3 8 0 10M14 10c3 4 3 8 0 10M12 10v11" />
+            <path d="M11 7q.8-2-1-5h3q2 2.5 1 5c7 4 8 7 6 11-1.2 2.8-5.5 3.6-8 2.7-2.5.9-7 .1-8-2.7C1.8 13.7 4.8 9.5 11 7Z" />
+            <path d="M10 10q-5 9 2 10.7 7-2 1.5-10.7M4 3v4M2 5h4" />
           </symbol>
           <symbol id="processor-v2-i-box" viewBox="0 0 24 24">
-            <path d="M21 8 12 3 3 8v8l9 5 9-5V8z" />
-            <path d="m3 8 9 5 9-5M12 13v8" />
+            <path d="m3 7 9-4 9 4v11l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v11M7.5 5l9 4v4" />
           </symbol>
           <symbol id="processor-v2-i-check" viewBox="0 0 24 24">
-            <path d="m5 12 5 5L20 7" />
+            <path d="m5 12 4.5 4.5L20 7" />
           </symbol>
           <symbol id="processor-v2-i-x" viewBox="0 0 24 24">
-            <path d="M6 6l12 12M18 6 6 18" />
+            <path d="M6.5 6.5 17.5 17.5m0-11-11 11" />
           </symbol>
-          <symbol id="processor-v2-i-help" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14" />
-            <path d="M12 17h.01" />
+          <symbol id="processor-v2-i-chopper" viewBox="0 0 72 54">
+            <path d="M24 28 26 9q0-3 3-3h11q3 0 3 3l2 19Zm5-22V3h11v3m-5.5-3v3M26 10h17M25 24h19M43 10c14-2 14 17 2 15m-1-11c6 0 6 8 .7 8" />
+            <path
+              d="M24 28h21l11 4v2H13v-2l11-4ZM18 34l3 13q.5 2 3 2h21q2.5 0 3-2l3-13"
+              fill="currentColor"
+              fillOpacity=".15"
+            />
+            <path d="M24 38l1.6 7M14 50h41M30 14l-.4 5m3.3-5-.1 2.2M13 10v9m-4.5-4.5h9M6 22v4m-2-2h4M60 4v6m-3-3h6M61 44q-2-10 8-11 .5 9-8 11Zm-4 4 7-9" />
           </symbol>
           <symbol id="processor-v2-i-steel" viewBox="0 0 24 24">
-            <path d="M3 15 7 9h14l-4 6z" />
-            <path d="M3 15v3h14v-3M17 18l4-6v3" />
+            <path
+              d="M4 9h16l-1.6 10c-.2 1-1 2-2.4 2H8a2.5 2.5 0 0 1-2.4-2Z"
+              fill="currentColor"
+              fillOpacity=".14"
+            />
+            <path d="M2 9h20m-14 3 .7 5M15 2q.5 3.5 3.5 3.5Q15 6 15 9q-.5-3.5-3.5-3.5Q15 5 15 2ZM6 3v3m-1.5-1.5h3" />
           </symbol>
         </defs>
       </svg>
 
       <header className="pdp-hero">
+        <div className="pdp-emblem" aria-hidden="true">
+          <svg className="ic" aria-hidden="true" focusable="false">
+            <use href="#processor-v2-i-chopper" />
+          </svg>
+        </div>
         <h2 id="vivellar-processador-titulo" className="pdp-title">
           Triture carnes, legumes e temperos com praticidade
         </h2>
@@ -199,7 +225,7 @@ export function VivellarProcessorLanding() {
         </ul>
         <figure className="pdp-media">
           <ProcessorArt
-            name="02-carne-moida-segundos"
+            name="02-carne-moida-segundos-v3"
             alt="Processador elétrico preparando carne moída fresca em segundos"
             width={900}
           />
@@ -372,7 +398,7 @@ export function VivellarProcessorLanding() {
 
         <figure className="pdp-media">
           <ProcessorArt
-            name="06-inox-sus304-2l-3l"
+            name="06-inox-sus304-2l-3l-v3"
             alt="Processador em Aço Inox SUS 304 disponível em 2L e 3L com 4 lâminas e descascador de alho"
             width={1024}
           />
@@ -601,7 +627,7 @@ export function VivellarProcessorLanding() {
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
             <svg className="ic" aria-hidden="true" focusable="false">
-              <use href="#processor-v2-i-help" />
+              <use href="#processor-v2-i-meat" />
             </svg>
           </span>
           <div>
@@ -616,7 +642,7 @@ export function VivellarProcessorLanding() {
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
             <svg className="ic" aria-hidden="true" focusable="false">
-              <use href="#processor-v2-i-help" />
+              <use href="#processor-v2-i-layers" />
             </svg>
           </span>
           <div>
@@ -632,7 +658,7 @@ export function VivellarProcessorLanding() {
         <div className="pdp-faq">
           <span className="pdp-faq__ic">
             <svg className="ic" aria-hidden="true" focusable="false">
-              <use href="#processor-v2-i-help" />
+              <use href="#processor-v2-i-drop" />
             </svg>
           </span>
           <div>
