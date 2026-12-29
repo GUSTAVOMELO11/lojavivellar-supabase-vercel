@@ -49,7 +49,7 @@ export function VivellarProcessorLanding() {
           </symbol>
           <symbol id="processor-v2-i-blade" viewBox="0 0 24 24">
             <path
-              d="M10 10Q6 2 16 2q-5 3-2 8 8-4 8 6-3-5-8-2 4 8-6 8 5-3 2-8-8 4-8-6 3 5 8 2Z"
+              d="M10.2 9.52Q6.1 2.55 14 1.9Q10.5 5.3 13.8 9.52Q19.16 3.47 22.22 10.78Q17.91 8.5 14.91 12.95Q22.33 16.18 16.32 21.35Q17.15 16.54 12 15.06Q11.22 23.11 4.45 19Q9.28 18.3 9.09 12.95Q1.19 14.69 3.01 6.98Q5.16 11.36 10.2 9.52Z"
               fill="currentColor"
               fillOpacity=".13"
             />
@@ -141,8 +141,8 @@ export function VivellarProcessorLanding() {
 
         <figure className="pdp-media pdp-media--hero">
           <ProcessorArt
-            name="01-potencia-600w"
-            alt="Processador Elétrico 600W em Aço Inox com 2 velocidades para carnes, legumes e temperos"
+            name="01-potencia-600w-3-velocidades"
+            alt="Processador Elétrico 600W em Aço Inox com 3 velocidades para carnes, legumes e temperos"
             width={1024}
           />
         </figure>
@@ -172,7 +172,7 @@ export function VivellarProcessorLanding() {
                 <use href="#processor-v2-i-gauge" />
               </svg>
             </span>
-            <strong>2 Veloc.</strong>
+            <strong>3 Veloc.</strong>
             <small>Ajuste da textura</small>
           </li>
           <li>
@@ -241,17 +241,17 @@ export function VivellarProcessorLanding() {
           </span>
           <span className="pdp-eyebrow">Corte 360° em camadas</span>
         </div>
-        <h2>4 lâminas em aço inox para diferentes preparos</h2>
+        <h2>5 lâminas para diferentes preparos</h2>
         <p>
-          O conjunto de <strong>4 lâminas afiadas em alturas diferentes</strong> permite picar ou
-          triturar ingredientes conforme a textura desejada.
+          Distribuídas em <strong>alturas diferentes</strong>, as lâminas afiadas permitem picar ou
+          triturar os ingredientes conforme a textura desejada.
         </p>
         <ul className="pdp-chips">
           <li>
             <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-blade" />
             </svg>
-            4 Lâminas inox
+            Aço inox
           </li>
           <li>
             <svg className="ic" aria-hidden="true" focusable="false">
@@ -268,8 +268,8 @@ export function VivellarProcessorLanding() {
         </ul>
         <figure className="pdp-media">
           <ProcessorArt
-            name="03-versatilidade-laminas"
-            alt="Versatilidade sem limites com 4 lâminas em aço inox para carnes, alho, legumes e frutas"
+            name="03-versatilidade-5-laminas"
+            alt="Processador com 5 lâminas em aço inox para carnes, alho, legumes e frutas"
             width={1024}
           />
         </figure>
@@ -339,24 +339,29 @@ export function VivellarProcessorLanding() {
           </span>
           <span className="pdp-eyebrow">Controle total</span>
         </div>
-        <h2>2 velocidades no topo para acertar o ponto de cada receita</h2>
+        <h2>3 velocidades para acertar o ponto de cada receita</h2>
         <p>
-          Com botões práticos de acionamento rápido na parte superior, você pode escolher a textura,
-          desde um picado rústico para vinagrete até patês, purês e carnes bem moídas.
+          Use os botões na parte superior para ajustar a velocidade de acordo com o ingrediente e a
+          textura que você deseja.
         </p>
 
-        <div className="pdp-speeds">
-          <div className="pdp-speed">
+        <ul className="pdp-speeds" aria-label="Sugestões de uso por velocidade">
+          <li className="pdp-speed">
             <span className="pdp-speed__num">1</span>
-            <strong>Velocidade 1</strong>
-            <small>Alimentos macios: alho, cebola, ervas, frutas e tomate</small>
-          </div>
-          <div className="pdp-speed pdp-speed--strong">
+            <strong>Baixa</strong>
+            <small>Pique ervas e tomate para o vinagrete.</small>
+          </li>
+          <li className="pdp-speed">
             <span className="pdp-speed__num">2</span>
-            <strong>Velocidade 2</strong>
-            <small>Alimentos firmes: carnes, cenoura, gengibre e castanhas</small>
-          </div>
-        </div>
+            <strong>Média</strong>
+            <small>Prepare temperos com alho e cebola.</small>
+          </li>
+          <li className="pdp-speed pdp-speed--strong">
+            <span className="pdp-speed__num">3</span>
+            <strong>Alta</strong>
+            <small>Triture carne sem osso para hambúrgueres.</small>
+          </li>
+        </ul>
 
         <figure className="pdp-media">
           <ProcessorArt
@@ -398,8 +403,8 @@ export function VivellarProcessorLanding() {
 
         <figure className="pdp-media">
           <ProcessorArt
-            name="06-inox-sus304-2l-3l-v3"
-            alt="Processador em Aço Inox SUS 304 disponível em 2L e 3L com 4 lâminas e descascador de alho"
+            name="06-inox-sus304-2l-3l-5-laminas"
+            alt="Processador em Aço Inox SUS 304 disponível em 2L e 3L com 5 lâminas e descascador de alho"
             width={1024}
           />
         </figure>
@@ -478,7 +483,7 @@ export function VivellarProcessorLanding() {
               </svg>
             </span>
             <div>
-              <strong>4 Lâminas</strong>
+              <strong>5 Lâminas</strong>
               <small>Corte rápido 360°</small>
             </div>
           </div>
@@ -500,7 +505,7 @@ export function VivellarProcessorLanding() {
               </svg>
             </span>
             <div>
-              <strong>2 Velocidades</strong>
+              <strong>3 Velocidades</strong>
               <small>Ajuste de textura</small>
             </div>
           </div>
@@ -557,7 +562,7 @@ export function VivellarProcessorLanding() {
               </svg>
               Velocidades
             </dt>
-            <dd>2 níveis de controle</dd>
+            <dd>3 níveis de controle</dd>
           </div>
           <div>
             <dt>
@@ -566,7 +571,7 @@ export function VivellarProcessorLanding() {
               </svg>
               Lâminas
             </dt>
-            <dd>4 lâminas em aço inox</dd>
+            <dd>5 lâminas em aço inox</dd>
           </div>
           <div>
             <dt>
@@ -592,7 +597,7 @@ export function VivellarProcessorLanding() {
             <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
-            1x Motor 600W em aço inox com alça ergonômica e 2 velocidades
+            1x Motor 600W em aço inox com alça ergonômica e 3 velocidades
           </li>
           <li>
             <svg className="ic" aria-hidden="true" focusable="false">
@@ -610,7 +615,7 @@ export function VivellarProcessorLanding() {
             <svg className="ic" aria-hidden="true" focusable="false">
               <use href="#processor-v2-i-check" />
             </svg>
-            1x Conjunto de 4 lâminas afiadas em aço inox
+            1x Conjunto de 5 lâminas afiadas em aço inox
           </li>
           <li>
             <svg className="ic" aria-hidden="true" focusable="false">
