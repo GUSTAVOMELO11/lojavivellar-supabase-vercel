@@ -43,6 +43,8 @@ it("uses light responsive local gallery assets matching the preload", () => {
   expect(gallery.thumb.src).toBe(sizedImage(MANTA_GALLERY_PATH, 160));
   expect(statSync("public" + gallery.thumb.src).size).toBeLessThan(10000);
   expect(statSync("public" + gallery.image.src).size).toBeLessThan(160000);
+  expect(gallery.image.srcSet).toContain("galeria-capa-800.webp 800w");
+  expect(gallery.image.srcSet).toContain("galeria-capa-1200.webp 1200w");
   for (const candidate of gallery.image.srcSet.split(", "))
     expect(statSync("public" + candidate.split(" ")[0]).size).toBeGreaterThan(0);
 });
@@ -124,10 +126,26 @@ it("serves all eight description photos lazily with local responsive assets", ()
     photos.add(base);
     expect(image.alt).toBeTruthy();
     expect(image.sizes).toBeTruthy();
+    expect(image.getAttribute("fetchpriority")).toBe("low");
+    const avif = image
+      .closest("picture")
+      ?.querySelector<HTMLSourceElement>('source[type="image/avif"]');
+    expect(avif?.sizes).toBe(image.sizes);
+    if (image.closest(".kc-view")) expect(image.sizes).not.toContain("auto");
+    const candidates = new Map(
+      avif!.srcset.split(", ").map((candidate) => {
+        const [file, size] = candidate.split(" ");
+        expect(file).toMatch(/^\/assets\/product-pages\/manta-v\d+\/[\w-]+\.avif$/);
+        const bytes = statSync("public" + file).size;
+        expect(bytes).toBeGreaterThan(0);
+        return [size, bytes] as const;
+      }),
+    );
+    expect(candidates.has("960w")).toBe(true);
     for (const width of [480, 720, 1200]) {
       const file = `${base}-${width}.webp`;
       expect(image.srcset).toContain(`${file} ${width}w`);
-      expect(statSync("public" + file).size).toBeGreaterThan(0);
+      expect(candidates.get(width + "w")).toBeLessThan(statSync("public" + file).size);
     }
   }
   expect(photos.size).toBe(8);
