@@ -31,7 +31,7 @@ export function VivellarSewingLanding() {
           <Scissors size={18} aria-hidden /> Ateliê Vivellar
         </div>
         <h2 id="vivellar-costura-inicio">
-          Sua roupa favorita, <em>do seu jeito.</em>
+          Faça pequenos reparos <em>sem sair de casa.</em>
         </h2>
         <img
           {...sewingArtSources("atelie", 1080)}
@@ -41,9 +41,14 @@ export function VivellarSewingLanding() {
           decoding="async"
           alt="Mini máquina de costura branca e lilás em uma bancada de madeira com tecido marrom."
         />
+        <p className="questions">
+          <span>A barra da calça ficou comprida?</span>{" "}
+          <span>A manga da blusa precisa de ajuste?</span>{" "}
+          <span>A costura da sua camisa abriu?</span>
+        </p>
         <p>
-          Com a mini máquina de costura Vivellar, você ajusta a barra da calça, recupera uma camisa
-          ou cria uma capa de almofada em casa.
+          Com a mini máquina de costura Vivellar, <strong>você mesma resolve tudo isso</strong> no
+          conforto da sua casa.
         </p>
         <ul className="tags">
           <li>
@@ -228,11 +233,17 @@ export function VivellarSewingLanding() {
             <h4>
               <PackageOpen aria-hidden size={21} />O que vem na caixa
             </h4>
-            <ul className="box">
-              <li>
-                <strong>01</strong>
-                <span>Mini máquina de costura bivolt com 12 pontos</span>
-              </li>
+            <div className="box-options">
+              <p>
+                <strong>Kit com 128 peças</strong> + 1 máquina de costura
+              </p>
+              <span>ou</span>
+              <p>
+                <strong>Kit com 42 peças</strong> + 1 máquina de costura
+              </p>
+            </div>
+            <p className="box-note">Nos dois kits, a mini máquina é bivolt e tem 12 pontos.</p>
+            <ul className="box" aria-label="Itens que acompanham os dois kits">
               <li>
                 <strong>01</strong>
                 <span>Pedal de acionamento</span>

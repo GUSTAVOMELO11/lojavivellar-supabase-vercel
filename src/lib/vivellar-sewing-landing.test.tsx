@@ -23,7 +23,7 @@ describe("Vivellar sewing landing", () => {
       "text/html",
     );
     expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe(
-      "Sua roupa favorita, do seu jeito.",
+      "Faça pequenos reparos sem sair de casa.",
     );
     expect(doc.querySelectorAll(".kits b")).toHaveLength(2);
     expect(doc.querySelectorAll(".bullets dt")).toHaveLength(3);
@@ -63,5 +63,28 @@ describe("Vivellar sewing landing", () => {
       expect(image.getAttribute("loading")).toBe("lazy");
       expect(image.alt).toBeTruthy();
     }
+  });
+
+  it("describes the repairs and presents one machine per alternative kit", () => {
+    const doc = new DOMParser().parseFromString(
+      renderToStaticMarkup(<VivellarSewingLanding />),
+      "text/html",
+    );
+    const paragraphs = (selector: string) =>
+      Array.from(doc.querySelectorAll(selector), (el) => el.textContent?.trim());
+    expect(paragraphs(".atelier p")).toEqual([
+      "A barra da calça ficou comprida? A manga da blusa precisa de ajuste? A costura da sua camisa abriu?",
+      "Com a mini máquina de costura Vivellar, você mesma resolve tudo isso no conforto da sua casa.",
+    ]);
+    expect(paragraphs(".box-options > *")).toEqual([
+      "Kit com 128 peças + 1 máquina de costura",
+      "ou",
+      "Kit com 42 peças + 1 máquina de costura",
+    ]);
+    expect(paragraphs(".box li span")).toEqual([
+      "Pedal de acionamento",
+      "Fonte de alimentação",
+      "Manual do usuário",
+    ]);
   });
 });
