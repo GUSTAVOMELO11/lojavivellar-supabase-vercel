@@ -9,7 +9,7 @@ import type { StoreSettings } from '@/lib/product-types';
 
 vi.mock('@/lib/store-favicon', () => ({ useStoreFavicon: vi.fn() }));
 vi.mock('@/lib/utm-tracking', () => ({ useUtmifyScripts: vi.fn() }));
-vi.mock('../../assets/storefront-logos/3ca44ae5-d9e1-44ad-ab34-752138dcf3a2.webp?url&no-inline', () => ({ default: '/assets/logo-test.webp' }));
+vi.mock('../../assets/storefront-logos/vivellar-bicolor.svg?url&no-inline', () => ({ default: '/assets/vivellar-bicolor.svg' }));
 const filename = '3ca44ae5-d9e1-44ad-ab34-752138dcf3a2.webp';
 const path = `/api/public/media/${filename}`;
 const signed = `https://vqmyqhkkyfunzzyanjft.supabase.co/storage/v1/object/sign/product-images/${filename}?token=test`;
@@ -18,7 +18,7 @@ afterEach(cleanup);
 
 describe('Vivellar storefront header logo delivery', () => {
   it.each([path, signed])('only maps the known public asset: %s', url => {
-    expect(staticHeaderLogo(ROOT_STOREFRONT_ID, url)).toBe('/assets/logo-test.webp');
+    expect(staticHeaderLogo(ROOT_STOREFRONT_ID, url)).toBe('/assets/vivellar-bicolor.svg');
   });
   it.each([null, '', '/new-logo.webp', path + '?w=480', signed + '&width=480', signed.replace('vqmyqhkkyfunzzyanjft.supabase.co','other.supabase.co')])('leaves new, missing, transformed or other-host images untouched', url => {
     expect(staticHeaderLogo(ROOT_STOREFRONT_ID, url)).toBeUndefined();
@@ -29,11 +29,11 @@ describe('Vivellar storefront header logo delivery', () => {
   it('renders the static source on server and client with priority and original sizing', () => {
     const server = renderToString(<HeaderLogo store={store} />);
     expect(server).toContain('rel="preload"');
-    expect(server).toContain('/assets/logo-test.webp');
+    expect(server).toContain('/assets/vivellar-bicolor.svg');
     expect(server).not.toContain(path);
     render(<HeaderLogo store={store} />);
     const img = screen.getByRole('img', { name: 'Vivellar' });
-    expect(img).toHaveAttribute('src', '/assets/logo-test.webp');
+    expect(img).toHaveAttribute('src', '/assets/vivellar-bicolor.svg');
     expect(img).toHaveAttribute('fetchpriority', 'high');
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img).not.toHaveAttribute('srcset');

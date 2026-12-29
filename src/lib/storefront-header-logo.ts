@@ -1,7 +1,7 @@
-import logo from '@/assets/storefront-logos/3ca44ae5-d9e1-44ad-ab34-752138dcf3a2.webp?url&no-inline';
+import logo from '@/assets/storefront-logos/vivellar-bicolor.svg?url&no-inline';
 import { ROOT_STOREFRONT_ID } from './storefront-urls';
 
-// Byte-identical copy of the already-public, immutable Vivellar header logo.
+// Use the two-tone wordmark only for Vivellar's existing header upload.
 // A different upload or store retains the saved URL, including editor changes.
 const filename = '3ca44ae5-d9e1-44ad-ab34-752138dcf3a2.webp';
 export function staticHeaderLogo(storeId: string, value: string | null | undefined): string | undefined {
