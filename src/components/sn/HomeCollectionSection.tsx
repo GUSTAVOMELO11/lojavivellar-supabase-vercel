@@ -110,7 +110,7 @@ export function HomeCollectionSection({section, store, products, device, preview
     {headingPrefix}
     {shelfCollection ? (
       <div className="shelf-heading">
-        <Heading className="collection-section-title">{title} <span aria-hidden>✨</span></Heading>
+        <Heading className="collection-section-title">{title}</Heading>
         <a href={collectionPath(store.slug, shelfCollection)} aria-label={`Ver todos os produtos de ${title}`}>Ver todos <ArrowRight aria-hidden /></a>
       </div>
     ) : section.show_title&&title&&<Heading className="collection-section-title font-sn-display font-bold" style={{fontSize:'var(--collection-title-size)'}}>{title}</Heading>}
