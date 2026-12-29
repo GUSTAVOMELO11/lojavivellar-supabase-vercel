@@ -16,7 +16,7 @@ export function TrackingExampleCard() {
       <div className="tracking-order-identity">
         <p className="tracking-example-label">Simulação ilustrativa</p>
         <h2>Pedido #VL58473</h2>
-        <p>Data da compra: 24/11/2024</p>
+        <p>Data da compra: 24/11/2026</p>
       </div>
       <span className="tracking-order-status"><Truck aria-hidden="true" /><span>Em Trânsito</span></span>
     </div>
