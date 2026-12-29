@@ -1,386 +1,532 @@
 import { preinit } from "react-dom";
 import sectionStyles from "./vivellar-manta-landing.css?url&no-inline";
 
-const ASSETS = "/product-landings/manta-sofa";
+const ASSETS = "/product-landings/manta-sofa/protetora";
 
-function MantaArt({ name, alt }: { name: string; alt: string }) {
-  return <img
-    src={`${ASSETS}/${name}-720.webp`}
-    srcSet={[480, 720, 1024].map(width => `${ASSETS}/${name}-${width}.webp ${width}w`).join(", ")}
-    sizes="auto, (min-width: 1024px) 580px, calc(100vw - 64px)"
-    width={1024} height={1024} alt={alt} loading="lazy" decoding="async"
-  />;
+function MantaPhoto({ name, alt, thumb = false }: { name: string; alt: string; thumb?: boolean }) {
+  const path = ASSETS + "/" + name;
+  const square = name === "03-dupla-face" || name === "07-patinha";
+  return (
+    <img
+      src={path + (thumb ? "-160.webp" : "-720.webp")}
+      srcSet={
+        thumb
+          ? undefined
+          : [480, 720, 1200].map((w) => path + "-" + w + ".webp " + w + "w").join(", ")
+      }
+      sizes={thumb ? undefined : "(min-width: 1024px) 580px, calc(100vw - 32px)"}
+      width={720}
+      height={square ? 720 : 480}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+const fabricViews = [
+  {
+    name: "04-sofa-cinza",
+    alt: "Manta cinza e cru cobrindo os braços, o encosto e o assento de um sofá visto de frente.",
+    tab: "No sofá",
+    caption: "O desenho em cinza sobre o fundo cru combina com os tons claros da sala.",
+  },
+  {
+    name: "05-toque-macio",
+    alt: "Manta cinza com almofadas claras e uma xícara sobre o assento.",
+    tab: "Toque",
+    caption: "O relevo suave da trama deixa o assento mais aconchegante.",
+  },
+  {
+    name: "06-trama-e-franjas",
+    alt: "Detalhe dos fios cinza e cru e das franjas curtas da manta.",
+    tab: "Franjas",
+    caption: "Os fios cinza e cru se misturam na borda e acompanham o caimento da peça.",
+  },
+  {
+    name: "07-patinha",
+    alt: "Patinha de gato apoiada na trama espessa da manta cinza e cru.",
+    tab: "Trama",
+    caption: "Uma camada grossa entre as patinhas e o tecido do sofá ajuda a reduzir o atrito.",
+  },
+];
+const questions = [
+  [
+    "O que vem no pedido?",
+    "Você recebe uma Manta para Sofá Protetora. As imagens ilustram o uso da peça. As almofadas e os objetos de decoração não acompanham a manta.",
+  ],
+  [
+    "Como colocar a manta sem elásticos?",
+    "Centralize a manta no encosto e distribua o tecido pelos braços. Alise o assento, encaixe um pouco de tecido nas dobras e alinhe as franjas na frente.",
+  ],
+  [
+    "A manta resiste às unhas dos pets?",
+    "A trama grossa ajuda a proteger o estofado de arranhões leves quando o pet sobe ou se acomoda. Unhas afiadas e o hábito de arranhar podem puxar os fios.",
+  ],
+  [
+    "Ela é impermeável?",
+    "A manta ajuda a proteger contra pelos, poeira e atrito. Líquidos podem atravessar a trama. Se algo derramar, retire a manta e seque o estofado logo em seguida.",
+  ],
+  [
+    "Posso usar em sofá de canto ou em L?",
+    "Sim. Meça cada módulo separadamente, incluindo a parte mais comprida da chaise. Dependendo do tamanho, você pode precisar de uma manta para cada módulo.",
+  ],
+];
+
+function FabricGallery() {
+  return (
+    <section className="kc-detail" id="kc-tecido" aria-labelledby="kc-det-title">
+      <div className="kc-dtitle">
+        <div className="kc-kicker">A versão cinza</div>
+        <h2 id="kc-det-title">
+          Conforto que se sente <em>no toque.</em>
+        </h2>
+      </div>
+      <fieldset className="kc-tabs">
+        <legend className="kc-reader">Escolha uma foto para ver os detalhes da manta</legend>
+        {fabricViews.map(({ name, tab }, index) => (
+          <label key={name}>
+            <input type="radio" name="kc-foto" value={name} defaultChecked={index === 0} />
+            <span>
+              <MantaPhoto name={name} alt="" thumb />
+            </span>
+            {tab}
+          </label>
+        ))}
+      </fieldset>
+      {fabricViews.map(({ name, alt, caption }) => (
+        <figure key={name} className="kc-view" data-photo={name}>
+          <div>
+            <MantaPhoto name={name} alt={alt} />
+          </div>
+          <figcaption>
+            <p>{caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </section>
+  );
 }
 
 export function VivellarMantaLanding({ showSmallSize = false }: { showSmallSize?: boolean }) {
   preinit(sectionStyles, { as: "style", precedence: "storefront-description" });
   return (
-    <article className="vivellar-manta-desc" data-editorial-section="" lang="pt-BR" aria-labelledby="vivellar-manta-titulo">
-<svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-    <defs>
-      <symbol id="manta-i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="manta-i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
-      <symbol id="manta-i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-2.5 2-4 4-4s4 1.5 4 4c0 1.5-1.2 2.5-2.6 2.5-.6 0-1-.3-1.4-.3s-.8.3-1.4.3C9.2 19.5 8 18.5 8 17z"/></symbol>
-      <symbol id="manta-i-washer" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/><circle cx="8" cy="4.5" r=".7"/><circle cx="11" cy="4.5" r=".7"/></symbol>
-      <symbol id="manta-i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a6 6 0 0 0-8.5 0L5 10.5V19h8.5l6.7-6.7a6 6 0 0 0 0-8.5z"/><path d="M16 8 3 21"/></symbol>
-      <symbol id="manta-i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
-      <symbol id="manta-i-sofa" viewBox="0 0 24 24"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/><path d="M5 18v2M19 18v2"/></symbol>
-      <symbol id="manta-i-ruler" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21l-6-6z"/><path d="m9 9 2 2M12 6l2 2M6 12l2 2"/></symbol>
-      <symbol id="manta-i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="15" cy="14" r="1"/></symbol>
-      <symbol id="manta-i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
-      <symbol id="manta-i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></symbol>
-      <symbol id="manta-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="manta-i-drop" viewBox="0 0 24 24"><path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z"/></symbol>
-      <symbol id="manta-i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
-      <symbol id="manta-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="manta-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></symbol>
-      <symbol id="manta-i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
-    </defs>
-  </svg>
-<header className="pdp-hero">
-      <span className="pdp-kicker">KING COMFORT • PROTEÇÃO &amp; DECORAÇÃO</span>
-
-      <h2 id="vivellar-manta-titulo" className="pdp-title">
-        Renove e proteja o seu sofá <span className="pdp-hl">em segundos</span> — com elegância e aconchego!
-      </h2>
-
-      <p className="pdp-lead">
-        Seu sofá já está mostrando sinais do uso diário, manchas difíceis ou você vive com medo de estragar um sofá novo por causa de pets, crianças e visitas? A <strong>Manta Protetora para Sofá King Comfort</strong> cobre <strong>assento, encosto e braços</strong> com caimento elegante — transformando o visual da sala sem precisar gastar com reforma ou troca de estofado.
-      </p>
-
-      <figure className="pdp-media pdp-media--hero">
-        <MantaArt name="01-protecao-completa" alt="Manta Protetora para Sofá King Comfort — Proteção completa que cobre assento, encosto e braços" />
-      </figure>
-
-
-      <ul className="pdp-trust">
-        <li>
-          <span className="pdp-trust__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-shield"/></svg></span>
-          <strong>Proteção</strong>
-          <small>Assento e braços</small>
-        </li>
-        <li>
-          <span className="pdp-trust__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-paw"/></svg></span>
-          <strong>Pet Friendly</strong>
-          <small>Ideal p/ pets</small>
-        </li>
-        <li>
-          <span className="pdp-trust__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-washer"/></svg></span>
-          <strong>Lavável</strong>
-          <small>Na máquina</small>
-        </li>
-        <li>
-          <span className="pdp-trust__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-palette"/></svg></span>
-          <strong>2 Cores</strong>
-          <small>Cinza e Preto</small>
-        </li>
-      </ul>
-    </header>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-paw"/></svg></span>
-        <span className="pdp-eyebrow">Feita para a vida real</span>
-      </div>
-      <h2>Aproveite seu sofá com a família e os pets sem estresse</h2>
-      <p>
-        Nada de ficar proibindo seu cachorro ou gato de subir no sofá, nem se preocupar a cada xícara de café. A <strong>trama encorpada e resistente</strong> cria uma barreira elegante contra pelos, sujeirinhas e o desgaste natural do dia a dia, ajudando a preservar o estofado original.
-      </p>
-      <ul className="pdp-chips">
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-paw"/></svg>Casa com pets</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-shield"/></svg>Preserva o sofá</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg>Mais praticidade</li>
-      </ul>
-      <figure className="pdp-media">
-        <MantaArt name="05-protecao-pets" alt="Mais proteção no uso diário — ideal para casas com pets preservando o sofá" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-layers"/></svg></span>
-        <span className="pdp-eyebrow">Acabamento artesanal</span>
-      </div>
-      <h2>Textura tecida com padronagem marcante e franjas elegantes</h2>
-      <p>
-        Esqueça aquelas capas simples de elástico que enrugam e deixam a sala com cara de improviso. O <strong>King Comfort</strong> tem <strong>tecido encorpado com desenho em relevo e franjas delicadas</strong> nas bordas — parece uma peça de decoração de revista, pensada nos mínimos detalhes.
-      </p>
-      <ul className="pdp-chips">
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-feather"/></svg>Toque aconchegante</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-layers"/></svg>Trama encorpada</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg>Visual sofisticado</li>
-      </ul>
-      <figure className="pdp-media">
-        <MantaArt name="02-textura-tecida" alt="Detalhe da textura tecida com acabamento delicado nas cores cinza, preto e franjas elegantes" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-feather"/></svg></span>
-        <span className="pdp-eyebrow">Conforto imediato</span>
-      </div>
-      <h2>Macia ao toque — perfeita para relaxar no fim do dia</h2>
-      <p>
-        Além de proteger, ela deixa o sofá ainda mais convidativo. Com <strong>toque suave e respirável</strong>, proporciona aconchego em todas as estações do ano — seja para maratonar uma série, ler um livro ou receber amigos na sala.
-      </p>
-      <figure className="pdp-media">
-        <MantaArt name="03-macia-confortavel" alt="Manta macia e confortável com toque agradável para o dia a dia" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg></span>
-        <span className="pdp-eyebrow">Sem complicação</span>
-      </div>
-      <h2>Caimento natural e ajuste prático</h2>
-      <p>
-        Não precisa virar o sofá de ponta-cabeça nem lutar com zíperes ou elásticos apertados. Basta estender a manta sobre o assento, encosto e braços, encaixar levemente nas dobras e aproveitar uma <strong>cobertura prática e alinhada</strong>.
-      </p>
-      <ul className="pdp-chips">
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-shield"/></svg>Cobertura estável</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-clock"/></svg>Fácil de arrumar</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg>Franja charmosa</li>
-      </ul>
-      <figure className="pdp-media">
-        <MantaArt name="04-caimento-pratico" alt="Caimento bonito e ajuste prático mantendo o sofá organizado com visual elegante" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-washer"/></svg></span>
-        <span className="pdp-eyebrow">Limpeza descomplicada</span>
-      </div>
-      <h2>Lavável na máquina: mais praticidade na rotina</h2>
-      <p>
-        Retire a manta para lavar na máquina em ciclo suave, seguindo as orientações da etiqueta de cuidado.
-      </p>
-      <ul className="pdp-chips">
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-washer"/></svg>Vai na máquina</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-palette"/></svg>Cores neutras</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-drop"/></svg>Ciclo suave</li>
-      </ul>
-      <figure className="pdp-media">
-        <MantaArt name="09-lavavel-maquina" alt="Manta protetora lavável na máquina com alta firmeza da cor e que não encolhe facilmente" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-clock"/></svg></span>
-        <span className="pdp-eyebrow">Rotina mais leve</span>
-      </div>
-      <h2>Fácil de usar, dobrar e guardar quando quiser variar a sala</h2>
-      <p>
-        Leve, maleável e super prática: dobra em segundos para guardar no armário, levar em viagens ou alternar entre as cores Cinza e Preto para dar uma cara nova à sua sala sempre que der vontade.
-      </p>
-      <figure className="pdp-media">
-        <MantaArt name="06-pratica-dia-a-dia" alt="Manta prática no dia a dia, fácil de usar, dobrar e manter" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sofa"/></svg></span>
-        <span className="pdp-eyebrow">Versatilidade de formatos</span>
-      </div>
-      <h2>Adapta-se com elegância à maioria dos sofás</h2>
-      <p>
-        Do sofá tradicional de 2 ou 3 lugares até sofás-cama e modelos modulares em L ou em U (combinando 2 ou 3 peças), o formato amplo garante um caimento harmônico em diferentes ambientes.
-      </p>
-      <figure className="pdp-media">
-        <MantaArt name="10-ideal-maioria-sofas" alt="Ideal para a maioria dos sofás: sofá com braços, sofá-cama, sofá em L e sofá em U" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-ruler"/></svg></span>
-        <span className="pdp-eyebrow">Medidas &amp; Uso Multifuncional</span>
-      </div>
-      <h2>Cobertura ampla e uso 4 em 1 pela casa inteira</h2>
-      <p>
-        Meça o seu sofá de ponta a ponta (incluindo os braços) para escolher o tamanho ideal com folga para um caimento elegante. Além de capa de sofá, você pode usar como <strong>manta decorativa, para leitura ou como colcha na cama</strong>!
-      </p>
-
-
-      <div className={showSmallSize ? "pdp-sizes" : "pdp-sizes pdp-sizes--single"}>
-        {showSmallSize && (<div className="pdp-size">
-          <span className="pdp-size__tag">2 a 3 lugares</span>
-          <strong>180 × 230 cm</strong>
-          <small>Ideal para sofás médios ou uso como colcha</small>
-        </div>)}
-        <div className="pdp-size pdp-size--dark">
-          <span className="pdp-size__tag">Cobertura ampla</span>
-          <strong>180 × 300 cm</strong>
-          <small>Confira as medidas do seu sofá para avaliar o caimento</small>
+    <article
+      lang="pt-BR"
+      className="kc-manta vivellar-manta-desc"
+      aria-labelledby="vivellar-manta-titulo"
+      data-editorial-section=""
+    >
+      <section className="kc-hero" aria-labelledby="vivellar-manta-titulo">
+        <div className="kc-title">
+          <span className="kc-leaf">
+            <Leaf />
+          </span>
+          <h2 id="vivellar-manta-titulo">
+            Renove seu sofá <em>em minutos.</em>
+          </h2>
         </div>
-      </div>
-
-      <figure className="pdp-media" style={{ marginBottom: "1rem" }}>
-        <MantaArt name="07-tamanho-medidas" alt="King Comfort tamanho 1,8 m por 3 m com cobertura ampla para o sofá" />
-      </figure>
-
-      {showSmallSize && (<figure className="pdp-media">
-        <MantaArt name="11-guia-medidas-uso" alt="Guia de medidas 180x230 cm e 180x300 cm e uso multifuncional: como manta, para leitura, como colcha e como capa de sofá" />
-      </figure>)}
-    </section>
-
-
-    <section className="pdp-block">
-      <div className="pdp-block__head">
-        <span className="pdp-badge"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-palette"/></svg></span>
-        <span className="pdp-eyebrow">Duas cores atemporais</span>
-      </div>
-      <h2>Tons que combinam com a sua sala</h2>
-      <p>
-        Duas tonalidades neutras e sofisticadas que harmonizam facilmente com almofadas, tapetes e móveis em madeira, branco ou tons terrosos:
-      </p>
-
-
-      <div className="pdp-colors">
-        <div className="pdp-color">
-          <span className="pdp-swatch pdp-swatch--black"></span>
-          <strong>Preto Clássico</strong>
-          <small>Contraste marcante, moderno e elegante</small>
+        <figure className="kc-compare">
+          <MantaPhoto
+            name="01-antes-e-depois"
+            alt="O mesmo sofá visto de frente. À esquerda, o estofado bege à mostra. À direita, a manta em cru e marrom com franjas cobrindo o encosto, o assento e o braço."
+          />
+          <figcaption>
+            <span>Antes</span>
+            <span>Depois</span>
+          </figcaption>
+        </figure>
+        <div className="kc-intro">
+          <p>
+            Com a <strong>Manta para Sofá Protetora</strong>, você muda o visual da sala e protege o
+            estofado. A trama é grossa, macia e resistente.
+          </p>
         </div>
-        <div className="pdp-color">
-          <span className="pdp-swatch pdp-swatch--gray"></span>
-          <strong>Cinza Suave</strong>
-          <small>Leveza, luminosidade e visual clean</small>
+      </section>
+      <section id="kc-pets" className="kc-pets" aria-labelledby="kc-pet-title">
+        <div className="kc-pair">
+          <div className="kc-copy">
+            <div className="kc-kicker">Para quem tem pets</div>
+            <h2 id="kc-pet-title">
+              Seu pet pode <em>subir, sim.</em>
+            </h2>
+            <p>
+              Acabou de aspirar o sofá e já tem pelos de novo? A manta ajuda a reter os pelos e a
+              sujeira que vêm nas patinhas.
+            </p>
+            <p>
+              A trama encorpada ajuda a proteger o sofá de arranhões leves. A base antiderrapante dá
+              mais firmeza à manta quando seu pet sobe e desce.
+            </p>
+          </div>
+          <figure className="kc-photo">
+            <MantaPhoto
+              name="02-pets"
+              alt="Cachorro dourado e gato descansando no sofá coberto pela manta marrom e cru."
+            />
+          </figure>
         </div>
-      </div>
-
-      <figure className="pdp-media">
-        <MantaArt name="08-cores-favoritas" alt="Escolha sua cor favorita: Preto clássico ou Cinza suave" />
-      </figure>
-    </section>
-
-
-    <section className="pdp-section">
-      <h2 className="pdp-section__title">Por que escolher a Manta King Comfort?</h2>
-      <div className="pdp-compare">
-        <div className="pdp-compare__col pdp-compare__col--bad">
-          <h3>Capas comuns</h3>
-          <ul>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-x"/></svg>Elástico difícil de vestir e enruga</li>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-x"/></svg>Tecido fino com cara de improviso</li>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-x"/></svg>Pode exigir cuidados específicos</li>
-          </ul>
+        <ul className="kc-benefits" aria-label="Benefícios da manta">
+          <li>
+            <PawShield />
+            <span>Proteção contra arranhões leves</span>
+            <span className="kc-short">
+              Contra
+              <br />
+              arranhões
+            </span>
+          </li>
+          <li>
+            <Grip />
+            <span>Base antiderrapante</span>
+            <span className="kc-short">
+              Base
+              <br />
+              antiderrapante
+            </span>
+          </li>
+          <li>
+            <Soft />
+            <span>Macia e durável</span>
+            <span className="kc-short">
+              Macia
+              <br />e durável
+            </span>
+          </li>
+          <li>
+            <Washer />
+            <span>Lavável à máquina</span>
+            <span className="kc-short">
+              Lavável à<br />
+              máquina
+            </span>
+          </li>
+        </ul>
+      </section>
+      <section className="kc-faces" id="kc-faces" aria-labelledby="kc-faces-title">
+        <div className="kc-kicker">Dupla face</div>
+        <h2 id="kc-faces-title">
+          É só virar a manta <em>para mudar a sala.</em>
+        </h2>
+        <div className="kc-twins">
+          <figure>
+            <div>
+              <MantaPhoto
+                name="03-dupla-face"
+                alt="Sala com a face clara da manta marrom sobre o sofá."
+              />
+            </div>
+            <figcaption>
+              <b>Fundo claro</b>
+              <span>O tom cru deixa a sala mais leve.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div>
+              <MantaPhoto
+                name="03-dupla-face"
+                alt="A mesma sala com a manta virada para o lado marrom e o desenho em cru."
+              />
+            </div>
+            <figcaption>
+              <b>Fundo escuro</b>
+              <span>O marrom realça o contraste da estampa.</span>
+            </figcaption>
+          </figure>
         </div>
-        <div className="pdp-compare__col pdp-compare__col--good">
-          <h3>King Comfort</h3>
-          <ul>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-check"/></svg>Estende e ajusta em segundos</li>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-check"/></svg>Trama encorpada + franjas nobres</li>
-            <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-check"/></svg>Lavável na máquina em ciclo suave</li>
-          </ul>
+      </section>
+      <FabricGallery />
+      <section id="kc-cuidado" className="kc-wash kc-pair" aria-labelledby="kc-wash-title">
+        <div className="kc-copy">
+          <div className="kc-kicker">Cuidados com a manta</div>
+          <h2 id="kc-wash-title">
+            Sujou? <em>É só tirar e lavar na máquina.</em>
+          </h2>
+          <p>
+            Migalhas de pipoca depois do filme? Sacuda a manta para soltá-las. Quando precisar
+            lavar, retire a peça do sofá e use o ciclo suave.
+          </p>
+          <p className="kc-note">
+            <Washer />
+            <span>
+              Confira as instruções da etiqueta e a capacidade da sua máquina antes de lavar.
+            </span>
+          </p>
         </div>
-      </div>
-    </section>
-
-
-    <section className="pdp-section">
-      <h2 className="pdp-section__title">Principais benefícios</h2>
-      <div className="pdp-benefits">
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-shield"/></svg></span>
-          <div><strong>Mais proteção</strong><small>Assento e braços</small></div>
+        <figure className="kc-photo">
+          <MantaPhoto
+            name="08-lavagem"
+            alt="Mãos colocando a manta cinza na abertura de uma máquina de lavar."
+          />
+        </figure>
+      </section>
+      <section className="kc-guia" id="kc-medidas" aria-labelledby="kc-guia-title">
+        <div className="kc-kicker">Guia de medidas</div>
+        <h2 id="kc-guia-title">
+          Qual tamanho <em>escolher?</em>
+        </h2>
+        <div className="kc-guia-roteiro">
+          <p>
+            <b>A</b>
+            <span>
+              <strong>Largura</strong>
+              <br />
+              Passe a fita de um lado ao outro do sofá, acompanhando os braços e o assento.
+            </span>
+          </p>
+          <p>
+            <b>B</b>
+            <span>
+              <strong>Profundidade</strong>
+              <br />
+              Comece atrás do encosto, passe pelo assento e desça até onde quer que a franja caia.
+            </span>
+          </p>
         </div>
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-paw"/></svg></span>
-          <div><strong>Pet Friendly</strong><small>Contra pelos</small></div>
+        <div className="kc-guia-tipos">
+          <figure>
+            <img
+              src="/product-landings/manta-sofa/protetora/medir-bracos.svg"
+              width="280"
+              height="156"
+              loading="lazy"
+              decoding="async"
+              alt="Passe a fita por cima dos dois braços e pelo assento."
+            />
+            <figcaption>
+              Com braços<small>Inclua a parte de fora dos dois braços.</small>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/product-landings/manta-sofa/protetora/medir-sem-bracos.svg"
+              width="280"
+              height="156"
+              loading="lazy"
+              decoding="async"
+              alt="Passe a fita pelo assento e deixe a manta cair nas laterais."
+            />
+            <figcaption>
+              Sem braços<small>Deixe uma sobra de cada lado.</small>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/product-landings/manta-sofa/protetora/medir-retratil.svg"
+              width="280"
+              height="156"
+              loading="lazy"
+              decoding="async"
+              alt="A fita acompanha o encosto e toda a extensão do assento aberto."
+            />
+            <figcaption>
+              Retrátil<small>Meça com o assento aberto.</small>
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/product-landings/manta-sofa/protetora/medir-chaise.svg"
+              width="280"
+              height="156"
+              loading="lazy"
+              decoding="async"
+              alt="Meça o módulo maior e a chaise em separado. Na chaise, inclua a parte que avança para a frente."
+            />
+            <figcaption>
+              Com chaise<small>Meça um módulo de cada vez.</small>
+            </figcaption>
+          </figure>
         </div>
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-washer"/></svg></span>
-          <div><strong>Lavável</strong><small>Vai na máquina</small></div>
+        <div className="kc-guia-oferta">
+          <strong>Medida da manta · Profundidade × largura</strong>
+          <div className="kc-guia-medidas">
+            {showSmallSize && <span>180 × 230 cm</span>}
+            <span>180 × 300 cm</span>
+          </div>
+          <p>
+            Se a largura (A) for de 260 cm, a manta de 300 cm deixa 20 cm de sobra de cada lado.
+            Confira também se os 180 cm cobrem a profundidade (B).
+          </p>
         </div>
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-feather"/></svg></span>
-          <div><strong>Toque macio</strong><small>Super confortável</small></div>
-        </div>
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sofa"/></svg></span>
-          <div><strong>4 em 1</strong><small>Sofá ou colcha</small></div>
-        </div>
-        <div className="pdp-benefit">
-          <span className="pdp-benefit__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg></span>
-          <div><strong>Decorativa</strong><small>Franjas elegantes</small></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section className="pdp-section">
-      <h2 className="pdp-section__title">Especificações técnicas</h2>
-      <dl className="pdp-specs">
-        <div><dt><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-sparkle"/></svg>Modelo</dt><dd>King Comfort — Textura Tecida</dd></div>
-        <div><dt><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-palette"/></svg>Cores</dt><dd>Preto Clássico ou Cinza Suave</dd></div>
-        <div><dt><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-ruler"/></svg>Medidas</dt><dd>{showSmallSize ? "1,8 m × 2,3 m ou 1,8 m × 3 m" : "1,8 m × 3 m"}</dd></div>
-        <div><dt><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-layers"/></svg>Acabamento</dt><dd>Padronagem em relevo com franjas</dd></div>
-        <div><dt><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-washer"/></svg>Limpeza</dt><dd>Lavável na máquina (ciclo suave)</dd></div>
-      </dl>
-    </section>
-
-
-    <section className="pdp-section pdp-section--soft">
-      <h2 className="pdp-section__title">
-        <svg aria-hidden="true" focusable="false" className="ic ic--title"><use href="#manta-i-box"/></svg>
-        O que acompanha o pedido
-      </h2>
-      <ul className="pdp-box-list">
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-check"/></svg>1x Manta Protetora para Sofá King Comfort com franjas</li>
-        <li><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-check"/></svg>Para sofás em L ou U, confira as medidas dos módulos e considere combinar mais peças</li>
-      </ul>
-    </section>
-
-
-    <section className="pdp-section">
-      <h2 className="pdp-section__title">Dúvidas frequentes</h2>
-
-      <div className="pdp-faq">
-        <span className="pdp-faq__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-help"/></svg></span>
+      </section>
+      <section className="kc-faq" id="kc-faq" aria-labelledby="kc-faq-title">
         <div>
-          <h3>Como saber se o tamanho 1,8 m × 3 m serve no meu sofá?</h3>
-          <p>Meça o sofá de ponta a ponta, incluindo os braços, e confira também a profundidade do assento e a altura do encosto. Compare essas medidas com a manta de <strong>1,8 m × 3 m</strong> para avaliar o caimento.</p>
+          <div className="kc-kicker">Sobre a manta</div>
+          <h2 id="kc-faq-title">
+            Dúvidas <em>frequentes</em>
+          </h2>
         </div>
-      </div>
-
-      <div className="pdp-faq">
-        <span className="pdp-faq__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-help"/></svg></span>
-        <div>
-          <h3>Posso lavar na máquina de lavar normalmente?</h3>
-          <p>Sim, em ciclo suave e de acordo com as instruções da etiqueta.</p>
+        <div className="kc-list">
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>
+                {question}
+                <span aria-hidden="true" />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
-      </div>
-
-      <div className="pdp-faq">
-        <span className="pdp-faq__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-help"/></svg></span>
-        <div>
-          <h3>Serve em sofá retrátil ou sofá em L?</h3>
-          <p>O caimento depende das medidas e do formato. Para sofás em L, considere uma manta para cada módulo, conforme as dimensões.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <footer className="pdp-closing">
-      <span className="pdp-closing__ic"><svg aria-hidden="true" focusable="false" className="ic"><use href="#manta-i-home"/></svg></span>
-      <p className="pdp-closing__title">Renove a beleza e o aconchego da sua sala hoje mesmo.</p>
-      <p>Conheça as opções da <strong>Manta Protetora para Sofá King Comfort</strong> e renove o visual da sua sala.</p>
-    </footer>
-
-
+      </section>
     </article>
+  );
+}
+
+function Leaf() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      fill="none"
+      stroke="#633923"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      viewBox="0 0 39 24"
+    >
+      <g stroke="currentColor" strokeWidth="1.3">
+        <path d="M1 22C10 18 21 17 38 1M11 18C5 15 5 11 6 7q7 5 5 11Zm8-4Q14 7 18 2q5 6 1 12ZM26 10q-1-7 4-9 1 5-4 9Zm-4 3q7-2 12 1-6 5-12-1ZM13 18q7-2 12 2-5 4-12-2Z" />
+      </g>
+    </svg>
+  );
+}
+
+function PawShield() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      stroke="#603721"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    >
+      <path
+        fill="#fbecd9"
+        d="M32 4C25 9 16 12 7 12c0 26 5 37 25 48 20-11 25-22 25-48-9 0-18-3-25-8Z"
+      />
+      <path
+        fill="#fffdf7"
+        stroke="#a3512e"
+        strokeWidth="1.25"
+        d="M32 9C24 14 16 16 12 16 13 38 17 45 32 54 47 45 51 38 52 16 48 16 40 14 32 9Z"
+      />
+      <g fill="#edb789" strokeWidth="1.55" stroke="#8a4824">
+        <ellipse cx="26.9" cy="23" rx="2.75" ry="4.2" transform="rotate(-16 26.9 23)" />
+        <ellipse cx="37.1" cy="23" rx="2.75" ry="4.2" transform="rotate(16 37.1 23)" />
+        <ellipse cx="19.9" cy="29" rx="2.6" ry="3.8" transform="rotate(-30 19.9 29)" />
+        <ellipse cx="44.1" cy="29" rx="2.6" ry="3.8" transform="rotate(30 44.1 29)" />
+        <path d="M32 29.2c-4.1 0-6 4.1-8.1 6.7-3.5 4.6-.3 9.1 4.4 7l3.7-1.1 3.7 1.1c4.7 2.1 7.9-2.4 4.4-7-2.1-2.6-4-6.7-8.1-6.7Z" />
+      </g>
+    </svg>
+  );
+}
+
+function Grip() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      stroke="#603721"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    >
+      <path d="m5 40 28-13 26 13-26 14Z" fill="#f2c8a4" />
+      <path d="M5 40v5l28 14 26-14v-5M33 54v5" />
+      <path stroke="#9a4824" d="m6 33 27 13 26-13" />
+      <path stroke="#9a4824" d="m6 34 27 13 26-13" strokeWidth="4.1" strokeDasharray=".25 6" />
+      <path d="m5 27 27-13 27 13-26 13Z" fill="#fff4e5" />
+      <path stroke="#b45e34" strokeWidth="1.45" d="m12 27 20-9 20 9-19 9Z" strokeDasharray="2 3" />
+      <path
+        d="m15 11 7 3-7 3m-9-3h16m27-3-7 3 7 3m9-3H42M32 3v6m-4-3 4 4 4-4"
+        stroke="#aa4c24"
+        strokeWidth="2.35"
+      />
+    </svg>
+  );
+}
+
+function Soft() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      fill="none"
+      stroke="#633923"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      viewBox="0 0 64 64"
+    >
+      <path
+        d="m6 48 16-7.5 30.5-.5q6 0 6.2 5c.1 3.3-2.4 5.6-6 5.6H12Q6 51 6 46.1q0-4.7 5.8-4.7h12"
+        fill="#f1c9a4"
+      />
+      <path d="M47 33.4h5.4a4.4 4.4 0 0 1 0 8.8H14a4.4 4.4 0 0 1-.4-8.8h3.2" fill="#fff6ea" />
+      <path
+        d="M49 37.9h4m-41 8.5h9m5 0h25M12 54v2m4-2v3m4-3v2m4-2v3m4-3v2m4-2v3"
+        strokeWidth="1.35"
+      />
+      <path
+        d="M15 37C13 24 18 16 29 11l-1 6 6-8c5-2 11-2 18-3-1 9-4 17-10 22l-8 1 5 2C33 36 26 38 15 37Z"
+        fill="#fffbf4"
+      />
+      <path d="M10 41 45 13m-19 15 1-7m4 4 6-2M20 33l.5-6" stroke="#ac502b" />
+      <path
+        transform="translate(9 14) scale(0.73)"
+        stroke="#ac502b"
+        fill="#f7dfbd"
+        d="M0-7Q.7-.7 6 0Q.7.7 0 7Q-.7.7-6 0Q-.7-.7 0-7Z"
+      />
+      <path
+        transform="translate(54 24) scale(0.66)"
+        stroke="#ac502b"
+        fill="#f7dfbd"
+        d="M0-7Q.7-.7 6 0Q.7.7 0 7Q-.7.7-6 0Q-.7-.7 0-7Z"
+      />
+    </svg>
+  );
+}
+
+function Washer() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      fill="none"
+      stroke="#633923"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      viewBox="0 0 64 64"
+    >
+      <rect x="8" y="6" width="43" height="51" rx="4" fill="#fff6ea" />
+      <path d="M8 19h43M14 11h12v3H14Zm-1 46v2h5v-2m23 0v2h5v-2" fill="#ecc19c" strokeWidth="1.6" />
+      <circle cx="29.5" cy="37" r="14.2" fill="#f1c9a4" />
+      <circle cx="29.5" cy="37" r="10.1" fill="#fff9f0" strokeWidth="1.5" />
+      <path
+        d="M19.5 36q3-3 6.7 0t6.6 0 6.7 0m-18 5q2-1.7 5 0t6 0 5 0M34 13h.3M38 13h.3"
+        stroke="#ac502b"
+        strokeWidth="1.7"
+      />
+      <circle cx="44" cy="12.5" r="2.1" stroke="#ac502b" strokeWidth="1.6" />
+      <path
+        transform="translate(53 26) scale(0.94)"
+        stroke="#ac502b"
+        fill="#f7dfbd"
+        d="M0-7Q.7-.7 6 0Q.7.7 0 7Q-.7.7-6 0Q-.7-.7 0-7Z"
+      />
+      <path
+        transform="translate(57.5 40) scale(0.49)"
+        stroke="#ac502b"
+        fill="#f7dfbd"
+        d="M0-7Q.7-.7 6 0Q.7.7 0 7Q-.7.7-6 0Q-.7-.7 0-7Z"
+      />
+    </svg>
   );
 }
