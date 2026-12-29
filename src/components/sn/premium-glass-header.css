@@ -16,7 +16,7 @@
   grid-template-columns: minmax(88px, 1fr) minmax(0, max-content) 1fr;
   gap: 5px;
 }
-.premium-glass-surface[data-vivellar-white] .premium-header-actions {
+.premium-glass-surface[data-vivellar-white] .premium-glass-content .premium-header-actions {
   justify-self: end;
   gap: 0;
 }
