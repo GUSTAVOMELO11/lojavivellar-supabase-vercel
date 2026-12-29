@@ -1,26 +1,63 @@
 import { preinit } from "react-dom";
 import sectionStyles from "./vivellar-manta-landing.css?url&no-inline";
 
+const AVIF_ASSETS = "/assets/product-pages/manta-v1";
 const ASSETS = "/product-landings/manta-sofa/protetora";
+
+// Explicit widths also work for hidden fabric tabs and offscreen frames,
+// where sizes="auto" may re-request a larger image once the layout box disappears.
+const COMPARISON_SIZES =
+  "(min-width: 1280px) 624px, (min-width: 1024px) calc(54.55vw - 74px), (min-width: 853px) calc(60vw - 19px), calc(100vw - 32px)";
+const PHOTO_SIZES =
+  "(min-width: 1280px) 557px, (min-width: 1024px) calc(48.66vw - 66px), (min-width: 853px) calc(49.06vw - 15px), calc(89.2vw - 28px)";
+
+// Keep the frame painted once loaded, including cached images ready before hydration.
+function markLoaded(image: HTMLImageElement | null) {
+  if (image?.complete) image.dataset.loaded = "";
+}
 
 function MantaPhoto({ name, alt, thumb = false }: { name: string; alt: string; thumb?: boolean }) {
   const path = ASSETS + "/" + name;
   const square = name === "03-dupla-face" || name === "07-patinha";
+  if (thumb) {
+    return (
+      <img
+        src={path + "-160.webp"}
+        width={160}
+        height={square ? 160 : 107}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
+      />
+    );
+  }
+  const comparison = name === "01-antes-e-depois";
+  const widths = comparison
+    ? [480, 640, 720, 800, 960, 1080, 1200]
+    : [480, 640, 720, 960, 1080, 1200];
+  const sizes = comparison ? COMPARISON_SIZES : PHOTO_SIZES;
   return (
-    <img
-      src={path + (thumb ? "-160.webp" : "-720.webp")}
-      srcSet={
-        thumb
-          ? undefined
-          : [480, 720, 1200].map((w) => path + "-" + w + ".webp " + w + "w").join(", ")
-      }
-      sizes={thumb ? undefined : "(min-width: 1024px) 580px, calc(100vw - 32px)"}
-      width={720}
-      height={square ? 720 : 480}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-    />
+    <picture>
+      <source
+        type="image/avif"
+        srcSet={widths.map((w) => `${AVIF_ASSETS}/${name}-${w}.avif ${w}w`).join(", ")}
+        sizes={sizes}
+      />
+      <img
+        src={path + "-720.webp"}
+        srcSet={[480, 720, 1200].map((w) => `${path}-${w}.webp ${w}w`).join(", ")}
+        sizes={sizes}
+        width={720}
+        height={square ? 720 : 480}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
+        ref={markLoaded}
+        onLoad={(event) => markLoaded(event.currentTarget)}
+      />
+    </picture>
   );
 }
 

@@ -1,37 +1,37 @@
 @font-face {
   font-family: KcSerif;
-  src: url("/product-landings/manta-sofa/protetora/fontes/cg600.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/cg600.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: KcSerif;
-  src: url("/product-landings/manta-sofa/protetora/fontes/cg600i.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/cg600i.woff2") format("woff2");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: KcSans;
-  src: url("/product-landings/manta-sofa/protetora/fontes/dm400.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/dm400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: KcSans;
-  src: url("/product-landings/manta-sofa/protetora/fontes/dm500.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/dm500.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: KcSans;
-  src: url("/product-landings/manta-sofa/protetora/fontes/dm600.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/dm600.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: KcSans;
-  src: url("/product-landings/manta-sofa/protetora/fontes/dm700.woff2") format("woff2");
+  src: url("/assets/product-pages/manta-v1/dm700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -101,6 +101,25 @@
   margin: 0;
   border: 0;
   border-radius: 0;
+}
+.vivellar-manta-desc.kc-manta picture {
+  display: contents;
+}
+.vivellar-manta-desc.kc-manta picture img {
+  aspect-ratio: 3 / 2;
+}
+.vivellar-manta-desc.kc-manta .kc-twins img {
+  aspect-ratio: 1;
+}
+/* Reserve the complete frame while offscreen images wait to be painted. */
+.vivellar-manta-desc .kc-photo {
+  aspect-ratio: 3 / 2;
+}
+@media screen {
+  .vivellar-manta-desc
+    :is(.kc-photo, .kc-twins figure > div, .kc-view > div):has(img:not([data-loaded])) {
+    content-visibility: auto;
+  }
 }
 .vivellar-manta-desc.kc-manta svg {
   display: block;
