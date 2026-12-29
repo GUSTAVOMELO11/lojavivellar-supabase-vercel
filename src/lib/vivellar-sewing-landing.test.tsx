@@ -16,18 +16,18 @@ describe("Vivellar sewing landing", () => {
     expect(isVivellarSewingLanding("other-store", id, slug, false)).toBe(false);
   });
 
-  it("keeps the approved headline, five sections and five lightweight arts and a video that does not preload, with no checkout controls", () => {
+  it("keeps the atelier headline, five sections and five lightweight arts and a video that does not preload, with no checkout controls", () => {
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(<VivellarSewingLanding />), "text/html");
-    expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe("Faça pequenas costuras e reparos em casa");
-    expect(doc.querySelector(".hero .copy .lede")?.textContent).toBe("A barra da calça ficou comprida? A costura da camisa abriu? Com a mini máquina de costura da Vivellar, você faz esses pequenos ajustes em calças, camisas e blusas sem precisar levar cada peça pra consertar fora.");
-    expect(doc.querySelector(".hero .copy .lede + p")?.textContent).toBe("São duas velocidades pra costurar no seu ritmo.");
-    expect(Array.from(doc.querySelectorAll(".hero .tags li"), (tag) => tag.textContent)).toEqual(["12 tipos de ponto", "Duas velocidades", "Luz LED"]);
+    expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe("Sua roupa favorita, do seu jeito.");
+    expect(doc.querySelectorAll(".kits b")).toHaveLength(2);
+    expect(doc.querySelectorAll(".bullets dt")).toHaveLength(3);
+    expect(doc.querySelector(".tags")?.textContent).toContain("2 velocidades");
     expect(doc.querySelectorAll(".vivellar-sewing-landing > section")).toHaveLength(5);
     expect(doc.querySelector("h1, a, button, form, script, iframe")).toBeNull();
     expect(doc.body.textContent).toContain("O que vem na caixa");
     expect(doc.images).toHaveLength(5);
-    expect(doc.querySelector(".hero img")).toBeNull();
-    const video = doc.querySelector(".hero video");
+    expect(doc.querySelector(".atelier img")?.getAttribute("width")).toBe("1080");
+    const video = doc.querySelector(".chapter video");
     const videoSrc = "/product-landings/costura/demonstracao-costura.mp4";
     expect(video?.getAttribute("src")).toBe(videoSrc);
     expect(video?.getAttribute("preload")).toBe("none");
