@@ -41,6 +41,7 @@ import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminPixRouteImport } from './routes/_authenticated/admin.pix'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as ApiPublicDialogDispatchRouteImport } from './routes/api/public/dialog-dispatch'
+import { Route as ApiPublicXcodeDispatchRouteImport } from './routes/api/public/xcode-dispatch'
 import { Route as AuthenticatedAdminLojaStoreIdRouteImport } from './routes/_authenticated/admin.loja.$storeId'
 import { Route as AuthenticatedAdminLojasIdRouteImport } from './routes/_authenticated/admin.lojas.$id'
 import { Route as ApiPublicHooksPixWhatsappRouteImport } from './routes/api/public/hooks.pix-whatsapp'
@@ -232,6 +233,11 @@ const ApiPublicDialogDispatchRoute = ApiPublicDialogDispatchRouteImport.update({
   path: '/api/public/dialog-dispatch',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicXcodeDispatchRoute = ApiPublicXcodeDispatchRouteImport.update({
+  id: '/api/public/xcode-dispatch',
+  path: '/api/public/xcode-dispatch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminLojaStoreIdRoute =
   AuthenticatedAdminLojaStoreIdRouteImport.update({
     id: '/loja/$storeId',
@@ -406,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/admin/pix': typeof AuthenticatedAdminPixRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
+  '/api/public/xcode-dispatch': typeof ApiPublicXcodeDispatchRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -463,6 +470,7 @@ export interface FileRoutesByTo {
   '/admin/pix': typeof AuthenticatedAdminPixRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
+  '/api/public/xcode-dispatch': typeof ApiPublicXcodeDispatchRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -523,6 +531,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/pix': typeof AuthenticatedAdminPixRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/api/public/dialog-dispatch': typeof ApiPublicDialogDispatchRoute
+  '/api/public/xcode-dispatch': typeof ApiPublicXcodeDispatchRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/loja/$storeId': typeof AuthenticatedAdminLojaStoreIdRoute
   '/_authenticated/admin/lojas/$id': typeof AuthenticatedAdminLojasIdRoute
@@ -583,6 +592,7 @@ export interface FileRouteTypes {
     | '/admin/pix'
     | '/admin/produtos'
     | '/api/public/dialog-dispatch'
+    | '/api/public/xcode-dispatch'
     | '/admin/'
     | '/admin/loja/$storeId'
     | '/admin/lojas/$id'
@@ -640,6 +650,7 @@ export interface FileRouteTypes {
     | '/admin/pix'
     | '/admin/produtos'
     | '/api/public/dialog-dispatch'
+    | '/api/public/xcode-dispatch'
     | '/admin'
     | '/admin/loja/$storeId'
     | '/admin/lojas/$id'
@@ -699,6 +710,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/pix'
     | '/_authenticated/admin/produtos'
     | '/api/public/dialog-dispatch'
+    | '/api/public/xcode-dispatch'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/loja/$storeId'
     | '/_authenticated/admin/lojas/$id'
@@ -750,6 +762,7 @@ export interface RootRouteChildren {
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   LojaIndexRoute: typeof LojaIndexRoute
   ApiPublicDialogDispatchRoute: typeof ApiPublicDialogDispatchRoute
+  ApiPublicXcodeDispatchRoute: typeof ApiPublicXcodeDispatchRoute
   ApiPublicHooksPixWhatsappRoute: typeof ApiPublicHooksPixWhatsappRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicPagamentosWebhookRoute: typeof ApiPublicPagamentosWebhookRoute
@@ -999,6 +1012,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/dialog-dispatch'
       fullPath: '/api/public/dialog-dispatch'
       preLoaderRoute: typeof ApiPublicDialogDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/xcode-dispatch': {
+      id: '/api/public/xcode-dispatch'
+      path: '/api/public/xcode-dispatch'
+      fullPath: '/api/public/xcode-dispatch'
+      preLoaderRoute: typeof ApiPublicXcodeDispatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/loja/$storeId': {
@@ -1256,6 +1276,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProdutoSlugRoute: ProdutoSlugRoute,
   LojaIndexRoute: LojaIndexRoute,
   ApiPublicDialogDispatchRoute: ApiPublicDialogDispatchRoute,
+  ApiPublicXcodeDispatchRoute: ApiPublicXcodeDispatchRoute,
   ApiPublicHooksPixWhatsappRoute: ApiPublicHooksPixWhatsappRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicPagamentosWebhookRoute: ApiPublicPagamentosWebhookRoute,
