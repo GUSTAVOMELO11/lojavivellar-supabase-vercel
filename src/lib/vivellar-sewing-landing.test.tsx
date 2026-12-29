@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isVivellarSewingLanding, VivellarSewingLanding } from "@/components/sn/VivellarSewingLanding";
+import { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
+import { VivellarSewingLanding } from "@/components/sn/VivellarSewingLanding";
 import { ROOT_STOREFRONT_ID } from "./storefront-urls";
 
 describe("Vivellar sewing landing", () => {
@@ -17,8 +18,13 @@ describe("Vivellar sewing landing", () => {
   });
 
   it("keeps the atelier headline, five sections and five lightweight arts and a video that does not preload, with no checkout controls", () => {
-    const doc = new DOMParser().parseFromString(renderToStaticMarkup(<VivellarSewingLanding />), "text/html");
-    expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe("Sua roupa favorita, do seu jeito.");
+    const doc = new DOMParser().parseFromString(
+      renderToStaticMarkup(<VivellarSewingLanding />),
+      "text/html",
+    );
+    expect(doc.querySelector("#vivellar-costura-inicio")?.textContent).toBe(
+      "Sua roupa favorita, do seu jeito.",
+    );
     expect(doc.querySelectorAll(".kits b")).toHaveLength(2);
     expect(doc.querySelectorAll(".bullets dt")).toHaveLength(3);
     expect(doc.querySelector(".tags")?.textContent).toContain("2 velocidades");
@@ -39,7 +45,7 @@ describe("Vivellar sewing landing", () => {
     expect(statSync("public" + videoSrc).size).toBeLessThan(400_000);
     for (const image of doc.images) {
       const src = image.getAttribute("src")!;
-      expect(src).toMatch(/^\/product-landings\/costura\/[a-z]+-720\.webp\?v=2$/);
+      expect(src).toMatch(/^\/product-landings\/costura\/cacau-[a-z]+-(480|720)\.webp$/);
       expect(image.getAttribute("sizes")).toMatch(/^auto,/);
       const candidates = image.getAttribute("srcset")!.split(", ");
       expect(candidates).toHaveLength(3);

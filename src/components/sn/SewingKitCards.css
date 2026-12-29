@@ -22,7 +22,7 @@
   gap: clamp(7px, 2.8cqi, 12px);
   width: 100%;
   padding: 16px clamp(10px, 4cqi, 18px);
-  border: 1px solid #d5d4d2;
+  border: 1px solid #d9c9bc;
   border-radius: 16px;
   background: #fff;
   color: inherit;
@@ -33,9 +33,9 @@
 }
 
 .sewing-kits__option[aria-pressed="true"] {
-  border-color: #dc5700;
-  box-shadow: inset 0 0 0 1px #dc5700;
-  background: #fff9f4;
+  border-color: #623c30;
+  box-shadow: inset 0 0 0 1px #623c30;
+  background: #fcf6ee;
 }
 
 .sewing-kits__option[aria-disabled="true"] {
@@ -45,7 +45,7 @@
 }
 
 .sewing-kits__option:focus-visible {
-  outline: 2px solid #973900;
+  outline: 2px solid #764632;
   outline-offset: 3px;
 }
 
@@ -56,7 +56,7 @@
   transform: translateY(-55%);
   padding: 4px 12px;
   border-radius: 999px;
-  background: #cf4e00;
+  background: #422320;
   color: white;
   text-transform: uppercase;
   font-size: clamp(10px, 3.2cqi, 12px);
@@ -72,8 +72,8 @@
 }
 
 .sewing-kits__option[aria-pressed="true"] .sewing-kits__dot {
-  border: 2px solid #dc5700;
-  background: #dc5700;
+  border: 2px solid #623c30;
+  background: #623c30;
   box-shadow: inset 0 0 0 3px white;
 }
 

@@ -1,19 +1,19 @@
-import { Scissors, PackageOpen, ListChecks } from "lucide-react";
-import { SewingArt, StitchSample } from "./SewingArt";
+import { Scissors, PackageOpen, ListChecks, Spool, Gauge, Lightbulb } from "lucide-react";
+import { StitchSample } from "./SewingArt";
 import { VivellarLazyDemo } from "./VivellarLazyDemo";
 import { preinit } from "react-dom";
 import sectionStyles from "./vivellar-sewing-landing.css?url&no-inline";
-
-export { isVivellarSewingLanding } from "@/lib/vivellar-editorial-matches";
 
 const ART_SIZES =
   "auto, (min-width: 1280px) 590px, (min-width: 1024px) calc(54vw - 86px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 32px)";
 
 function sewingArtSources(name: string, width: number) {
-  const path = `/product-landings/costura/${name}`;
+  const path = `/product-landings/costura/cacau-${name}`;
+  const medium = width === 1080 ? 720 : 480;
+  const small = width === 1080 ? 480 : 320;
   return {
-    src: `${path}-720.webp?v=2`,
-    srcSet: `${path}-480.webp?v=2 480w, ${path}-720.webp?v=2 720w, ${path}.webp?v=2 ${width}w`,
+    src: `${path}-${medium}.webp`,
+    srcSet: `${path}-${small}.webp ${small}w, ${path}-${medium}.webp ${medium}w, ${path}.webp ${width}w`,
     sizes: ART_SIZES,
   };
 }
@@ -33,89 +33,88 @@ export function VivellarSewingLanding() {
         <h2 id="vivellar-costura-inicio">
           Sua roupa favorita, <em>do seu jeito.</em>
         </h2>
-        <p>
-          Faça a barra da calça, feche uma costura aberta ou crie uma capa de almofada com a mini
-          máquina de costura Vivellar.
-        </p>
         <img
           {...sewingArtSources("atelie", 1080)}
           width="1080"
           height="720"
           loading="lazy"
           decoding="async"
-          alt="Mini máquina de costura branca e lilás sobre uma bancada com tecido terracota."
+          alt="Mini máquina de costura branca e lilás em uma bancada de madeira com tecido marrom."
         />
+        <p>
+          Com a mini máquina de costura Vivellar, você ajusta a barra da calça, recupera uma camisa
+          ou cria uma capa de almofada em casa.
+        </p>
         <ul className="tags">
           <li>
-            <SewingArt kind="spool" />
+            <Spool aria-hidden />
             12 pontos
           </li>
           <li>
-            <SewingArt kind="speed" />2 velocidades
+            <Gauge aria-hidden />2 velocidades
           </li>
           <li>
-            <SewingArt kind="light" />
+            <Lightbulb aria-hidden />
             Luz LED
           </li>
         </ul>
       </section>
-      <section className="chapter">
+      <section className="chapter demo">
         <div className="label">01 &nbsp; Demonstração</div>
         <h3>Costure no seu ritmo</h3>
         <p>
-          Comece na velocidade baixa para guiar o tecido com calma. Quando ganhar confiança,
-          experimente a velocidade alta nos trechos retos.
+          Teste o ponto em um retalho na velocidade baixa. Quando estiver à vontade, use a
+          velocidade alta nos trechos retos.
         </p>
         <figure>
           <VivellarLazyDemo
             videoUrl="/product-landings/costura/demonstracao-costura.mp4"
             videoLabel="Demonstração da mini máquina costurando tecidos verde e preto"
           />
-          <figcaption>Veja a agulha em movimento e acompanhe a formação dos pontos.</figcaption>
+          <figcaption>Veja como a máquina costura o tecido.</figcaption>
         </figure>
       </section>
       <section className="chapter samples">
         <div className="label">02 &nbsp; Guia de pontos</div>
         <h3>Qual ponto usar?</h3>
         <p>
-          Gire o seletor para escolher entre os 12 padrões. Veja três maneiras de dar acabamento às
-          suas peças.
+          Gire o seletor para escolher entre 12 tipos de ponto. Aqui vão três ideias para começar.
         </p>
+        <figure className="art">
+          <img
+            {...sewingArtSources("pontos", 600)}
+            width="600"
+            height="600"
+            alt="Amostras de pontos em linha clara sobre tecido marrom."
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
         <dl className="bullets">
           <div>
             <dt>
               <StitchSample kind="straight" />
               Ponto reto
             </dt>
-            <dd>Para unir tecidos e refazer uma costura que soltou.</dd>
+            <dd>Feche a costura que abriu na lateral da camisa.</dd>
           </div>
           <div>
             <dt>
               <StitchSample kind="zigzag" />
               Zigue-zague
             </dt>
-            <dd>Para dar acabamento às bordas.</dd>
+            <dd>Dê acabamento à borda de um tecido que desfia.</dd>
           </div>
           <div>
             <dt>
               <StitchSample kind="loop" />
               Pontos decorativos
             </dt>
-            <dd>Para personalizar uma peça com detalhes visíveis.</dd>
+            <dd>Faça uma faixa de detalhes na capa de uma almofada.</dd>
           </div>
         </dl>
-        <figure className="art">
-          <img
-            {...sewingArtSources("pontos", 940)}
-            width="940"
-            height="940"
-            alt="Seletor de pontos da máquina e exemplos ilustrados de costura reta, zigue-zague e pontos decorativos em tecido lilás."
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
       </section>
-      <section className="chapter">
+      <section className="chapter practice">
         <div className="label">03 &nbsp; Na prática</div>
         <h3>Da manga à barra da calça</h3>
         <p>
@@ -125,49 +124,48 @@ export function VivellarSewingLanding() {
         <div className="visual-duo">
           <figure className="art">
             <img
-              {...sewingArtSources("recursos", 1000)}
-              width="1000"
-              height="1000"
-              alt="Quatro detalhes da máquina: gaveta para acessórios, iluminação LED, pontos decorativos e braço livre."
+              {...sewingArtSources("recursos", 600)}
+              width="600"
+              height="600"
+              alt="Detalhe da agulha e do calcador sobre tecido claro."
               loading="lazy"
               decoding="async"
             />
+            <figcaption>Área iluminada</figcaption>
           </figure>
           <figure className="art">
             <img
-              {...sewingArtSources("detalhes", 1000)}
-              width="1000"
-              height="1000"
-              alt="Área da bobina em detalhe e exemplo ilustrativo de costura em tecido."
+              {...sewingArtSources("detalhes", 600)}
+              width="600"
+              height="600"
+              alt="Barra de jeans com pesponto, tesoura e fita métrica."
               loading="lazy"
               decoding="async"
             />
+            <figcaption>Barra pronta</figcaption>
           </figure>
         </div>
       </section>
-      <section className="chapter">
+      <section className="chapter guide">
         <div className="label">04 &nbsp; Antes de escolher</div>
-        <h3>Conheça a sua máquina</h3>
+        <h3>Seu cantinho de costura</h3>
         <p>
-          Localize o botão de retrocesso para reforçar o início e o fim da costura. Guarde as
-          bobinas e os acessórios menores na gaveta da base.
+          A máquina é portátil e bivolt. A gaveta na base guarda bobinas e pequenos acessórios para
+          deixar a bancada livre.
         </p>
         <figure className="art">
           <img
-            {...sewingArtSources("guia", 1000)}
-            width="1000"
-            height="1000"
-            alt="Ilustração da máquina com detalhes do enchedor de bobina, seletor de pontos, retrocesso, lâmpada, gaveta e controles de velocidade."
+            {...sewingArtSources("guia", 600)}
+            width="600"
+            height="600"
+            alt="Vista frontal da mini máquina com seletor de pontos e controle de velocidade."
             loading="lazy"
             decoding="async"
           />
         </figure>
         <aside className="kits">
           <h4>Qual kit combina com você?</h4>
-          <p>
-            Os dois incluem uma máquina. A diferença está na quantidade de peças do kit de
-            acessórios.
-          </p>
+          <p>A máquina é a mesma nos dois kits. Escolha a quantidade de acessórios.</p>
           <div>
             <span>
               <b>42 peças</b>Para começar
@@ -233,13 +231,11 @@ export function VivellarSewingLanding() {
             <ul className="box">
               <li>
                 <strong>01</strong>
-                <span>Máquina de Costura Multifuncional com 12 Pontos Bivolt</span>
+                <span>Mini máquina de costura bivolt com 12 pontos</span>
               </li>
               <li>
                 <strong>01</strong>
-                <span>
-                  Pedal de acionamento para maior praticidade e controle durante a costura
-                </span>
+                <span>Pedal de acionamento</span>
               </li>
               <li>
                 <strong>01</strong>
