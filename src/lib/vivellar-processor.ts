@@ -16,7 +16,8 @@ function variants(name: string, widths = [480, 800]) {
   const srcSet = widths.map(width => `${DIRECTORY}/${name}-${width}.webp ${width}w`).join(", ");
   return {
     image: { src: medium, srcSet, sizes: GALLERY_SIZES },
-    thumb: { src: thumb, srcSet: `${thumb} 160w, ${medium} 480w`, sizes: THUMB_SIZES },
+    // Keep the strip and unopened slides on the same small file, including high-DPR phones.
+    thumb: { src: thumb, srcSet: `${thumb} 160w`, sizes: THUMB_SIZES },
   };
 }
 
