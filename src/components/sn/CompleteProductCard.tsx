@@ -6,9 +6,12 @@ import type { CompleteCardStyle } from '@/lib/home-sections';
 import { CARD_SHADOWS, cardPricing, resolveCompleteCard } from '@/lib/product-card';
 import { shownRating, shownReviews, type StoreSettings } from '@/lib/product-types';
 import type { HomeProduct } from './SnHome';
+import { HeaderShoppingIcon } from './HeaderIcons';
 import { PixIcon } from './PixIcon';
 import { useProductCardCart } from './useProductCardCart';
 import { responsiveImage } from '@/lib/media-url';
+import { premiumHeaderConfig } from '@/lib/header-premium';
+import { ROOT_STOREFRONT_ID } from '@/lib/storefront-urls';
 
 function Stars({ value }: { value: number }) {
   return <span className="flex" aria-hidden>{[0, 1, 2, 3, 4].map(i => {
@@ -27,6 +30,8 @@ function Stars({ value }: { value: number }) {
 export function CompleteProductCard({ product, store, style, compare = true, discount = true, preview = false, imageSizes }: {
   product: HomeProduct; store?: StoreSettings | undefined; style?: CompleteCardStyle | undefined; compare?: boolean | undefined; discount?: boolean | undefined; preview?: boolean | undefined; imageSizes?: string | undefined;
 }) {
+  // All Vivellar collections, including those without a custom home section, share this card.
+  const shelf = store?.id === ROOT_STOREFRONT_ID;
   const c = resolveCompleteCard(style);
   const { addToCart, loading } = useProductCardCart(product.slug, preview);
   const image = product.media?.find(m => m.type === 'image')?.url;
@@ -39,6 +44,7 @@ export function CompleteProductCard({ product, store, style, compare = true, dis
   const btnColor = c.button_color || accent;
 
   const vars = {
+    '--shelf-cart': shelf ? premiumHeaderConfig(store.header, store.id).cart_color : undefined,
     '--cc-bg': c.bg || 'var(--card)', '--cc-border': c.border || 'color-mix(in oklab, var(--sn-line) 70%, transparent)',
     '--cc-border-w': `${c.border_width}px`, '--cc-radius': `${c.radius}px`, '--cc-shadow': CARD_SHADOWS[c.shadow], '--cc-pad': `${c.padding}px`,
     '--cc-accent': accent, '--cc-title': c.title_color || 'var(--foreground)', '--cc-compare': c.compare_color || 'var(--muted-foreground)',
@@ -51,26 +57,26 @@ export function CompleteProductCard({ product, store, style, compare = true, dis
     '--cc-btn-font-m': `${c.button_font_size}px`, '--cc-btn-font-d': `${c.button_font_size}px`,
   } as CSSProperties;
 
-  return <div className="complete-card" style={vars} data-card-model="model4" data-card-finish={c.finish}>
+  return <div className="complete-card" style={vars} data-vivellar-card={shelf || undefined} data-card-model="model4" data-card-finish={shelf ? 'standard' : c.finish}>
     <Link to="/produto/$slug" params={{ slug: product.slug }} className="complete-card__link">
       <div className="complete-card__media">
         {image && <img {...responsiveImage(image, imageSizes)} alt={product.title} loading="lazy" className="size-full object-contain" />}
-        {discount && c.badge_show && off !== null && <span className="complete-card__badge" aria-label={`${off}% de desconto`}>{c.badge_format === 'arrow' ? <><ArrowDown size={12} strokeWidth={2.7} aria-hidden /><span>{off}%</span></> : `-${off}%`}</span>}
+        {discount && c.badge_show && off !== null && <span className="complete-card__badge" aria-label={`${off}% de desconto`}>{!shelf && c.badge_format === 'arrow' ? <><ArrowDown size={12} strokeWidth={2.7} aria-hidden /><span>{off}%</span></> : `-${off}%`}</span>}
       </div>
       <p data-product-title className="complete-card__title">{product.title}</p>
-      {c.rating_show && rating > 0 && <p className="complete-card__rating" aria-label={`Nota ${rating.toFixed(1)} de 5, ${reviews.count} ${reviews.label}`}>
-        <Stars value={rating} /><span>{rating.toFixed(1)} ({reviews.count})</span>
+      {c.rating_show && (shelf || rating > 0) && <p className="complete-card__rating" aria-label={rating > 0 ? `Nota ${rating.toFixed(1)} de 5, ${reviews.count} ${reviews.label}` : `${reviews.count} ${reviews.label}`}>
+        <Stars value={rating} /><span>{!shelf && `${rating.toFixed(1)} `}({reviews.count})</span>
       </p>}
       <div className="complete-card__prices">
-        {compare && <p className="complete-card__compare">{old !== null ? brl(old) : ''}</p>}
+        {compare && (!shelf || old !== null) && <p className="complete-card__compare">{old !== null ? brl(old) : ''}</p>}
         <p data-price className="complete-card__price">{brl(product.price)}</p>
-        {c.pix_show && pixCents !== null && <p className="complete-card__pix"><PixIcon size={16} color="currentColor" /><span data-price>{brl(pixCents / 100)} no Pix</span></p>}
+        {!shelf && c.pix_show && pixCents !== null && <p className="complete-card__pix"><PixIcon size={16} color="currentColor" /><span data-price>{brl(pixCents / 100)} no Pix</span></p>}
       </div>
     </Link>
     {c.button_show && <div className="complete-card__action mt-auto">
       <button type="button" className="complete-card__button" onClick={addToCart} aria-busy={loading} aria-label={`${c.button_label}: ${product.title}`}>
-        {loading ? <Loader2 className="size-[1.25em] shrink-0 animate-spin" aria-hidden /> : <ShoppingCart className="size-[1.25em] shrink-0" aria-hidden />}
-        <span className="truncate">{c.button_label}</span>
+        {loading ? <Loader2 className="size-[1.25em] shrink-0 animate-spin" aria-hidden /> : shelf ? <HeaderShoppingIcon storeId={store.id} /> : <ShoppingCart className="size-[1.25em] shrink-0" aria-hidden />}
+        {!shelf && <span className="truncate">{c.button_label}</span>}
       </button>
     </div>}
   </div>;
