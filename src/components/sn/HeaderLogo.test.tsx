@@ -36,6 +36,8 @@ describe('Vivellar storefront header logo delivery', () => {
     expect(img).toHaveAttribute('src', '/assets/vivellar-bicolor.svg');
     expect(img).toHaveAttribute('fetchpriority', 'high');
     expect(img).toHaveAttribute('loading', 'eager');
+    expect(img).toHaveAttribute("width", "480");
+    expect(img).toHaveAttribute("height", "97");
     expect(img).not.toHaveAttribute('srcset');
     expect(img.parentElement?.style.getPropertyValue('--header-logo-mobile')).toBe('126px');
     expect(img.parentElement?.style.getPropertyValue('--header-logo-desktop')).toBe('232px');
@@ -47,6 +49,8 @@ describe('Vivellar storefront header logo delivery', () => {
     expect(screen.getByRole('img')).not.toHaveAttribute('fetchpriority');
     rerender(<HeaderLogo store={{ ...store, logo_url: '/new-logo.webp' }} />);
     expect(screen.getByRole('img')).toHaveAttribute('src', '/new-logo.webp');
+    expect(screen.getByRole("img")).not.toHaveAttribute("width");
+    expect(screen.getByRole("img")).not.toHaveAttribute("height");
     rerender(<HeaderLogo store={{ ...store, logo_url: null }} />);
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('Vivellar')).toBeInTheDocument();

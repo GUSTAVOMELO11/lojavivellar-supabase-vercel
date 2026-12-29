@@ -4,6 +4,9 @@ import type { NcResolved } from "@/lib/new-checkout";
 import { NcSection, ncHeading } from "./NcParts";
 import "./checkout-header-finish.css";
 import { HeaderGradientLine } from "@/components/sn/HeaderGradientLine";
+import { isVivellarLogo } from "@/lib/storefront-header-logo";
+import checkoutLogo from "@/assets/storefront-logos/vivellar-checkout.svg?url&inline";
+
 export function NcHeader({
   cfg,
   logo,
@@ -23,6 +26,8 @@ export function NcHeader({
   const SealIcon = lock ? LockKeyhole : ShieldCheck;
   const [sealTitle, ...sealLines] = (h.security_text.trim() || (lock ? "Pagamento\n100% seguro" : "Compra segura")).split(/\r?\n/);
   if (!h.visible) return null;
+  // Bundle the white mark with checkout so it needs no second request after cart loading.
+  const useStaticLogo = isVivellarLogo(storeId, logo, "checkout");
   return (
     <NcSection cfg={cfg} k="header">
       <header
@@ -42,7 +47,12 @@ export function NcHeader({
             }
           >
             {logo ? (
-              <img src={logo} alt={name} />
+              <img
+                src={useStaticLogo ? checkoutLogo : logo}
+                alt={name}
+                width={useStaticLogo ? 2170 : undefined}
+                height={useStaticLogo ? 725 : undefined}
+              />
             ) : (
               <span style={{ ...ncHeading, color: textColor }}>{name}</span>
             )}

@@ -4,7 +4,40 @@ import { newCheckoutSchema, resolveNewCheckout } from "@/lib/new-checkout";
 import { NcHeader } from "./NcHeader";
 import { NcNotice } from "./NcNotice";
 import { prepareCheckoutHeader } from "@/lib/checkout-header-finish";
+import { ROOT_STOREFRONT_ID } from "@/lib/storefront-urls";
+
 afterEach(cleanup);
+describe("Vivellar checkout logo", () => {
+  const file = "0436fec3-bbcb-41bc-b691-34a01725bcbd.png";
+  const media = `/api/public/media/${file}`;
+  const signed = `https://vqmyqhkkyfunzzyanjft.supabase.co/storage/v1/object/sign/product-images/${file}?token=test`;
+  const cfg = resolveNewCheckout({ header: { logo_width_mobile: 173, logo_width_desktop: 141 } });
+
+  it.each([media, signed])("embeds the current white logo with its original geometry", (logo) => {
+    render(<NcHeader cfg={cfg} storeId={ROOT_STOREFRONT_ID} logo={logo} name="Vivellar" />);
+    const img = screen.getByRole("img", { name: "Vivellar" });
+    expect(img.getAttribute("src")).toMatch(/^data:image\/svg\+xml/);
+    expect(img).toHaveAttribute("width", "2170");
+    expect(img).toHaveAttribute("height", "725");
+    const row = img.closest(".nc-header-inner");
+    expect(row).toHaveStyle({ "--nc-logo-m": "173px", "--nc-logo-d": "141px" });
+  });
+
+  it.each([
+    ["another-store", signed],
+    [ROOT_STOREFRONT_ID, "/new-upload.png"],
+    [ROOT_STOREFRONT_ID, signed + "&width=480"],
+    [ROOT_STOREFRONT_ID, signed.replace("vqmyqhkkyfunzzyanjft", "other")],
+    [ROOT_STOREFRONT_ID, "/api/public/media/3ca44ae5-d9e1-44ad-ab34-752138dcf3a2.webp"],
+  ])("leaves other logo sources and sizes intact", (storeId, logo) => {
+    render(<NcHeader cfg={cfg} storeId={storeId} logo={logo} name="Store" />);
+    const img = screen.getByRole("img");
+    expect(img).toHaveAttribute("src", logo);
+    expect(img).not.toHaveAttribute("width");
+    expect(img).not.toHaveAttribute("height");
+  });
+});
+
 describe("checkout header seal and notice", () => {
   it("renders the optional payment lock with two separate lines and preserves the logo", () => {
     const raw = newCheckoutSchema.parse({ header: { security_visible: true, security_icon: "lock", security_text: "PAGAMENTO\n100% SEGURO", height: 76 } });
