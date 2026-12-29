@@ -80,9 +80,12 @@ export function SnHeaderPremium({
       {cfg.surface === "luminous" && <span className="premium-header-shine" aria-hidden="true" />}
       <header
         data-store-palette={store.home?.palette_version}
-        className="premium-header-shell premium-glass-content mx-auto max-w-[1200px] px-[15px] pb-[10px]"
+        className={`premium-header-shell premium-glass-content mx-auto max-w-[1200px] px-[15px] ${cfg.white_header && !cfg.show_search ? "" : "pb-[10px]"}`}
       >
-        <div className="premium-header-row flex items-center gap-3">
+        <div
+          className="premium-header-row flex items-center gap-3"
+          data-balanced-logo={(cfg.white_header && cfg.logo_position === "center") || undefined}
+        >
           <Button
             variant="ghost"
             size="icon"
@@ -122,7 +125,7 @@ export function SnHeaderPremium({
                   search={storeTrackingSearch(store.slug)}
                   aria-label="Rastrear pedido"
                 >
-                  <HeaderTrackingIcon size={22} strokeWidth={1.9} />
+                  <HeaderTrackingIcon storeId={store.id} size={22} strokeWidth={1.9} />
                 </Link>
               </Button>
             )}

@@ -14,7 +14,7 @@ export function prepareVivellarHeader<T extends Pick<StoreSettings, 'id' | 'head
   if (store.id !== ROOT_STOREFRONT_ID) return store;
   const { premium, ticker } = store.header ?? {};
   const updateTicker = ticker && ticker.color_version !== 1;
-  const updateCart = premium?.cart_icon_version !== 1;
+  const updateCart = premium?.cart_icon_version !== 2;
   if (premium?.color_version === 1 && !updateTicker && !updateCart) return store;
 
   const header = { ...store.header };
@@ -47,11 +47,11 @@ export function prepareVivellarHeader<T extends Pick<StoreSettings, 'id' | 'head
     };
     delete header.premium.background_end;
   }
-  // Hide only the header tracking shortcut and keep the requested orange cart.
-  // The menu links and the tracking route are unaffected; later editor choices win.
+  // Replace the account detour with direct tracking once, including v1 drafts.
   if (updateCart) {
     header.premium = {
-      ...header.premium, cart_icon_version: 1, show_tracking: false,
+      ...header.premium, cart_icon_version: 2, logo_position: 'center',
+      show_tracking: true, show_account: false, show_cart: true,
       ...(header.premium?.surface === 'luminous' ? { luminous_cart_color: VIVELLAR_ORANGE } : { cart_color: VIVELLAR_ORANGE }),
     };
   }

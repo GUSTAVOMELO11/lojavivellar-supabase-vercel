@@ -65,17 +65,17 @@ function HeaderMock({ store, device }: { store: StoreLike; device: Device }) {
     const referenceDesktop = desktop && cfg.desktop_layout === "reference";
     const glass = cfg.surface !== "classic";
     const Leading = COLLECTION_ICONS[cfg.search_leading_icon]?.Icon;
-    const soft = { background: "transparent", boxShadow: "none", width: glass ? 44 : 38, height: glass ? 44 : 38, borderRadius: 10 };
+    const soft = cfg.white_header ? undefined : { background: "transparent", boxShadow: "none", width: glass ? 44 : 38, height: glass ? 44 : 38, borderRadius: 10 };
     return (
       <div className="premium-header-preview premium-glass-surface font-sn-body" data-store-id={store.id} data-header-surface={cfg.surface} data-vivellar-white={cfg.white_header || undefined} data-header-gradient={cfg.background_image ? 'true' : undefined} data-logo-glow={cfg.logo_glow ? 'true' : undefined} style={{ "--premium-bg": cfg.background, "--premium-background-image": cfg.background_image, "--premium-logo-filter": cfg.logo_filter, background: glass ? undefined : cfg.background, backgroundImage: cfg.background_image, color: cfg.icon_color } as CSSProperties}>
         {cfg.surface === 'luminous' && <span className="premium-header-shine" aria-hidden="true" />}
-        <div className={`premium-glass-content ${wrap} px-[15px] ${glass ? referenceDesktop ? 'pt-2' : 'pb-4 pt-2' : 'pb-[10px]'}`}>
-          <div className={referenceDesktop ? "grid grid-cols-[1fr_auto_1fr] items-center gap-6" : "flex items-center gap-3"} style={{ height: cfg.row_height + (referenceDesktop ? 48 : 0) }}>
+        <div className={`premium-glass-content ${wrap} px-[15px] ${glass ? referenceDesktop ? 'pt-2' : 'pb-4 pt-2' : cfg.white_header && !cfg.show_search ? '' : 'pb-[10px]'}`}>
+          <div data-balanced-logo={(cfg.white_header && !referenceDesktop && cfg.logo_position === "center") || undefined} className={referenceDesktop ? "grid grid-cols-[1fr_auto_1fr] items-center gap-6" : "flex items-center gap-3"} style={{ height: cfg.row_height + (referenceDesktop ? 48 : 0) }}>
             {!referenceDesktop && <HeaderMenuIcon storeId={store.id} size={22} strokeWidth={1.9} className="shrink-0" />}
             <div data-header-logo className={`flex min-w-0 flex-1 ${referenceDesktop ? "col-start-2 justify-center" : cfg.logo_position === "center" ? "justify-center" : ""}`} style={{ filter: cfg.surface === 'luminous' && cfg.tint_logo && !cfg.logo_glow ? cfg.logo_filter : undefined }}><MockLogo store={store} height={h.logo_size ?? 28} device={device} center={referenceDesktop || cfg.logo_position === "center"} /></div>
-            <div className={`flex shrink-0 items-center gap-1.5 ${referenceDesktop ? "col-start-3 justify-self-end" : ""}`}>
+            <div className={`premium-header-actions flex shrink-0 items-center gap-1.5 ${referenceDesktop ? "col-start-3 justify-self-end" : ""}`}>
               {referenceDesktop && cfg.show_search && <Search size={21} strokeWidth={1.9} />}
-              {cfg.show_tracking && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={soft}><HeaderTrackingIcon size={22} strokeWidth={1.9} /></span>}
+              {cfg.show_tracking && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={soft}><HeaderTrackingIcon storeId={store.id} size={22} strokeWidth={1.9} /></span>}
               {cfg.show_account && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={soft}><UserRound size={21} strokeWidth={1.9} /></span>}
               {cfg.show_cart && <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px]" style={{ ...soft, color: cfg.cart_color }}><HeaderShoppingIcon storeId={store.id} size={21} strokeWidth={1.9} /></span>}
             </div>

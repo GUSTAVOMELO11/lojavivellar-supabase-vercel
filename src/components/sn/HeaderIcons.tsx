@@ -32,8 +32,28 @@ export function HeaderMenuIcon({ storeId, size = 22, strokeWidth = 1.9, ...props
   );
 }
 
-/** Ícone minimalista de caminhão para rastreio de pedido. */
-export function HeaderTrackingIcon({ size = 22, strokeWidth = 1.9, ...props }: HeaderIconProps) {
+/** A Vivellar usa o pacote com marcador de localização. */
+export function HeaderTrackingIcon({ storeId, size = 22, strokeWidth = 1.9, ...props }: HeaderIconProps & { storeId?: string | undefined }) {
+  if (storeId === ROOT_STOREFRONT_ID) {
+    return (
+      <svg
+        width={size + 2}
+        height={size + 2}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        {...props}
+      >
+        <path d="M11.5 20.5 2 15.7V6l9-4.5L20 6v3M2 6l9 4.5L20 6M11 10.5v9.7M6.5 8.2l9-4.5M6.5 8.2v3" />
+        <path d="M22.6 15.1c0 3-4.7 7.6-4.7 7.6s-4.7-4.6-4.7-7.6a4.7 4.7 0 1 1 9.4 0Z" fill="currentColor" stroke="none" />
+        <circle cx="17.9" cy="15" r="1.8" fill="white" stroke="none" />
+      </svg>
+    );
+  }
   return (
     <svg
       width={size}
@@ -77,7 +97,7 @@ export function HeaderBagIcon({ size = 21, strokeWidth = 1.9, ...props }: Header
   );
 }
 
-/** Carrinho de compras da Vivellar: cesta inclinada, base e rodas sólidas. */
+/** Sacola preenchida da Vivellar com alça em negativo. */
 export function HeaderShoppingIcon({ storeId, size = 21, strokeWidth = 1.9, ...props }: HeaderIconProps & { storeId?: string | undefined }) {
   if (storeId !== ROOT_STOREFRONT_ID) return <HeaderBagIcon size={size} strokeWidth={strokeWidth} {...props} />;
   return (
@@ -94,10 +114,12 @@ export function HeaderShoppingIcon({ storeId, size = 21, strokeWidth = 1.9, ...p
       aria-hidden="true"
       {...props}
     >
-      <path d="M1.9 3.2 5.8 6.6 5.2 18.2H20" />
-      <path d="M5.8 7H22L19 14.2H5.4" />
-      <circle cx="6.7" cy="21.1" r="1.45" fill="currentColor" stroke="none" />
-      <circle cx="18.9" cy="21.1" r="1.45" fill="currentColor" stroke="none" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M6.2 3.5h11.6a2.7 2.7 0 0 1 2.7 2.4l1.6 12.9a2.8 2.8 0 0 1-2.8 3.2H4.7a2.8 2.8 0 0 1-2.8-3.2L3.5 5.9a2.7 2.7 0 0 1 2.7-2.4Z"
+      />
+      <path d="M8 6.5v.75a4 4 0 0 0 8 0V6.5" stroke="white" />
     </svg>
   );
 }

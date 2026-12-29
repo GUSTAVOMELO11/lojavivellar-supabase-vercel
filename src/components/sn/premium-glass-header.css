@@ -10,6 +10,46 @@
   text-shadow: none;
 }
 
+/* Reserve equal space for the menu and the two 44px actions around the logo. */
+.premium-glass-surface[data-vivellar-white] [data-balanced-logo] {
+  display: grid;
+  grid-template-columns: minmax(88px, 1fr) minmax(0, max-content) 1fr;
+  gap: 5px;
+}
+.premium-glass-surface[data-vivellar-white] .premium-header-actions {
+  justify-self: end;
+  gap: 0;
+}
+.premium-header[data-vivellar-white] .premium-menu {
+  width: 44px;
+  height: 44px;
+  margin-left: -11px;
+}
+.premium-glass-surface[data-vivellar-white] .premium-header-actions > :is(.premium-soft, span) {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 11%, white) content-box;
+}
+.premium-header[data-vivellar-white] .premium-header-actions .premium-soft:hover {
+  background: color-mix(in srgb, currentColor 18%, white) content-box;
+  transform: none;
+}
+.premium-glass-surface[data-vivellar-white] .premium-header-actions svg {
+  width: 24px;
+  height: 24px;
+}
+.premium-header[data-vivellar-white] .premium-cart-count {
+  top: -2px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  background: var(--premium-cart-ink);
+  color: white;
+}
+
 /* Full-width glass surface. Keep filters on a decorative layer so fixed drawers
    and dialogs retain the viewport as their containing block. */
 :is(.premium-header, .premium-header-preview, .nc-header).premium-glass-surface:is([data-header-surface="glass"], [data-header-surface="luminous"]) {
