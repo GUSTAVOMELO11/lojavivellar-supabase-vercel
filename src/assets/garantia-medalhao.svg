@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240" width="240" height="240" stroke-linejoin="round">
+  <defs>
+    <path id="seal" d="M120 9C135 9 136 27 156 26C174 25 183 21 190 41C198 66 230 54 225 85C220 115 248 125 225 148C205 166 228 196 195 202C168 206 174 239 143 230Q120 222 97 230C68 240 72 207 45 202C8 196 40 172 14 151C-8 130 20 118 14 93C4 57 32 71 43 44C51 21 58 26 77 26C99 26 105 9 120 9Z"/>
+    <path id="shield" d="M121 64Q147 80 178 84V119C178 158 154 181 121 199C92 184 63 159 63 119V84Q94 80 121 64Z"/>
+    <path id="tick" d="M89 130Q94 123 99 128L115 143L151 105Q155 100 160 105L161 106Q165 110 161 114L120 157Q115 163 109 157L89 137Q86 134 89 130Z"/>
+    <linearGradient id="depth" x2=".4" y2=".8">
+      <stop stop-color="#f89a25"/><stop offset=".48" stop-color="#ffc06b"/><stop offset="1" stop-color="#903804"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".45" y2=".88">
+      <stop stop-color="#fff4b2"/><stop offset=".38" stop-color="#ffb240"/><stop offset=".69" stop-color="#f89c33"/><stop offset="1" stop-color="#e27914"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".41" y2=".9">
+      <stop stop-color="#fff"/><stop offset=".29" stop-color="#fffdf6"/><stop offset=".58" stop-color="#ffecac"/><stop offset=".8" stop-color="#ffcb78"/><stop offset="1" stop-color="#ffb443"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="0" cy=".48" r=".92">
+      <stop stop-color="#ffb156"/><stop offset=".36" stop-color="#f39439"/><stop offset=".75" stop-color="#db7015"/><stop offset="1" stop-color="#b65208"/>
+    </radialGradient>
+    <radialGradient id="face" cx=".2" cy=".28" r=".83">
+      <stop stop-color="#f7ad5a"/><stop offset=".33" stop-color="#e88f39"/><stop offset=".61" stop-color="#bc550b"/><stop offset=".82" stop-color="#843303"/><stop offset="1" stop-color="#b4520a"/>
+    </radialGradient>
+    <linearGradient id="inlay" x1=".2" y1=".29" x2=".75" y2=".84">
+      <stop stop-color="#f4a553"/><stop offset=".21" stop-color="#e58a34"/><stop offset=".54" stop-color="#bb560b"/><stop offset=".85" stop-color="#853200"/><stop offset="1" stop-color="#933e06"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".51" y2=".95">
+      <stop stop-color="#fff"/><stop offset=".28" stop-color="#fff3d7"/><stop offset=".48" stop-color="#ffd496"/><stop offset=".76" stop-color="#f8ab4e"/><stop offset="1" stop-color="#d97220"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1=".2" x2=".88" y2=".83">
+      <stop stop-color="#fff7dc"/><stop offset=".52" stop-color="#ffc982"/><stop offset="1" stop-color="#ef8724"/>
+    </linearGradient>
+    <linearGradient id="gleam" x2=".98" y2=".18">
+      <stop stop-color="#d35100" stop-opacity=".16"/><stop offset=".37" stop-color="#fff1b8" stop-opacity="0"/><stop offset=".42" stop-color="#ffdc8d" stop-opacity=".34"/><stop offset=".49" stop-color="#ffac31" stop-opacity="0"/><stop offset=".7" stop-color="#762309" stop-opacity=".12"/><stop offset=".75" stop-color="#ffb562" stop-opacity=".14"/><stop offset=".79" stop-color="#ffe29f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <use xlink:href="#seal" y="1" stroke="#1f0600" stroke-width="9"/>
+  <use xlink:href="#seal" y="1.5" stroke="url(#depth)" stroke-width="7"/>
+  <use xlink:href="#seal" stroke="url(#edge)" stroke-width="6"/>
+  <use xlink:href="#seal" fill="url(#gold)"/>
+  <use xlink:href="#seal" stroke="url(#shine)" stroke-width="2.8" fill="url(#gleam)" filter="url(#glow)"/>
+  <use xlink:href="#seal" stroke="url(#shine)" stroke-width="1.5" fill="none"/>
+  <circle cx="119" cy="125" r="90" fill="url(#face)" stroke="url(#edge)" stroke-width="4"/>
+  <circle cx="119" cy="125" r="90" fill="none" stroke="url(#shine)" stroke-width="1.8"/>
+  <circle cx="119" cy="125" r="87.8" fill="none" stroke="#862b04" opacity=".74" stroke-width="1.45"/>
+  <use xlink:href="#shield" x="2" y="5" stroke="#481400" stroke-width="9" filter="url(#soft)" opacity=".74"/>
+  <use xlink:href="#shield" stroke="#802b00" stroke-width="8.6" y="1.6" x=".6" fill="url(#inlay)"/>
+  <use xlink:href="#shield" stroke="#702403" stroke-width="10" fill="none" filter="url(#glow)" transform="translate(.8 1.6)"/>
+  <use xlink:href="#shield" stroke="#b54a03" stroke-width="8" fill="none"/>
+  <use xlink:href="#shield" stroke="url(#rim)" stroke-width="7" fill="none"/>
+  <use xlink:href="#shield" y="-1.6" x="-.6" stroke="#fff2da" stroke-width="3.2" opacity=".59" fill="none" filter="url(#glow)"/>
+  <use xlink:href="#shield" y="-2.15" x="-.55" stroke="#fff" stroke-width="1.35" fill="none"/>
+  <use xlink:href="#tick" x="1.5" y="3.5" fill="#521300" filter="url(#soft)"/>
+  <use xlink:href="#tick" y="1.3" stroke="#8c2800" stroke-width="1.5"/>
+  <use xlink:href="#tick" fill="#fff" stroke="#db6c05" stroke-width="1.2"/>
+  <use xlink:href="#tick" fill="url(#light)" opacity=".9" y="1.6" x=".42" filter="url(#glow)"/>
+  <use xlink:href="#tick" fill="url(#light)" y="1.55" x=".55"/>
+</svg>

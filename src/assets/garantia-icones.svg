@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="720" viewBox="0 0 120 720">
+  <defs>
+    <linearGradient id="cobre" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#57200d"/><stop offset=".43" stop-color="#ae4e0b"/><stop offset="1" stop-color="#401206"/>
+    </linearGradient>
+    <linearGradient id="ouro" x1=".1" y1="0" x2=".83" y2=".95">
+      <stop stop-color="#ffcb54"/><stop offset=".27" stop-color="#ff9f06"/>
+      <stop offset=".64" stop-color="#e56200"/><stop offset="1" stop-color="#a83200"/>
+    </linearGradient>
+    <radialGradient id="pino" cx=".3" cy=".27" r=".74">
+      <stop stop-color="#ffcc42"/><stop offset=".36" stop-color="#ff9706"/>
+      <stop offset=".84" stop-color="#db5200"/><stop offset="1" stop-color="#982300"/>
+    </radialGradient>
+    <linearGradient id="argola">
+      <stop stop-color="#e16c00"/><stop offset=".3" stop-color="#ffb01e"/>
+      <stop offset=".48" stop-color="#ffdb73"/><stop offset=".7" stop-color="#ff9700"/><stop offset="1" stop-color="#a93800"/>
+    </linearGradient>
+  </defs>
+  <!-- Six 120-unit cells. Their order corresponds to the six icon positions in the seal. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="5">
+      <path stroke="#fff8e2" stroke-width="8" d="M37 76H26L10 104h29l21 8 22-8h28L94 76H83"/>
+      <path stroke="#51200d" d="M37 76H26L10 104h29l21 8 22-8h28L94 76H83"/>
+    </g>
+    <path fill="url(#pino)" stroke="#96320b" stroke-width="1.2" fill-rule="evenodd"
+      d="M60 96C56 96 28 54 28 35a32 32 0 1 1 64 0C92 54 64 96 60 96ZM60 18a17 17 0 1 0 .01 0Z"/>
+    <path fill="none" stroke="#ffdf93" stroke-width="2" d="M31 34C33 9 59-3 78 12M45 42c4 12 23 15 30 1"/>
+    <g transform="translate(0 120)">
+      <rect x="9" y="24" width="102" height="88" rx="15" fill="none" stroke="url(#cobre)" stroke-width="6"/>
+      <path fill="url(#ouro)" d="M6 46V35q0-14 16-14h76q16 0 16 14v11Z"/>
+      <path stroke="#71300e" stroke-width="2" d="M8 46h104"/>
+      <g fill="url(#argola)" stroke="#b85100" stroke-width="1.6">
+        <rect x="27" y="5" width="13" height="31" rx="6.5"/><rect x="80" y="5" width="13" height="31" rx="6.5"/>
+      </g>
+      <path stroke="#fff2ab" stroke-width="2" d="M31 12v16M84 12v16"/>
+      <g fill="#a65521">
+        <rect x="27" y="58" width="14" height="14" rx="3"/><rect x="53" y="58" width="14" height="14" rx="3"/><rect x="79" y="58" width="14" height="14" rx="3"/>
+        <rect x="27" y="82" width="14" height="14" rx="3"/><rect x="53" y="82" width="14" height="14" rx="3"/><rect x="79" y="82" width="14" height="14" rx="3"/>
+      </g>
+    </g>
+    <g transform="translate(0 240)" stroke="#fff7d7" stroke-width="1.4">
+      <path fill="url(#ouro)" d="M8 51C15 11 61-8 95 19l10-10q5-5 5 3v34q0 3-3 3H73q-7 0-2-5l9-10C57 18 26 29 12 52q-6 7-4-1Z"/>
+      <path fill="url(#cobre)" transform="rotate(180 60 60)" d="M8 51C15 11 61-8 95 19l10-10q5-5 5 3v34q0 3-3 3H73q-7 0-2-5l9-10C57 18 26 29 12 52q-6 7-4-1Z"/>
+    </g>
+    <g transform="translate(0 360)" fill="none">
+      <path d="m24 64 25 24 49-54" stroke="#fffde1" stroke-width="17"/>
+      <path d="m24 64 25 24 49-54" stroke="url(#ouro)" stroke-width="13"/>
+    </g>
+    <g transform="translate(0 480)" fill="none" stroke-width="6">
+      <path stroke="url(#cobre)" d="M31 30h54v48H30m55-34h14l15 20v14H85"/>
+      <path stroke="#d46000" d="M18 44h30M7 57h33M15 69h15" stroke-width="5"/>
+      <g fill="#ffe19d" stroke="url(#cobre)">
+        <circle cx="50" cy="82" r="9"/><circle cx="97" cy="82" r="9"/>
+      </g>
+    </g>
+    <g transform="translate(0 600)" fill="none" stroke="url(#cobre)" stroke-width="7.5">
+      <path d="m15 55 45-39 45 39M20 52v48h28V78c0-15 24-15 24 0v22h28V52"/>
+    </g>
+  </g>
+</svg>
