@@ -1,65 +1,216 @@
+/* Reuse the storefront's existing serif and sans-serif faces. */
+@font-face {
+  font-family: "Vivellar Guarantee";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/product-landings/manta-sofa/fraunces-700-latin.woff2") format("woff2");
+}
+
 [data-product-purchase-information].purchase-info {
-  position: relative;
   container-type: inline-size;
   width: 100%;
   max-width: 640px;
   margin: 40px auto 0;
   border-radius: 14px;
   overflow: hidden;
-  color: #431b11;
-  background: #fff4e4;
 }
 
-/* The native copy remains available to screen readers and if images are disabled. */
-.purchase-info .purchase-info-copy {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-rows: 22% 19% 21% 16% 22%;
+.purchase-info .purchase-info-seal {
+  --serif: "Vivellar Guarantee", Georgia, "Times New Roman", serif;
+  --sans: Poppins, system-ui, sans-serif;
+  --gold: #ec7309;
+  --line: max(1px, .23cqw);
+  content-visibility: auto;
+  /* Reserve the normal layout, including the extra wrapping on narrow phones. */
+  contain-intrinsic-block-size: auto max(615px, 180cqw);
+  color: #391307;
+  background:
+    radial-gradient(ellipse 57% 18% at 46% 18%, #60271b80, transparent),
+    radial-gradient(ellipse 13% 9% at 18% 14%, #74280a99, transparent),
+    linear-gradient(118deg, #39140e, #2d0d08 26%, #481712 63%, #2d0b08);
+  font: 500 max(13px, 3.66cqw)/1.23 var(--sans);
+  text-align: left;
+  text-size-adjust: 100%;
+}
+
+.purchase-info-seal header {
+  color: #fff5de;
+  padding: 2.35cqw 5.35cqw 0;
+  text-shadow: 0 .35cqw .4cqw #200400a1;
+}
+
+.purchase-info-brand {
+  display: flex;
   align-items: center;
-  padding-inline: 6%;
-  font-size: 3.5cqw;
-  line-height: 1.35;
+  justify-content: space-between;
+}
+.purchase-info-brand::before, .purchase-info-brand::after {
+  content: "";
+  width: 27%;
+  height: .48cqw;
+  transform: translateY(1.25cqw);
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, transparent, #f78608 37%, #ffd874);
+}
+.purchase-info-brand::after { transform: translateY(1.25cqw) scaleX(-1); }
+.purchase-info-brand span {
+  width: 39cqw;
+  height: 8cqw;
+  background: linear-gradient(90deg, #fff7e2 56.1%, #f87a00 56.1%);
+  mask: url("../../assets/storefront-logos/vivellar-bicolor.svg?no-inline") center / 100% 100% no-repeat;
 }
 
-.purchase-info .purchase-info-copy :is(h2, h3, figcaption) {
-  font: bold 1.35em/1.15 Georgia, serif;
-  margin-bottom: 0.35em;
-}
-
-.purchase-info .purchase-info-copy :is(h2, figure) {
-  text-align: center;
-}
-
-.purchase-info .purchase-info-copy ol {
+.purchase-info-title {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5em;
-  list-style-position: inside;
-  list-style-type: decimal;
+  grid-template-columns: 25.5cqw 1fr;
+  gap: 2.1cqw;
+  align-items: center;
+  padding: 3.0cqw 0 .45cqw .9cqw;
 }
-
-.purchase-info picture {
-  display: block;
-  position: relative;
-  pointer-events: none;
-  user-select: none;
-}
-
-.purchase-info picture img {
-  display: block;
+.purchase-info-title img {
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 .55cqw .52cqw #1d0303c7);
+}
+.purchase-info .purchase-info-title h2 {
+  margin: 0;
+  padding: .15cqw 0 1.7cqw 3.45cqw;
+  border-left: max(1px, .38cqw) solid #ffc054;
+  font: 700 11.32cqw/1 var(--serif);
+  letter-spacing: -.024em;
+  color: inherit;
+}
+.purchase-info-title h2 span {
+  display: block;
+  margin-bottom: .5cqw;
+  font: 500 4.38cqw/1.1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .166em;
+}
+
+.purchase-info-body {
+  border-radius: 5.5cqw 5.5cqw 0 0;
+  background: radial-gradient(ellipse at 50% 40%, #fffaf0, #fff1dc);
+  padding-top: 4.7cqw;
+  box-shadow: inset 0 .15cqw .12cqw #fff;
+}
+.purchase-info-detail {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 19.6cqw 1fr;
+  gap: 2.1cqw;
+  margin-inline: 2.9cqw;
+}
+.purchase-info-detail > div {
+  padding-left: 2.9cqw;
+  border-left: max(1px, .34cqw) solid #ec6504;
+}
+.purchase-info .purchase-info-detail h3,
+.purchase-info .purchase-info-body figcaption {
+  font: 700 5.04cqw/1.1 var(--serif);
+  color: inherit;
+  letter-spacing: -.047em;
+  margin: -.35cqw 0 1.05cqw;
+}
+.purchase-info .purchase-info-detail p {
+  font: inherit;
+  letter-spacing: -.009em;
+  margin: 0;
+}
+.purchase-info-detail:first-child { margin-left: 3.85cqw; gap: 1.92cqw; }
+.purchase-info .purchase-info-detail:first-child h3,
+.purchase-info .purchase-info-body figcaption {
+  font-size: 6.3cqw;
+  letter-spacing: -.038em;
+}
+.purchase-info .purchase-info-calendar + div h3 { font-size: 5.5cqw; }
+.purchase-info-detail + .purchase-info-detail {
+  padding-top: 3.8cqw;
+  border-top: var(--line) solid #ff9a30;
+  margin-top: 3.6cqw;
+}
+
+/* The six positions correspond to the rows of the vector icon sheet. */
+.purchase-info-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: max(1px, .34cqw) solid #ffb563;
+  box-shadow: inset 0 .22cqw .2cqw #fff, 0 .9cqw 1.5cqw -.55cqw #a6531345;
+  background: radial-gradient(circle at 40% 52%, #fff6d9, #ffe4be 68%, #ffefd4);
+}
+.purchase-info-icon::before {
+  content: "";
+  width: var(--icon-width, 70%);
+  aspect-ratio: 1;
+  background: url("../../assets/garantia-icones.svg?no-inline") center var(--icon-y, 0%) / 100% 600% no-repeat;
+  filter: drop-shadow(0 .13cqw .08cqw white);
+}
+.purchase-info-calendar { --icon-y: 20%; }
+.purchase-info-returns { --icon-y: 40%; }
+.purchase-info-body li:first-child { --icon-y: 60%; --icon-width: 81%; }
+.purchase-info-body li:nth-child(2) { --icon-y: 80%; --icon-width: 88%; }
+.purchase-info-body li:last-child { --icon-y: 100%; --icon-width: 76%; }
+
+.purchase-info-body figure {
+  margin: 3.6cqw 2.55cqw 6.3cqw;
+  border-radius: 3.2cqw;
+  padding: 1.65cqw 1.5cqw 2.3cqw;
+  background: linear-gradient(120deg, #f9e3ca, #fae7d0 56%, #f6ddc1);
+  position: relative;
+}
+.purchase-info-body figure::after {
+  content: "";
+  position: absolute;
+  inset: auto .35cqw -3.15cqw;
+  height: var(--line);
+  background: #ff9a30;
+}
+.purchase-info .purchase-info-body figcaption { margin: 0 0 1.55cqw 2.65cqw; }
+.purchase-info-body ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.purchase-info-body ol::before {
+  content: "";
+  position: absolute;
+  inset: 6.84cqw 16.67% auto;
+  height: .75cqw;
+  background: linear-gradient(#a95112, #ec810d);
+  box-shadow: 0 .1cqw .1cqw white;
+}
+.purchase-info .purchase-info-body li {
+  font: 600 max(12px, 3.62cqw)/1.05 var(--sans);
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+.purchase-info-body li .purchase-info-icon {
+  margin: 0 auto 1.4cqw;
+  width: 14.4cqw;
+  border-color: var(--gold);
+  box-shadow: inset 0 .21cqw .2cqw #fff, 0 .85cqw 1.3cqw -.47cqw #a653135e;
+  outline: .16cqw solid #fff9ed;
+}
+.purchase-info-body::after {
+  content: "";
+  display: block;
+  aspect-ratio: 941 / 109;
+  margin-top: .85cqw;
+  background: url("../../assets/garantia-acabamento.svg") bottom / cover no-repeat;
 }
 
 @media (forced-colors: active) {
-  .purchase-info picture { display: none; }
-  .purchase-info .purchase-info-copy {
-    position: static;
-    grid-template-rows: auto;
-    gap: 1.5rem;
-    padding: 1rem;
-    font-size: 1rem;
-  }
-  .purchase-info .purchase-info-copy ol { grid-template-columns: 1fr; }
+  .purchase-info .purchase-info-seal { border: 1px solid CanvasText; contain-intrinsic-block-size: auto 165cqw; }
+  .purchase-info .purchase-info-brand span { forced-color-adjust: none; background: CanvasText; }
+  .purchase-info-body::after { visibility: hidden; }
+  .purchase-info-body ol { list-style: decimal inside; }
+  .purchase-info-body ol::before, .purchase-info-body li .purchase-info-icon { display: none; }
 }
