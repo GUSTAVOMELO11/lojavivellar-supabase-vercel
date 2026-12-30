@@ -13,7 +13,7 @@ const PHOTO_SIZES =
 
 // Keep the frame painted once loaded, including cached images ready before hydration.
 function markLoaded(image: HTMLImageElement | null) {
-  if (image?.complete) image.dataset.loaded = "";
+  if (image?.complete) image.dataset["loaded"] = "";
 }
 
 function MantaPhoto({ name, alt, thumb = false }: { name: string; alt: string; thumb?: boolean }) {
